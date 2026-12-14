@@ -175,6 +175,33 @@
     <sys:String x:Key="Contacts.ToggleActive">تفعيل / تعطيل</sys:String>
     <sys:String x:Key="Contacts.ShowDisabled">إظهار المعطّلين</sys:String>
 
+    <!-- Purchases -->
+    <sys:String x:Key="Pur.Header">عمليات المشتريات</sys:String>
+    <sys:String x:Key="Pur.TabNew">فاتورة شراء جديدة</sys:String>
+    <sys:String x:Key="Pur.TabHistory">سجل المشتريات</sys:String>
+    <sys:String x:Key="Pur.SelectStore">المتجر (المورد)</sys:String>
+    <sys:String x:Key="Pur.InvoiceDate">تاريخ الفاتورة</sys:String>
+    <sys:String x:Key="Pur.TaxMode">نظام الضريبة</sys:String>
+    <sys:String x:Key="Pur.TaxRate">نسبة الضريبة (%)</sys:String>
+    <sys:String x:Key="Pur.SelectItem">المنتج</sys:String>
+    <sys:String x:Key="Pur.Quantity">الكمية</sys:String>
+    <sys:String x:Key="Pur.UnitPrice">سعر الوحدة</sys:String>
+    <sys:String x:Key="Pur.AddLine">إضافة صنف</sys:String>
+    <sys:String x:Key="Pur.LineNet">الصافي</sys:String>
+    <sys:String x:Key="Pur.LineTax">الضريبة</sys:String>
+    <sys:String x:Key="Pur.LineTotal">الإجمالي</sys:String>
+    <sys:String x:Key="Pur.Subtotal">المجموع قبل الضريبة</sys:String>
+    <sys:String x:Key="Pur.TaxAmount">الضريبة / القيمة المضافة</sys:String>
+    <sys:String x:Key="Pur.GrandTotal">الإجمالي النهائي</sys:String>
+    <sys:String x:Key="Pur.PaidAmount">المدفوع الآن</sys:String>
+    <sys:String x:Key="Pur.RemainingDue">المتبقي للمورد</sys:String>
+    <sys:String x:Key="Pur.PayFull">دفع كامل</sys:String>
+    <sys:String x:Key="Pur.PostPurchase">ترحيل فاتورة الشراء</sys:String>
+    <sys:String x:Key="Pur.InvoiceNumber">رقم الفاتورة</sys:String>
+    <sys:String x:Key="Pur.Store">المتجر</sys:String>
+    <sys:String x:Key="Pur.DetailTitle">تفاصيل الفاتورة</sys:String>
+    <sys:String x:Key="Pur.PostedSuccess">تم تسجيل فاتورة الشراء بنجاح.</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">هذا الحساب معطّل حالياً.</sys:String>
@@ -226,4 +253,12 @@
     <sys:String x:Key="Error.Contacts.HasHistory">لا يمكن حذف جهة اتصال مرتبطة بفواتير أو مدفوعات. يمكنك تعطيلها بدلاً من ذلك.</sys:String>
     <sys:String x:Key="Error.Contacts.StoreNotFound">لم يتم العثور على المتجر.</sys:String>
     <sys:String x:Key="Error.Contacts.ClientNotFound">لم يتم العثور على العميل.</sys:String>
+    <sys:String x:Key="Error.Contacts.StoreInactive">لا يمكن إنشاء فاتورة شراء لمتجر معطّل.</sys:String>
+    <sys:String x:Key="Error.Tax.RateMustBeZeroWhenNone">يجب أن تكون نسبة الضريبة 0 عندما يكون نظام الضريبة بدون ضريبة.</sys:String>
+    <sys:String x:Key="Error.Purchase.InvoiceNumberRequired">رقم الفاتورة مطلوب.</sys:String>
+    <sys:String x:Key="Error.Purchase.LinesRequired">يرجى إضافة صنف واحد على الأقل قبل الترحيل.</sys:String>
+    <sys:String x:Key="Error.Purchase.InvalidLine">يجب أن تكون الكمية أكبر من 0 وسعر الوحدة 0 أو أكثر.</sys:String>
+    <sys:String x:Key="Error.Purchase.PaidAmountInvalid">يجب أن يكون المبلغ المدفوع بين 0 وإجمالي الفاتورة.</sys:String>
+    <sys:String x:Key="Error.Purchase.ItemNotPurchasable">الصنف المختار معطّل أو غير قابل للشراء.</sys:String>
+    <sys:String x:Key="Error.Purchase.NotFound">لم يتم العثور على فاتورة الشراء.</sys:String>
 </ResourceDictionary>
