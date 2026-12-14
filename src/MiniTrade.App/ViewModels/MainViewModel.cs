@@ -73,6 +73,12 @@ public sealed partial class MainViewModel : ObservableObject
                 CurrentContent = invVm;
                 break;
 
+            case NavigationSection.Contacts:
+                var contactsVm = _services.GetRequiredService<ContactsViewModel>();
+                await contactsVm.InitializeAsync();
+                CurrentContent = contactsVm;
+                break;
+
             case NavigationSection.Users:
                 var usersVm = _services.GetRequiredService<UsersViewModel>();
                 await usersVm.LoadAsync();

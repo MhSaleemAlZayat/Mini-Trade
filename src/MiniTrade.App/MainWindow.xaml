@@ -19,6 +19,9 @@
         <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
             <pages:InventoryView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ContactsViewModel}">
+            <pages:ContactsView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:UsersViewModel}">
             <pages:UsersView />
         </DataTemplate>
@@ -124,6 +127,11 @@
                                        Content="{DynamicResource Nav.Inventory}"
                                        Command="{Binding NavigateCommand}"
                                        CommandParameter="{x:Static svc:NavigationSection.Inventory}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon PeopleCommunity24}"
+                                       Content="{DynamicResource Nav.Contacts}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Contacts}" />
                             <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
                                        Icon="{ui:SymbolIcon Wrench24}"
                                        Content="{DynamicResource Nav.Manufacturing}"

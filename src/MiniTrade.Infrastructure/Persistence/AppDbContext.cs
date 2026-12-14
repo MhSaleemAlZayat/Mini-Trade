@@ -13,6 +13,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<ItemCategory> ItemCategories => Set<ItemCategory>();
     public DbSet<ItemTypeAssignment> ItemTypeAssignments => Set<ItemTypeAssignment>();
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+    public DbSet<Store> Stores => Set<Store>();
+    public DbSet<Client> Clients => Set<Client>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
