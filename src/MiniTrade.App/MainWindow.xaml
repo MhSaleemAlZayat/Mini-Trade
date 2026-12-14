@@ -1,0 +1,114 @@
+<Window x:Class="MiniTrade.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:vm="clr-namespace:MiniTrade.App.ViewModels"
+        xmlns:pages="clr-namespace:MiniTrade.App.Views.Pages"
+        xmlns:svc="clr-namespace:MiniTrade.App.Services"
+        Title="{DynamicResource App.Title}"
+        FlowDirection="{Binding FlowDirection}"
+        Width="1120"
+        Height="720"
+        MinWidth="900"
+        MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:UsersViewModel}">
+            <pages:UsersView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <pages:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DiagnosticsViewModel}">
+            <pages:DiagnosticsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ModulePlaceholderViewModel}">
+            <pages:ModulePlaceholderView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Padding="14"
+                BorderThickness="0,0,1,0"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="4,4,4,16">
+                    <TextBlock Text="{DynamicResource App.Title}" FontSize="20" FontWeight="Bold" />
+                    <TextBlock Text="{Binding Username}" Margin="0,4,0,0" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding RoleLabel}" Opacity="0.7" FontSize="12" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                    <ui:Button Content="{DynamicResource Login.SwitchLang}"
+                               Command="{Binding ToggleLanguageCommand}"
+                               HorizontalAlignment="Stretch"
+                               Margin="0,0,0,8" />
+                    <ui:Button Content="{DynamicResource Nav.SignOut}"
+                               Command="{Binding SignOutCommand}"
+                               HorizontalAlignment="Stretch" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <ui:Button Content="{DynamicResource Nav.Dashboard}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Dashboard}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Inventory}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Inventory}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Manufacturing}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Manufacturing}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Purchases}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Purchases}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Sales}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Sales}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Payments}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Payments}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Reports}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Reports}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,12" />
+
+                        <Separator Margin="0,0,0,12" />
+
+                        <ui:Button Content="{DynamicResource Nav.Users}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Users}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Settings}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Settings}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
+                        <ui:Button Content="{DynamicResource Nav.Diagnostics}"
+                                   Command="{Binding NavigateCommand}"
+                                   CommandParameter="{x:Static svc:NavigationSection.Diagnostics}"
+                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <ContentControl Grid.Column="1"
+                        Margin="24"
+                        Content="{Binding CurrentContent}" />
+    </Grid>
+</Window>
