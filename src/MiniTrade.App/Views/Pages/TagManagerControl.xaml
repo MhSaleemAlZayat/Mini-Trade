@@ -42,19 +42,26 @@
                 <DataGridTextColumn Header="{DynamicResource Inv.TagName}" Binding="{Binding Name}" Width="220" />
                 <DataGridTextColumn Header="{DynamicResource Inv.Description}" Binding="{Binding Description}" Width="*" />
                 <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="90" />
-                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="220">
+                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="120">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <ui:Button Content="{DynamicResource Inv.Edit}"
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                           Icon="{ui:SymbolIcon Edit24}"
+                                           ToolTip="{DynamicResource Inv.Edit}"
                                            Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}" Margin="2" />
-                                <ui:Button Content="{DynamicResource Users.Activate}"
+                                           CommandParameter="{Binding}" />
+                                <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                           Icon="{ui:SymbolIcon ToggleLeft24}"
+                                           ToolTip="{DynamicResource Users.Activate}"
                                            Command="{Binding DataContext.ToggleActiveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}" Margin="2" />
-                                <ui:Button Content="{DynamicResource Inv.Delete}"
+                                           CommandParameter="{Binding}" />
+                                <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                           Icon="{ui:SymbolIcon Delete24}"
+                                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                           ToolTip="{DynamicResource Inv.Delete}"
                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                           CommandParameter="{Binding}" Margin="2" />
+                                           CommandParameter="{Binding}" />
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

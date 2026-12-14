@@ -92,16 +92,20 @@
                                 <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding AvgUnitCost, StringFormat=0.00}" Width="80" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.SalePrice}" Binding="{Binding DefaultSalePrice, StringFormat=0.00}" Width="85" />
                                 <DataGridCheckBoxColumn Header="{DynamicResource Inv.LowStock}" Binding="{Binding IsLowStock, Mode=OneWay}" Width="75" />
-                                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="210">
+                                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="92">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <StackPanel Orientation="Horizontal">
-                                                <ui:Button Content="{DynamicResource Inv.Edit}"
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                                           Icon="{ui:SymbolIcon Edit24}"
+                                                           ToolTip="{DynamicResource Inv.Edit}"
                                                            Command="{Binding DataContext.EditItemCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                           CommandParameter="{Binding}" Margin="2" />
-                                                <ui:Button Content="{DynamicResource Inv.Movements}"
+                                                           CommandParameter="{Binding}" />
+                                                <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                                           Icon="{ui:SymbolIcon History24}"
+                                                           ToolTip="{DynamicResource Inv.Movements}"
                                                            Command="{Binding DataContext.LoadMovementsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                           CommandParameter="{Binding}" Margin="2" />
+                                                           CommandParameter="{Binding}" />
                                             </StackPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
