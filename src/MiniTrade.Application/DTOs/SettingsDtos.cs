@@ -13,7 +13,8 @@ public sealed record AppSettingsDto(
     AppLanguage UiLanguage,
     bool AutoBackupOnExit,
     string? BackupFolderPath,
-    DateTimeOffset? LastBackupAtUtc);
+    DateTimeOffset? LastBackupAtUtc,
+    AppThemeMode ThemeMode = AppThemeMode.System);
 
 public sealed record SystemHealthDto(
     bool IsHealthy,

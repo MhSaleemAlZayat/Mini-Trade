@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using MiniTrade.App.ViewModels;
+using UiPasswordBox = Wpf.Ui.Controls.PasswordBox;
 
 namespace MiniTrade.App.Views.Pages;
 
@@ -13,7 +14,7 @@ public partial class UsersView : UserControl
 
     private void OnCurrentPasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (DataContext is UsersViewModel vm && sender is PasswordBox box)
+        if (DataContext is UsersViewModel vm && sender is UiPasswordBox box)
         {
             vm.CurrentPassword = box.Password;
         }
@@ -21,7 +22,7 @@ public partial class UsersView : UserControl
 
     private void OnNewPasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (DataContext is UsersViewModel vm && sender is PasswordBox box)
+        if (DataContext is UsersViewModel vm && sender is UiPasswordBox box)
         {
             vm.NewPassword = box.Password;
         }
@@ -29,7 +30,7 @@ public partial class UsersView : UserControl
 
     private void OnNewUserPasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (DataContext is UsersViewModel vm && sender is PasswordBox box)
+        if (DataContext is UsersViewModel vm && sender is UiPasswordBox box)
         {
             vm.NewUserPassword = box.Password;
         }

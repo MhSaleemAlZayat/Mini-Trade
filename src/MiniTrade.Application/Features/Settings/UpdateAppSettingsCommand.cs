@@ -21,7 +21,8 @@ public sealed record UpdateAppSettingsCommand(
     decimal DefaultTaxRatePercent,
     AppLanguage UiLanguage,
     bool AutoBackupOnExit,
-    string? BackupFolderPath);
+    string? BackupFolderPath,
+    AppThemeMode ThemeMode = AppThemeMode.System);
 
 public sealed class UpdateAppSettingsHandler(
     ISettingsRepository settingsRepository,
@@ -66,7 +67,8 @@ public sealed class UpdateAppSettingsHandler(
             rateResult.Value,
             command.UiLanguage,
             command.AutoBackupOnExit,
-            command.BackupFolderPath);
+            command.BackupFolderPath,
+            command.ThemeMode);
 
         if (updateResult.IsFailure)
         {

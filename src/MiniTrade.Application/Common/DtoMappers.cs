@@ -23,5 +23,6 @@ internal static class DtoMappers
         settings.UiLanguage,
         settings.AutoBackupOnExit,
         settings.BackupFolderPath,
-        settings.LastBackupAtUtc);
+        settings.LastBackupAtUtc,
+        settings.ThemeMode);
 }

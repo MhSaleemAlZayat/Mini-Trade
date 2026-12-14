@@ -43,6 +43,11 @@ internal sealed class AppSettingsConfiguration : IEntityTypeConfiguration<AppSet
             .HasMaxLength(8)
             .IsRequired();
 
+        builder.Property(s => s.ThemeMode)
+            .HasConversion<string>()
+            .HasMaxLength(16)
+            .IsRequired();
+
         builder.Property(s => s.AutoBackupOnExit)
             .IsRequired();
 

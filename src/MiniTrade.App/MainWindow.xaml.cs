@@ -1,9 +1,9 @@
-using System.Windows;
 using MiniTrade.App.ViewModels;
+using Wpf.Ui.Controls;
 
 namespace MiniTrade.App;
 
-public partial class MainWindow : Window
+public partial class MainWindow : FluentWindow
 {
     public MainWindow(MainViewModel viewModel)
     {

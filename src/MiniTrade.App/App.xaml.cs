@@ -52,6 +52,7 @@ public partial class App : System.Windows.Application
                 services.AddSingleton<CurrentUserSession>();
                 services.AddSingleton<ICurrentUserService>(sp => sp.GetRequiredService<CurrentUserSession>());
                 services.AddSingleton<ILocalizationService, LocalizationService>();
+                services.AddSingleton<IThemeService, ThemeService>();
                 services.AddSingleton<IDialogService, DialogService>();
 
                 services.AddApplication();
@@ -99,6 +100,9 @@ public partial class App : System.Windows.Application
         var result = await getSettings.HandleAsync(new GetAppSettingsQuery(), CancellationToken.None);
         var localization = _host.Services.GetRequiredService<ILocalizationService>();
         localization.SetLanguage(result.IsSuccess ? result.Value.UiLanguage : AppLanguage.En);
+
+        var theme = _host.Services.GetRequiredService<IThemeService>();
+        theme.SetTheme(result.IsSuccess ? result.Value.ThemeMode : AppThemeMode.System);
     }
 
     private async Task<bool> CheckHasUsersAsync()
@@ -121,6 +125,7 @@ public partial class App : System.Windows.Application
         }
 
         var window = _host.Services.GetRequiredService<SetupWindow>();
+        _host.Services.GetRequiredService<IThemeService>().AttachWindow(window);
         var vm = (SetupViewModel)window.DataContext;
         var completed = false;
 
@@ -153,6 +158,7 @@ public partial class App : System.Windows.Application
         }
 
         var window = _host.Services.GetRequiredService<LoginWindow>();
+        _host.Services.GetRequiredService<IThemeService>().AttachWindow(window);
         var vm = (LoginViewModel)window.DataContext;
         var signedIn = false;
 
@@ -185,6 +191,7 @@ public partial class App : System.Windows.Application
         }
 
         var window = _host.Services.GetRequiredService<MainWindow>();
+        _host.Services.GetRequiredService<IThemeService>().AttachWindow(window);
         var vm = (MainViewModel)window.DataContext;
         var signingOut = false;
 

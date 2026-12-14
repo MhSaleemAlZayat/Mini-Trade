@@ -3,98 +3,122 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock Text="{DynamicResource Settings.Header}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <StackPanel MaxWidth="780" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                <ui:SymbolIcon Symbol="Settings24" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center" />
+                <TextBlock Text="{DynamicResource Settings.Header}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+
             <TextBlock Text="{DynamicResource Settings.AdminNote}"
                        Visibility="{Binding IsAdmin, Converter={StaticResource InverseBoolToVisibilityConverter}}"
-                       Foreground="DarkOrange"
+                       Foreground="{DynamicResource SystemFillColorCautionBrush}"
                        Margin="0,0,0,14" />
 
             <StackPanel IsEnabled="{Binding IsAdmin}">
-                <TextBlock Text="{DynamicResource Setup.BusinessName}" Margin="0,0,0,4" />
-                <ui:TextBox Text="{Binding BusinessName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
-
-                <Grid Margin="0,0,0,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="12" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="{DynamicResource Settings.Phone}" Margin="0,0,0,4" />
-                        <ui:TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Settings.Address}" Margin="0,0,0,4" />
-                        <ui:TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
-                    </StackPanel>
-                </Grid>
-
-                <Grid Margin="0,0,0,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="12" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="12" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="{DynamicResource Setup.CurrencyCode}" Margin="0,0,0,4" />
-                        <ui:TextBox Text="{Binding CurrencyCode, UpdateSourceTrigger=PropertyChanged}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Setup.CurrencySymbol}" Margin="0,0,0,4" />
-                        <ui:TextBox Text="{Binding CurrencySymbol, UpdateSourceTrigger=PropertyChanged}" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="4">
-                        <TextBlock Text="{DynamicResource Common.Language}" Margin="0,0,0,4" />
-                        <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding UiLanguage}" />
-                    </StackPanel>
-                </Grid>
-
-                <CheckBox Content="{DynamicResource Settings.TaxEnabled}"
-                          IsChecked="{Binding TaxEnabled}"
-                          Margin="0,4,0,8" />
-
-                <StackPanel Width="220" HorizontalAlignment="Left" Margin="0,0,0,14"
-                            IsEnabled="{Binding TaxEnabled}">
-                    <TextBlock Text="{DynamicResource Settings.DefaultTaxRate}" Margin="0,0,0,4" />
-                    <ui:TextBox Text="{Binding DefaultTaxRateText, UpdateSourceTrigger=PropertyChanged}" />
-                </StackPanel>
-
-                <CheckBox Content="{DynamicResource Settings.AutoBackupOnExit}"
-                          IsChecked="{Binding AutoBackupOnExit}"
-                          Margin="0,4,0,8" />
-
-                <TextBlock Text="{DynamicResource Settings.BackupFolder}" Margin="0,0,0,4" />
-                <Grid Margin="0,0,0,16">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="8" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:TextBox Grid.Column="0" Text="{Binding BackupFolderPath, UpdateSourceTrigger=PropertyChanged}" />
-                    <ui:Button Grid.Column="2" Content="{DynamicResource Settings.Browse}" Command="{Binding BrowseBackupFolderCommand}" />
-                </Grid>
-
-                <TextBlock Text="{Binding StatusMessage}" Margin="0,0,0,12" />
-
-                <ui:Button Appearance="Primary"
-                           Content="{DynamicResource Common.Save}"
-                           Command="{Binding SaveCommand}"
-                           Padding="20,10"
-                           HorizontalAlignment="Left"
-                           Margin="0,0,0,20" />
-
-                <Border Padding="16" BorderThickness="1" CornerRadius="6"
-                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock Text="{DynamicResource Settings.BackupSection}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                        <TextBlock Text="{DynamicResource Settings.BusinessProfile}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+                        <TextBlock Text="{DynamicResource Setup.BusinessName}" Margin="0,0,0,4" />
+                        <ui:TextBox Icon="{ui:SymbolIcon BuildingShop24}"
+                                    Text="{Binding BusinessName, UpdateSourceTrigger=PropertyChanged}"
+                                    Margin="0,0,0,12" />
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Settings.Phone}" Margin="0,0,0,4" />
+                                <ui:TextBox Icon="{ui:SymbolIcon Call24}" Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Settings.Address}" Margin="0,0,0,4" />
+                                <ui:TextBox Icon="{ui:SymbolIcon Location24}" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Setup.CurrencyCode}" Margin="0,0,0,4" />
+                                <ui:TextBox Text="{Binding CurrencyCode, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Setup.CurrencySymbol}" Margin="0,0,0,4" />
+                                <ui:TextBox Text="{Binding CurrencySymbol, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="{DynamicResource Common.Language}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding UiLanguage}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="6">
+                                <TextBlock Text="{DynamicResource Common.Theme}" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding AvailableThemes}" SelectedItem="{Binding ThemeMode}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <CheckBox Content="{DynamicResource Settings.TaxEnabled}"
+                                  IsChecked="{Binding TaxEnabled}"
+                                  Margin="0,4,0,8" />
+
+                        <StackPanel Width="220" HorizontalAlignment="Left" Margin="0,0,0,14"
+                                    IsEnabled="{Binding TaxEnabled}">
+                            <TextBlock Text="{DynamicResource Settings.DefaultTaxRate}" Margin="0,0,0,4" />
+                            <ui:TextBox Text="{Binding DefaultTaxRateText, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+
+                        <CheckBox Content="{DynamicResource Settings.AutoBackupOnExit}"
+                                  IsChecked="{Binding AutoBackupOnExit}"
+                                  Margin="0,4,0,8" />
+
+                        <TextBlock Text="{DynamicResource Settings.BackupFolder}" Margin="0,0,0,4" />
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox Grid.Column="0" Text="{Binding BackupFolderPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:Button Grid.Column="2" Icon="{ui:SymbolIcon FolderOpen24}"
+                                       Content="{DynamicResource Settings.Browse}"
+                                       Command="{Binding BrowseBackupFolderCommand}" />
+                        </Grid>
+
+                        <TextBlock Text="{Binding StatusMessage}" Margin="0,0,0,12" />
+
+                        <ui:Button Appearance="Primary"
+                                   Icon="{ui:SymbolIcon Save24}"
+                                   Content="{DynamicResource Common.Save}"
+                                   Command="{Binding SaveCommand}"
+                                   Padding="20,10"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <ui:SymbolIcon Symbol="Database24" FontSize="20" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Settings.BackupSection}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
                         <WrapPanel>
-                            <ui:Button Content="{DynamicResource Settings.BackupNow}"
+                            <ui:Button Icon="{ui:SymbolIcon ArrowDownload24}"
+                                       Content="{DynamicResource Settings.BackupNow}"
                                        Command="{Binding BackupNowCommand}"
                                        Margin="0,0,10,0" />
-                            <ui:Button Content="{DynamicResource Settings.RestoreNow}"
+                            <ui:Button Icon="{ui:SymbolIcon ArrowUpload24}"
+                                       Content="{DynamicResource Settings.RestoreNow}"
                                        Command="{Binding RestoreNowCommand}" />
                         </WrapPanel>
                     </StackPanel>
