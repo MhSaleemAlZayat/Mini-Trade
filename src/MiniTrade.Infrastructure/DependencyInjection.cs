@@ -1,10 +1,12 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using MiniTrade.Application.Abstractions.Backup;
 using MiniTrade.Application.Abstractions.Diagnostics;
 using MiniTrade.Application.Abstractions.Persistence;
 using MiniTrade.Application.Abstractions.Security;
 using MiniTrade.Application.Abstractions.Time;
+using MiniTrade.Infrastructure.Backup;
 using MiniTrade.Infrastructure.Diagnostics;
 using MiniTrade.Infrastructure.Persistence;
 using MiniTrade.Infrastructure.Persistence.Repositories;
@@ -44,6 +46,7 @@ public static class DependencyInjection
         services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
         services.AddScoped<IAppHealthService, SqliteHealthService>();
         services.AddSingleton<IAppMetrics, AppMetrics>();
+        services.AddSingleton<IDatabaseBackupService, SqliteBackupService>();
 
         return services;
     }
