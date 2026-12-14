@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using MiniTrade.Application.Features.Auth;
+using MiniTrade.Application.Features.Items;
 using MiniTrade.Application.Features.Settings;
 using MiniTrade.Application.Validators;
 
@@ -26,6 +27,27 @@ public static class DependencyInjection
         services.AddTransient<BackupDatabaseHandler>();
         services.AddTransient<ValidateBackupHandler>();
         services.AddTransient<RestoreDatabaseHandler>();
+
+        services.AddTransient<ListCategoriesHandler>();
+        services.AddTransient<CreateCategoryHandler>();
+        services.AddTransient<GetOrCreateCategoryHandler>();
+        services.AddTransient<UpdateCategoryHandler>();
+        services.AddTransient<ArchiveCategoryHandler>();
+        services.AddTransient<DeleteCategoryHandler>();
+
+        services.AddTransient<ListItemTypesHandler>();
+        services.AddTransient<CreateItemTypeHandler>();
+        services.AddTransient<GetOrCreateItemTypeHandler>();
+        services.AddTransient<UpdateItemTypeHandler>();
+        services.AddTransient<ArchiveItemTypeHandler>();
+        services.AddTransient<DeleteItemTypeHandler>();
+
+        services.AddTransient<CreateItemHandler>();
+        services.AddTransient<UpdateItemHandler>();
+        services.AddTransient<ArchiveItemHandler>();
+        services.AddTransient<ListItemsHandler>();
+        services.AddTransient<GetItemDetailHandler>();
+        services.AddTransient<GetItemStockMovementsHandler>();
 
         return services;
     }
