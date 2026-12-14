@@ -116,6 +116,74 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.ToTable("item_type_assignments", (string)null);
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.LedgerEntry", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<string>("Account").IsRequired().HasMaxLength(32).HasColumnType("TEXT");
+            b.Property<Guid>("CreatedByUserId").HasColumnType("TEXT");
+            b.Property<long>("CreditAmount").HasColumnType("INTEGER");
+            b.Property<long>("DebitAmount").HasColumnType("INTEGER");
+            b.Property<string>("Description").IsRequired().HasMaxLength(250).HasColumnType("TEXT");
+            b.Property<string>("EntryType").IsRequired().HasMaxLength(24).HasColumnType("TEXT");
+            b.Property<long>("OccurredAtUtc").HasColumnType("INTEGER");
+            b.Property<Guid>("ReferenceId").HasColumnType("TEXT");
+            b.Property<string>("ReferenceType").IsRequired().HasMaxLength(40).HasColumnType("TEXT");
+            b.Property<Guid>("TransactionGroupId").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("TransactionGroupId");
+            b.HasIndex("Account", "OccurredAtUtc");
+            b.ToTable("ledger_entries", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<Guid>("CreatedByUserId").HasColumnType("TEXT");
+            b.Property<long>("InvoiceDateUtc").HasColumnType("INTEGER");
+            b.Property<string>("InvoiceNumber").IsRequired().HasMaxLength(32).HasColumnType("TEXT");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<long>("PaidAmount").HasColumnType("INTEGER");
+            b.Property<Guid>("StoreId").HasColumnType("TEXT");
+            b.Property<long>("Subtotal").HasColumnType("INTEGER");
+            b.Property<long>("TaxAmount").HasColumnType("INTEGER");
+            b.Property<string>("TaxMode").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
+            b.Property<decimal>("TaxRatePercent").HasPrecision(5, 2).HasColumnType("TEXT");
+            b.Property<long>("TotalAmount").HasColumnType("INTEGER");
+            b.HasKey("Id");
+            b.HasIndex("InvoiceNumber").IsUnique();
+            b.HasIndex("StoreId", "InvoiceDateUtc");
+            b.ToTable("purchase_invoices", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseLine", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<Guid>("ItemId").HasColumnType("TEXT");
+            b.Property<long>("LineGrossTotal").HasColumnType("INTEGER");
+            b.Property<long>("LineNetTotal").HasColumnType("INTEGER");
+            b.Property<long>("LineTaxAmount").HasColumnType("INTEGER");
+            b.Property<long>("NetUnitCost").HasColumnType("INTEGER");
+            b.Property<Guid>("PurchaseInvoiceId").HasColumnType("TEXT");
+            b.Property<decimal>("Quantity").HasPrecision(18, 4).HasColumnType("TEXT");
+            b.Property<long>("UnitPrice").HasColumnType("INTEGER");
+            b.HasKey("Id");
+            b.HasIndex("ItemId");
+            b.HasIndex("PurchaseInvoiceId");
+            b.ToTable("purchase_lines", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Store", null).WithMany().HasForeignKey("StoreId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseLine", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.PurchaseInvoice", null).WithMany("Lines").HasForeignKey("PurchaseInvoiceId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.StockMovement", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -194,6 +262,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.Navigation("ItemType");
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Store", null).WithMany().HasForeignKey("StoreId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseLine", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.PurchaseInvoice", null).WithMany("Lines").HasForeignKey("PurchaseInvoiceId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.StockMovement", b =>
         {
             b.HasOne("MiniTrade.Domain.Entities.Item", null)
@@ -207,6 +286,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         {
             b.Navigation("Categories");
             b.Navigation("ItemTypes");
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
+        {
+            b.Navigation("Lines");
         });
 #pragma warning restore 612, 618
     }

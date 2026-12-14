@@ -175,6 +175,36 @@
     <sys:String x:Key="Contacts.ToggleActive">Enable / Disable</sys:String>
     <sys:String x:Key="Contacts.ShowDisabled">Show disabled</sys:String>
 
+    <!-- Purchases -->
+    <sys:String x:Key="Pur.Header">Purchasing Operations</sys:String>
+    <sys:String x:Key="Pur.TabNew">New Purchase Invoice</sys:String>
+    <sys:String x:Key="Pur.TabHistory">Purchases History</sys:String>
+    <sys:String x:Key="Pur.SelectStore">Store (Supplier)</sys:String>
+    <sys:String x:Key="Pur.InvoiceDate">Invoice Date</sys:String>
+    <sys:String x:Key="Pur.TaxMode">Tax / VAT Mode</sys:String>
+    <sys:String x:Key="Pur.TaxRate">Tax Rate (%)</sys:String>
+    <sys:String x:Key="Pur.SelectItem">Item</sys:String>
+    <sys:String x:Key="Pur.Quantity">Quantity</sys:String>
+    <sys:String x:Key="Pur.UnitPrice">Unit Price</sys:String>
+    <sys:String x:Key="Pur.AddLine">Add Line</sys:String>
+    <sys:String x:Key="Pur.LineNet">Net</sys:String>
+    <sys:String x:Key="Pur.LineTax">Tax</sys:String>
+    <sys:String x:Key="Pur.LineTotal">Total</sys:String>
+    <sys:String x:Key="Pur.Subtotal">Subtotal</sys:String>
+    <sys:String x:Key="Pur.TaxAmount">Tax / VAT</sys:String>
+    <sys:String x:Key="Pur.GrandTotal">Grand Total</sys:String>
+    <sys:String x:Key="Pur.PaidAmount">Paid Now</sys:String>
+    <sys:String x:Key="Pur.RemainingDue">Remaining Payable</sys:String>
+    <sys:String x:Key="Pur.PayFull">Pay Full</sys:String>
+    <sys:String x:Key="Pur.PostPurchase">Post Purchase Invoice</sys:String>
+    <sys:String x:Key="Pur.InvoiceNumber">Invoice #</sys:String>
+    <sys:String x:Key="Pur.Store">Store</sys:String>
+    <sys:String x:Key="Pur.DetailTitle">Invoice Details</sys:String>
+    <sys:String x:Key="Pur.PostedSuccess">Purchase invoice posted successfully.</sys:String>
+    <sys:String x:Key="Pur.Validation.StoreRequired">Please select a store.</sys:String>
+    <sys:String x:Key="Pur.Validation.DateRequired">Please select a valid invoice date.</sys:String>
+    <sys:String x:Key="Pur.Validation.ItemRequired">Please select an item.</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">This user account is deactivated.</sys:String>
@@ -226,4 +256,12 @@
     <sys:String x:Key="Error.Contacts.HasHistory">Cannot delete a contact with existing invoices or payments. Archive it instead.</sys:String>
     <sys:String x:Key="Error.Contacts.StoreNotFound">Store was not found.</sys:String>
     <sys:String x:Key="Error.Contacts.ClientNotFound">Client was not found.</sys:String>
+    <sys:String x:Key="Error.Contacts.StoreInactive">Cannot create a purchase for a disabled store.</sys:String>
+    <sys:String x:Key="Error.Tax.RateMustBeZeroWhenNone">Tax rate must be 0 when Tax Mode is None.</sys:String>
+    <sys:String x:Key="Error.Purchase.InvoiceNumberRequired">Invoice number is required.</sys:String>
+    <sys:String x:Key="Error.Purchase.LinesRequired">Add at least one item line before posting.</sys:String>
+    <sys:String x:Key="Error.Purchase.InvalidLine">Quantity must be greater than 0 and unit price must be 0 or more.</sys:String>
+    <sys:String x:Key="Error.Purchase.PaidAmountInvalid">Paid amount must be between 0 and the invoice total.</sys:String>
+    <sys:String x:Key="Error.Purchase.ItemNotPurchasable">Selected item is inactive or not marked as purchasable.</sys:String>
+    <sys:String x:Key="Error.Purchase.NotFound">Purchase invoice was not found.</sys:String>
 </ResourceDictionary>
