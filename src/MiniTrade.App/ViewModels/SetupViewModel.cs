@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MiniTrade.App.Services;
 using MiniTrade.Application.Features.Auth;
 using MiniTrade.Domain.Enums;
+using Wpf.Ui.Controls;
 
 namespace MiniTrade.App.ViewModels;
 
@@ -12,6 +13,7 @@ public sealed partial class SetupViewModel : ObservableObject
 {
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILocalizationService _localization;
+    private readonly IThemeService _theme;
 
     [ObservableProperty] private string _username = string.Empty;
     [ObservableProperty] private string _password = string.Empty;
@@ -23,18 +25,24 @@ public sealed partial class SetupViewModel : ObservableObject
     [ObservableProperty] private string? _errorMessage;
     [ObservableProperty] private bool _isBusy;
 
-    public SetupViewModel(IServiceScopeFactory scopeFactory, ILocalizationService localization)
+    public SetupViewModel(IServiceScopeFactory scopeFactory, ILocalizationService localization, IThemeService theme)
     {
         _scopeFactory = scopeFactory;
         _localization = localization;
+        _theme = theme;
         _selectedLanguage = localization.CurrentLanguage;
         _localization.LanguageChanged += (_, _) => OnPropertyChanged(nameof(FlowDirection));
+        _theme.ThemeChanged += (_, _) => OnPropertyChanged(nameof(ThemeIcon));
     }
 
     public FlowDirection FlowDirection => _localization.CurrentFlowDirection;
+    public SymbolRegular ThemeIcon => _theme.CurrentThemeIcon;
     public IReadOnlyList<AppLanguage> AvailableLanguages { get; } = [AppLanguage.En, AppLanguage.Ar];
 
     public event EventHandler? SetupCompleted;
+
+    [RelayCommand]
+    private void CycleTheme() => _theme.CycleTheme();
 
     partial void OnSelectedLanguageChanged(AppLanguage value)
     {

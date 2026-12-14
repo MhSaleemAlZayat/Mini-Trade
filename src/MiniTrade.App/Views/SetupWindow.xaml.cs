@@ -1,10 +1,10 @@
 using System.Windows;
-using System.Windows.Controls;
 using MiniTrade.App.ViewModels;
+using Wpf.Ui.Controls;
 
 namespace MiniTrade.App.Views;
 
-public partial class SetupWindow : Window
+public partial class SetupWindow : FluentWindow
 {
     private readonly SetupViewModel _viewModel;
 

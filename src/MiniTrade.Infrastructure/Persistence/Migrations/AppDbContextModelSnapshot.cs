@@ -29,6 +29,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.Property<DateTimeOffset?>("LastBackupAtUtc").HasColumnType("TEXT");
             b.Property<string>("Phone").HasMaxLength(40).HasColumnType("TEXT");
             b.Property<bool>("TaxEnabled").HasColumnType("INTEGER");
+            b.Property<string>("ThemeMode").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
             b.Property<string>("UiLanguage").IsRequired().HasMaxLength(8).HasColumnType("TEXT");
             b.HasKey("Id");
             b.ToTable("app_settings", (string)null);

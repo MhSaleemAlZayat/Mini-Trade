@@ -14,6 +14,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ICurrentUserService _currentUser;
     private readonly ILocalizationService _localization;
+    private readonly IThemeService _theme;
     private readonly IDialogService _dialogs;
 
     [ObservableProperty] private string _businessName = string.Empty;
@@ -24,6 +25,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool _taxEnabled;
     [ObservableProperty] private string _defaultTaxRateText = "0";
     [ObservableProperty] private AppLanguage _uiLanguage = AppLanguage.En;
+    [ObservableProperty] private AppThemeMode _themeMode = AppThemeMode.System;
     [ObservableProperty] private bool _autoBackupOnExit;
     [ObservableProperty] private string _backupFolderPath = string.Empty;
     [ObservableProperty] private string? _statusMessage;
@@ -33,16 +35,19 @@ public sealed partial class SettingsViewModel : ObservableObject
         IServiceScopeFactory scopeFactory,
         ICurrentUserService currentUser,
         ILocalizationService localization,
+        IThemeService theme,
         IDialogService dialogs)
     {
         _scopeFactory = scopeFactory;
         _currentUser = currentUser;
         _localization = localization;
+        _theme = theme;
         _dialogs = dialogs;
     }
 
     public bool IsAdmin => _currentUser.Role == UserRole.Admin;
     public IReadOnlyList<AppLanguage> AvailableLanguages { get; } = [AppLanguage.En, AppLanguage.Ar];
+    public IReadOnlyList<AppThemeMode> AvailableThemes { get; } = [AppThemeMode.System, AppThemeMode.Light, AppThemeMode.Dark];
 
     public event EventHandler? DatabaseRestored;
 
@@ -71,6 +76,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         TaxEnabled = s.TaxEnabled;
         DefaultTaxRateText = s.DefaultTaxRatePercent.ToString("0.##", CultureInfo.InvariantCulture);
         UiLanguage = s.UiLanguage;
+        ThemeMode = s.ThemeMode;
         AutoBackupOnExit = s.AutoBackupOnExit;
         BackupFolderPath = s.BackupFolderPath ?? string.Empty;
     }
@@ -111,7 +117,8 @@ public sealed partial class SettingsViewModel : ObservableObject
                 rate,
                 UiLanguage,
                 AutoBackupOnExit,
-                BackupFolderPath),
+                BackupFolderPath,
+                ThemeMode),
             CancellationToken.None);
 
         if (result.IsFailure)
@@ -122,6 +129,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
 
         _localization.SetLanguage(result.Value.UiLanguage);
+        _theme.SetTheme(result.Value.ThemeMode);
         StatusMessage = _localization.GetString("Common.SavedSuccess", "Changes saved successfully.");
     }
 

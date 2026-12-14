@@ -4,13 +4,18 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
-            <TextBlock Text="{DynamicResource Users.Header}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,18" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <ui:SymbolIcon Symbol="People24" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center" />
+                <TextBlock Text="{DynamicResource Users.Header}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
 
             <!-- Change My Password -->
-            <Border Padding="16" Margin="0,0,0,20" BorderThickness="1" CornerRadius="6"
-                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
                 <StackPanel>
-                    <TextBlock Text="{DynamicResource Users.ChangePasswordTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Key24" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{DynamicResource Users.ChangePasswordTitle}" FontSize="16" FontWeight="SemiBold" />
+                    </StackPanel>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -22,14 +27,15 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="{DynamicResource Users.CurrentPassword}" Margin="0,0,0,4" />
-                            <PasswordBox x:Name="CurrentPasswordBox" PasswordChanged="OnCurrentPasswordChanged" />
+                            <ui:PasswordBox x:Name="CurrentPasswordBox" Icon="{ui:SymbolIcon LockClosed24}" PasswordChanged="OnCurrentPasswordChanged" />
                         </StackPanel>
                         <StackPanel Grid.Column="2">
                             <TextBlock Text="{DynamicResource Users.NewPassword}" Margin="0,0,0,4" />
-                            <PasswordBox x:Name="NewPasswordBox" PasswordChanged="OnNewPasswordChanged" />
+                            <ui:PasswordBox x:Name="NewPasswordBox" Icon="{ui:SymbolIcon LockClosed24}" PasswordChanged="OnNewPasswordChanged" />
                         </StackPanel>
                         <ui:Button Grid.Column="4"
                                    Appearance="Primary"
+                                   Icon="{ui:SymbolIcon Save24}"
                                    VerticalAlignment="Bottom"
                                    Content="{DynamicResource Users.UpdatePassword}"
                                    Command="{Binding ChangePasswordCommand}" />
@@ -41,10 +47,12 @@
 
             <!-- Admin User Management -->
             <StackPanel Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}">
-                <Border Padding="16" Margin="0,0,0,20" BorderThickness="1" CornerRadius="6"
-                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock Text="{DynamicResource Users.CreateUserTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <ui:SymbolIcon Symbol="PersonAdd24" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Users.CreateUserTitle}" FontSize="16" FontWeight="SemiBold" />
+                        </StackPanel>
 
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -58,11 +66,11 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="{DynamicResource Login.Username}" Margin="0,0,0,4" />
-                                <ui:TextBox Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:TextBox Icon="{ui:SymbolIcon Person24}" Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="{DynamicResource Login.Password}" Margin="0,0,0,4" />
-                                <PasswordBox x:Name="NewUserPasswordBox" PasswordChanged="OnNewUserPasswordChanged" />
+                                <ui:PasswordBox x:Name="NewUserPasswordBox" Icon="{ui:SymbolIcon LockClosed24}" PasswordChanged="OnNewUserPasswordChanged" />
                             </StackPanel>
                             <StackPanel Grid.Column="4">
                                 <TextBlock Text="{DynamicResource Common.Role}" Margin="0,0,0,4" />
@@ -70,6 +78,7 @@
                             </StackPanel>
                             <ui:Button Grid.Column="6"
                                        Appearance="Primary"
+                                       Icon="{ui:SymbolIcon Add24}"
                                        VerticalAlignment="Bottom"
                                        Content="{DynamicResource Users.CreateUser}"
                                        Command="{Binding CreateUserCommand}" />
@@ -84,11 +93,12 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{DynamicResource Login.Username}" Binding="{Binding Username}" Width="*" />
                         <DataGridTextColumn Header="{DynamicResource Common.Role}" Binding="{Binding Role}" Width="140" />
-                        <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive}" Width="100" />
-                        <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="140">
+                        <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="100" />
+                        <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="150">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <ui:Button Content="{DynamicResource Users.Activate}"
+                                    <ui:Button Icon="{ui:SymbolIcon ToggleLeft24}"
+                                               Content="{DynamicResource Users.Activate}"
                                                Command="{Binding DataContext.ToggleActiveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}"
                                                Margin="4" />
