@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MiniTrade.Application.Features.Auth;
 using MiniTrade.Application.Features.Contacts;
 using MiniTrade.Application.Features.Items;
+using MiniTrade.Application.Features.Purchases;
 using MiniTrade.Application.Features.Settings;
 using MiniTrade.Application.Validators;
 
@@ -63,6 +64,10 @@ public static class DependencyInjection
         services.AddTransient<ArchiveClientHandler>();
         services.AddTransient<DeleteClientHandler>();
         services.AddTransient<GetClientStatementHandler>();
+
+        services.AddTransient<CreatePurchaseInvoiceHandler>();
+        services.AddTransient<ListPurchasesHandler>();
+        services.AddTransient<GetPurchaseDetailHandler>();
 
         return services;
     }
