@@ -44,6 +44,8 @@ public static class DependencyInjection
         services.AddScoped<IItemRepository, ItemRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         services.AddScoped<IItemTypeRepository, ItemTypeRepository>();
+        services.AddScoped<IStoreRepository, StoreRepository>();
+        services.AddScoped<IClientRepository, ClientRepository>();
 
         services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
         services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();

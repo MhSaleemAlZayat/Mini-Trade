@@ -27,6 +27,8 @@
     <sys:String x:Key="Common.IssueDetected">يوجد تنبيه</sys:String>
     <sys:String x:Key="Common.SavedSuccess">تم حفظ التغييرات بنجاح.</sys:String>
     <sys:String x:Key="Common.UnexpectedError">حدث خطأ غير متوقع. يرجى مراجعة مجلد السجلات للتفاصيل.</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteTitle">تأكيد الحذف</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteMessage">هل أنت متأكد من حذف '{0}' نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</sys:String>
 
     <!-- Setup -->
     <sys:String x:Key="Setup.Title">الإعداد الأولي — ميني تريد</sys:String>
@@ -50,6 +52,7 @@
     <!-- Navigation -->
     <sys:String x:Key="Nav.Dashboard">لوحة المعلومات</sys:String>
     <sys:String x:Key="Nav.Inventory">المخزون</sys:String>
+    <sys:String x:Key="Nav.Contacts">الموردون والعملاء</sys:String>
     <sys:String x:Key="Nav.Manufacturing">التصنيع والتجميع</sys:String>
     <sys:String x:Key="Nav.Purchases">المشتريات</sys:String>
     <sys:String x:Key="Nav.Sales">المبيعات</sys:String>
@@ -59,6 +62,7 @@
     <sys:String x:Key="Nav.Settings">الإعدادات</sys:String>
     <sys:String x:Key="Nav.Diagnostics">فحص النظام</sys:String>
     <sys:String x:Key="Nav.SignOut">تسجيل الخروج</sys:String>
+    <sys:String x:Key="Nav.ToggleMenu">إظهار / إخفاء القائمة الرئيسية</sys:String>
 
     <!-- Users & Security -->
     <sys:String x:Key="Users.Header">حسابات المستخدمين وكلمة المرور</sys:String>
@@ -153,6 +157,24 @@
     <sys:String x:Key="Inv.TagName">الاسم</sys:String>
     <sys:String x:Key="Inv.SaveTag">حفظ</sys:String>
 
+    <!-- Contacts (Stores & Clients) -->
+    <sys:String x:Key="Contacts.Header">المتاجر (الموردون) والعملاء</sys:String>
+    <sys:String x:Key="Contacts.TabStores">المتاجر (الموردون)</sys:String>
+    <sys:String x:Key="Contacts.TabClients">العملاء</sys:String>
+    <sys:String x:Key="Contacts.SearchPlaceholder">بحث بالاسم أو الهاتف...</sys:String>
+    <sys:String x:Key="Contacts.NewContact">جهة اتصال جديدة</sys:String>
+    <sys:String x:Key="Contacts.EditContact">تعديل جهة اتصال</sys:String>
+    <sys:String x:Key="Contacts.Notes">ملاحظات</sys:String>
+    <sys:String x:Key="Contacts.TotalVolume">إجمالي التعامل</sys:String>
+    <sys:String x:Key="Contacts.TotalSettled">إجمالي المدفوع / المحصّل</sys:String>
+    <sys:String x:Key="Contacts.BalanceDue">الرصيد المستحق</sys:String>
+    <sys:String x:Key="Contacts.Statement">كشف حساب</sys:String>
+    <sys:String x:Key="Contacts.Debit">مدين</sys:String>
+    <sys:String x:Key="Contacts.Credit">دائن</sys:String>
+    <sys:String x:Key="Contacts.RunningBalance">الرصيد التراكمي</sys:String>
+    <sys:String x:Key="Contacts.ToggleActive">تفعيل / تعطيل</sys:String>
+    <sys:String x:Key="Contacts.ShowDisabled">إظهار المعطّلين</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">هذا الحساب معطّل حالياً.</sys:String>
@@ -196,4 +218,12 @@
     <sys:String x:Key="Error.Catalog.TagInUse">لا يمكن حذف تصنيف أو نوع مرتبط بمنتجات حالية. يمكنك تعطيله بدلاً من ذلك.</sys:String>
     <sys:String x:Key="Error.Catalog.CategoryNotFound">لم يتم العثور على التصنيف.</sys:String>
     <sys:String x:Key="Error.Catalog.ItemTypeNotFound">لم يتم العثور على النوع.</sys:String>
+    <sys:String x:Key="Error.Contacts.NameInvalid">يجب أن يكون اسم جهة الاتصال بين 1 و120 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Contacts.PhoneInvalid">يجب ألا يتجاوز رقم الهاتف 40 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Contacts.AddressInvalid">يجب ألا يتجاوز العنوان 250 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Contacts.NotesInvalid">يجب ألا تتجاوز الملاحظات 500 حرف.</sys:String>
+    <sys:String x:Key="Error.Contacts.DuplicateName">توجد جهة اتصال بهذا الاسم بالفعل.</sys:String>
+    <sys:String x:Key="Error.Contacts.HasHistory">لا يمكن حذف جهة اتصال مرتبطة بفواتير أو مدفوعات. يمكنك تعطيلها بدلاً من ذلك.</sys:String>
+    <sys:String x:Key="Error.Contacts.StoreNotFound">لم يتم العثور على المتجر.</sys:String>
+    <sys:String x:Key="Error.Contacts.ClientNotFound">لم يتم العثور على العميل.</sys:String>
 </ResourceDictionary>

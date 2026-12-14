@@ -30,6 +30,7 @@ public sealed class InventoryViewModelTests : IDisposable
         services.AddLogging(b => b.SetMinimumLevel(LogLevel.Warning));
         services.AddSingleton<ICurrentUserService>(new TestUser());
         services.AddSingleton<ILocalizationService, LocalizationService>();
+        services.AddSingleton<IDialogService>(NSubstitute.Substitute.For<IDialogService>());
         services.AddApplication();
         services.AddInfrastructure(new InfrastructureOptions(_dbPath, Path.Combine(_tempDir, "logs")));
         services.AddTransient<InventoryViewModel>();

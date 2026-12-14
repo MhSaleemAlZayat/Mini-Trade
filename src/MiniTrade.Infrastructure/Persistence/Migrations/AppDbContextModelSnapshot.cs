@@ -48,6 +48,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.ToTable("categories", (string)null);
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.Client", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<string>("Address").HasMaxLength(250).HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<bool>("IsActive").HasColumnType("INTEGER");
+            b.Property<string>("Name").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<string>("NormalizedName").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<string>("Phone").HasMaxLength(40).HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("NormalizedName").IsUnique();
+            b.ToTable("clients", (string)null);
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.Item", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -117,6 +132,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.HasKey("Id");
             b.HasIndex("ItemId", "OccurredAtUtc");
             b.ToTable("stock_movements", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.Store", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<string>("Address").HasMaxLength(250).HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<bool>("IsActive").HasColumnType("INTEGER");
+            b.Property<string>("Name").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<string>("NormalizedName").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<string>("Phone").HasMaxLength(40).HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("NormalizedName").IsUnique();
+            b.ToTable("stores", (string)null);
         });
 
         modelBuilder.Entity("MiniTrade.Domain.Entities.User", b =>

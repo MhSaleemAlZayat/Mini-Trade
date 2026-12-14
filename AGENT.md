@@ -146,6 +146,7 @@ Mini-Trade/
 - Support **`AppThemeMode`** (`System`, `Light`, `Dark`) persisted in `AppSettings.ThemeMode` and switchable live via `IThemeService` (`WPF-UI` `ApplicationThemeManager` + `SystemThemeWatcher`).
 - Use `ui:FluentWindow` (`WindowBackdropType="Mica"`, `ExtendsContentIntoTitleBar="True"`, `ui:TitleBar`) and consistent `ui:SymbolIcon` icons across navigation, theme controls, and primary actions.
 - **No Hardcoded Light/Dark Brushes:** Always use dynamic Fluent theme brushes (`CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`, `ControlStrokeColorDefaultBrush`, etc.) and theme-aware `DataGrid` styles so every screen is crisp and high-contrast in both Light and Dark modes.
+- **Destructive Action Confirmation (Mandatory Rule):** Deleting any record in the UI (Clients, Stores, Categories, Item Types, BOM Recipes, or any future deletable entity) MUST first display a localized warning confirmation dialog (`IDialogService.Confirm(...)` naming the target record, defaulting to `No`, and respecting active Arabic RTL / English LTR direction). Never delete any record directly on click.
 
 ---
 
@@ -190,7 +191,8 @@ Enforced via `Domain` invariants AND `FluentValidation` in `Application/Validato
 
 3. **Stores & Clients:**
    - `Name`: Required (`1–120` chars). Optional phone, address, and notes.
-   - Cannot delete a Store or Client that has existing invoices or payments (archive/deactivate instead, or block deletion cleanly).
+   - **No Delete With Transactions:** Cannot delete a Store or Client that has existing transactions (invoices or payments); return `Contacts.HasHistory` and require disabling instead.
+   - **Disabled Contacts Hidden from New Invoices:** Disabled (`IsActive == false`) Stores and Clients MUST NOT appear in Store/Client pickers when creating Purchase or Sales invoices (and invoice creation handlers MUST reject inactive contacts), while remaining readable on historical statements and reports.
 
 4. **Purchases & Sales Invoices:**
    - Must reference a valid active `Store` (Purchase) or `Client` (Sale).
