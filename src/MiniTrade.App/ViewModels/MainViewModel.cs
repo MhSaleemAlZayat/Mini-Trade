@@ -48,6 +48,12 @@ public sealed partial class MainViewModel : ObservableObject
 
         switch (section)
         {
+            case NavigationSection.Inventory:
+                var invVm = _services.GetRequiredService<InventoryViewModel>();
+                await invVm.InitializeAsync();
+                CurrentContent = invVm;
+                break;
+
             case NavigationSection.Users:
                 var usersVm = _services.GetRequiredService<UsersViewModel>();
                 await usersVm.LoadAsync();

@@ -107,6 +107,48 @@
     <sys:String x:Key="Placeholder.Title">وحدة جاهزة للمرحلة القادمة</sys:String>
     <sys:String x:Key="Placeholder.Description">سيتم تفعيل هذا القسم عند اكتمال الميزة الخاصة به.</sys:String>
 
+    <!-- Inventory & Catalog -->
+    <sys:String x:Key="Inv.Header">المخزون ودليل المنتجات</sys:String>
+    <sys:String x:Key="Inv.TabProducts">المنتجات</sys:String>
+    <sys:String x:Key="Inv.TabCategories">التصنيفات</sys:String>
+    <sys:String x:Key="Inv.TabTypes">الأنواع</sys:String>
+    <sys:String x:Key="Inv.SearchPlaceholder">بحث بالاسم أو الكود (SKU)...</sys:String>
+    <sys:String x:Key="Inv.LowStockOnly">المنتجات المنخفضة فقط</sys:String>
+    <sys:String x:Key="Inv.FilterCategories">تصفية بالتصنيفات</sys:String>
+    <sys:String x:Key="Inv.FilterTypes">تصفية بالأنواع</sys:String>
+    <sys:String x:Key="Inv.NewProduct">منتج جديد</sys:String>
+    <sys:String x:Key="Inv.EditProduct">تعديل منتج</sys:String>
+    <sys:String x:Key="Inv.Sku">الكود (SKU)</sys:String>
+    <sys:String x:Key="Inv.Name">الاسم</sys:String>
+    <sys:String x:Key="Inv.Unit">الوحدة (مثل قطعة، كجم)</sys:String>
+    <sys:String x:Key="Inv.Description">الوصف</sys:String>
+    <sys:String x:Key="Inv.CanPurchase">قابل للشراء</sys:String>
+    <sys:String x:Key="Inv.CanManufacture">قابل للتصنيع</sys:String>
+    <sys:String x:Key="Inv.CanSell">قابل للبيع</sys:String>
+    <sys:String x:Key="Inv.InitialQty">الكمية الافتتاحية</sys:String>
+    <sys:String x:Key="Inv.InitialCost">التكلفة الافتتاحية للوحدة</sys:String>
+    <sys:String x:Key="Inv.AvgCost">متوسط التكلفة</sys:String>
+    <sys:String x:Key="Inv.SalePrice">سعر البيع الافتراضي</sys:String>
+    <sys:String x:Key="Inv.ReorderLevel">حد إعادة الطلب</sys:String>
+    <sys:String x:Key="Inv.QtyOnHand">الرصيد الحالي</sys:String>
+    <sys:String x:Key="Inv.LowStock">نقص مخزون</sys:String>
+    <sys:String x:Key="Inv.Categories">التصنيفات</sys:String>
+    <sys:String x:Key="Inv.ItemTypes">الأنواع</sys:String>
+    <sys:String x:Key="Inv.AddCategoryOnFly">+ إضافة تصنيف</sys:String>
+    <sys:String x:Key="Inv.AddTypeOnFly">+ إضافة نوع</sys:String>
+    <sys:String x:Key="Inv.NewTagPlaceholder">اسم جديد...</sys:String>
+    <sys:String x:Key="Inv.Edit">تعديل</sys:String>
+    <sys:String x:Key="Inv.Delete">حذف</sys:String>
+    <sys:String x:Key="Inv.Clear">مسح</sys:String>
+    <sys:String x:Key="Inv.Movements">حركات المخزون</sys:String>
+    <sys:String x:Key="Inv.MovementType">نوع الحركة</sys:String>
+    <sys:String x:Key="Inv.Delta">التغير</sys:String>
+    <sys:String x:Key="Inv.BalanceAfter">الرصيد بعد</sys:String>
+    <sys:String x:Key="Inv.Reference">المرجع</sys:String>
+    <sys:String x:Key="Inv.Date">التاريخ (UTC)</sys:String>
+    <sys:String x:Key="Inv.TagName">الاسم</sys:String>
+    <sys:String x:Key="Inv.SaveTag">حفظ</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">هذا الحساب معطّل حالياً.</sys:String>
@@ -137,4 +179,17 @@
     <sys:String x:Key="Error.Backup.CreateFailed">فشل إنشاء النسخة الاحتياطية لقاعدة البيانات.</sys:String>
     <sys:String x:Key="Error.Backup.RestoreFailed">فشل استعادة قاعدة البيانات من النسخة الاحتياطية.</sys:String>
     <sys:String x:Key="Error.Backup.LiveDatabaseMissing">تعذر العثور على ملف قاعدة البيانات النشط.</sys:String>
+    <sys:String x:Key="Error.Inventory.SkuInvalid">يجب أن يكون الكود بين 1 و40 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Inventory.NameInvalid">يجب أن يكون اسم المنتج بين 1 و120 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Inventory.UnitInvalid">يجب أن تكون الوحدة بين 1 و20 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Inventory.CapabilityRequired">اختر إمكانية واحدة على الأقل (شراء أو تصنيع أو بيع).</sys:String>
+    <sys:String x:Key="Error.Inventory.NegativeValuesNotAllowed">لا يمكن أن تكون الكمية أو التكلفة أو السعر أو حد الطلب قيماً سالبة.</sys:String>
+    <sys:String x:Key="Error.Inventory.DuplicateSku">يوجد منتج مسجل بهذا الكود بالفعل.</sys:String>
+    <sys:String x:Key="Error.Inventory.ItemNotFound">لم يتم العثور على المنتج.</sys:String>
+    <sys:String x:Key="Error.Inventory.InsufficientStock">الرصيد المتاح غير كافٍ لإتمام هذه العملية.</sys:String>
+    <sys:String x:Key="Error.Catalog.NameInvalid">يجب أن يكون الاسم بين 1 و80 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Catalog.DuplicateName">يوجد تصنيف أو نوع بهذا الاسم بالفعل.</sys:String>
+    <sys:String x:Key="Error.Catalog.TagInUse">لا يمكن حذف تصنيف أو نوع مرتبط بمنتجات حالية. يمكنك تعطيله بدلاً من ذلك.</sys:String>
+    <sys:String x:Key="Error.Catalog.CategoryNotFound">لم يتم العثور على التصنيف.</sys:String>
+    <sys:String x:Key="Error.Catalog.ItemTypeNotFound">لم يتم العثور على النوع.</sys:String>
 </ResourceDictionary>
