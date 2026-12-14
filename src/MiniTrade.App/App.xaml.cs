@@ -60,6 +60,7 @@ public partial class App : System.Windows.Application
                 services.AddTransient<SetupViewModel>();
                 services.AddTransient<LoginViewModel>();
                 services.AddTransient<MainViewModel>();
+                services.AddTransient<InventoryViewModel>();
                 services.AddTransient<UsersViewModel>();
                 services.AddTransient<SettingsViewModel>();
                 services.AddTransient<DiagnosticsViewModel>();
