@@ -205,6 +205,33 @@
     <sys:String x:Key="Pur.Validation.DateRequired">يرجى اختيار تاريخ فاتورة صحيح.</sys:String>
     <sys:String x:Key="Pur.Validation.ItemRequired">يرجى اختيار المنتج.</sys:String>
 
+    <!-- Manufacturing / Assembly -->
+    <sys:String x:Key="Mfg.Header">التصنيع الخفيف والتجميع</sys:String>
+    <sys:String x:Key="Mfg.TabBuild">تجميع / تصنيع منتج</sys:String>
+    <sys:String x:Key="Mfg.TabRecipes">وصفات التصنيع (BOM)</sys:String>
+    <sys:String x:Key="Mfg.TabHistory">سجل الإنتاج</sys:String>
+    <sys:String x:Key="Mfg.OutputItem">المنتج النهائي</sys:String>
+    <sys:String x:Key="Mfg.LoadRecipe">تحميل وصفة محفوظة (اختياري)</sys:String>
+    <sys:String x:Key="Mfg.OutputQty">الكمية المنتَجة</sys:String>
+    <sys:String x:Key="Mfg.LaborCost">تكلفة العمالة / التشغيل</sys:String>
+    <sys:String x:Key="Mfg.ProducedDate">تاريخ الإنتاج</sys:String>
+    <sys:String x:Key="Mfg.ComponentItem">المكوّن / الخامة</sys:String>
+    <sys:String x:Key="Mfg.QtyUsed">الكمية المستهلكة</sys:String>
+    <sys:String x:Key="Mfg.Available">المتاح بالمخزون</sys:String>
+    <sys:String x:Key="Mfg.ShortStock">نقص</sys:String>
+    <sys:String x:Key="Mfg.AddComponent">إضافة مكوّن</sys:String>
+    <sys:String x:Key="Mfg.ComponentsCost">تكلفة المكونات</sys:String>
+    <sys:String x:Key="Mfg.TotalBatchCost">التكلفة الإجمالية للدفعة</sys:String>
+    <sys:String x:Key="Mfg.ProjectedUnitCost">تكلفة الوحدة</sys:String>
+    <sys:String x:Key="Mfg.ExecuteBuild">تنفيذ التجميع</sys:String>
+    <sys:String x:Key="Mfg.BuildSuccess">تم تنفيذ أمر الإنتاج وتحديث المخزون بنجاح.</sys:String>
+    <sys:String x:Key="Mfg.RecipeName">اسم الوصفة</sys:String>
+    <sys:String x:Key="Mfg.SaveRecipe">حفظ الوصفة</sys:String>
+    <sys:String x:Key="Mfg.OrderNumber">رقم الأمر</sys:String>
+    <sys:String x:Key="Mfg.Consumptions">المكونات المستهلكة</sys:String>
+    <sys:String x:Key="Mfg.Validation.OutputRequired">يرجى اختيار منتج قابل للتصنيع.</sys:String>
+    <sys:String x:Key="Mfg.Validation.ComponentRequired">يرجى اختيار مكوّن.</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">هذا الحساب معطّل حالياً.</sys:String>
@@ -264,4 +291,13 @@
     <sys:String x:Key="Error.Purchase.PaidAmountInvalid">يجب أن يكون المبلغ المدفوع بين 0 وإجمالي الفاتورة.</sys:String>
     <sys:String x:Key="Error.Purchase.ItemNotPurchasable">الصنف المختار معطّل أو غير قابل للشراء.</sys:String>
     <sys:String x:Key="Error.Purchase.NotFound">لم يتم العثور على فاتورة الشراء.</sys:String>
+    <sys:String x:Key="Error.Assembly.RecipeNameInvalid">يجب أن يكون اسم الوصفة بين 1 و120 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Assembly.DuplicateRecipeName">توجد وصفة بهذا الاسم بالفعل.</sys:String>
+    <sys:String x:Key="Error.Assembly.RecipeNotFound">لم يتم العثور على وصفة التصنيع.</sys:String>
+    <sys:String x:Key="Error.Assembly.OutputNotManufacturable">يجب أن يكون المنتج المختار نشطاً وقابلاً للتصنيع.</sys:String>
+    <sys:String x:Key="Error.Assembly.InvalidOutput">يجب أن تكون الكمية المنتجة أكبر من 0 وتكلفة العمالة 0 أو أكثر.</sys:String>
+    <sys:String x:Key="Error.Assembly.ComponentsRequired">يرجى إضافة مكوّن واحد على الأقل.</sys:String>
+    <sys:String x:Key="Error.Assembly.SelfConsumptionNotAllowed">لا يمكن للمنتج استهلاك نفسه كمكوّن.</sys:String>
+    <sys:String x:Key="Error.Assembly.InvalidComponentQty">يجب أن تكون كمية المكوّن أكبر من 0.</sys:String>
+    <sys:String x:Key="Error.Assembly.OrderNumberRequired">رقم أمر الإنتاج مطلوب.</sys:String>
 </ResourceDictionary>
