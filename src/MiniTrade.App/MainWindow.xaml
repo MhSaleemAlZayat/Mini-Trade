@@ -1,18 +1,20 @@
-<Window x:Class="MiniTrade.App.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-        xmlns:vm="clr-namespace:MiniTrade.App.ViewModels"
-        xmlns:pages="clr-namespace:MiniTrade.App.Views.Pages"
-        xmlns:svc="clr-namespace:MiniTrade.App.Services"
-        Title="{DynamicResource App.Title}"
-        FlowDirection="{Binding FlowDirection}"
-        Width="1120"
-        Height="720"
-        MinWidth="900"
-        MinHeight="580"
-        WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource ApplicationBackgroundBrush}">
+<ui:FluentWindow x:Class="MiniTrade.App.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:vm="clr-namespace:MiniTrade.App.ViewModels"
+                 xmlns:pages="clr-namespace:MiniTrade.App.Views.Pages"
+                 xmlns:svc="clr-namespace:MiniTrade.App.Services"
+                 Title="{DynamicResource App.Title}"
+                 FlowDirection="{Binding FlowDirection}"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 Width="1200"
+                 Height="760"
+                 MinWidth="960"
+                 MinHeight="620"
+                 WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
             <pages:InventoryView />
@@ -32,86 +34,148 @@
     </Window.Resources>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="230" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-        <!-- Sidebar -->
-        <Border Grid.Column="0"
-                Padding="14"
-                BorderThickness="0,0,1,0"
-                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
-            <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Margin="4,4,4,16">
-                    <TextBlock Text="{DynamicResource App.Title}" FontSize="20" FontWeight="Bold" />
-                    <TextBlock Text="{Binding Username}" Margin="0,4,0,0" FontWeight="SemiBold" />
-                    <TextBlock Text="{Binding RoleLabel}" Opacity="0.7" FontSize="12" />
-                </StackPanel>
+        <!-- Modern Windows 11 TitleBar -->
+        <ui:TitleBar Grid.Row="0" Title="{DynamicResource App.Title}">
+            <ui:TitleBar.Icon>
+                <ui:SymbolIcon Symbol="Box24" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
 
-                <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-                    <ui:Button Content="{DynamicResource Login.SwitchLang}"
-                               Command="{Binding ToggleLanguageCommand}"
-                               HorizontalAlignment="Stretch"
-                               Margin="0,0,0,8" />
-                    <ui:Button Content="{DynamicResource Nav.SignOut}"
-                               Command="{Binding SignOutCommand}"
-                               HorizontalAlignment="Stretch" />
-                </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="248" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel>
-                        <ui:Button Content="{DynamicResource Nav.Dashboard}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Dashboard}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Inventory}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Inventory}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Manufacturing}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Manufacturing}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Purchases}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Purchases}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Sales}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Sales}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Payments}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Payments}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Reports}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Reports}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,12" />
+            <!-- Fluent Navigation Sidebar -->
+            <Border Grid.Column="0"
+                    Margin="12,4,0,12"
+                    Padding="12"
+                    CornerRadius="10"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <DockPanel>
+                    <!-- User Badge -->
+                    <Border DockPanel.Dock="Top"
+                            Padding="10"
+                            Margin="0,0,0,14"
+                            CornerRadius="8"
+                            Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="PersonCircle24" FontSize="28" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Username}" FontWeight="SemiBold" FontSize="14" />
+                                <TextBlock Text="{Binding RoleLabel}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
 
-                        <Separator Margin="0,0,0,12" />
-
-                        <ui:Button Content="{DynamicResource Nav.Users}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Users}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Settings}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Settings}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,4" />
-                        <ui:Button Content="{DynamicResource Nav.Diagnostics}"
-                                   Command="{Binding NavigateCommand}"
-                                   CommandParameter="{x:Static svc:NavigationSection.Diagnostics}"
-                                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                    <!-- Footer Controls: Theme (System/Light/Dark), Language, Sign Out -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                        <Separator Margin="0,0,0,10" />
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="6" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:Button Grid.Column="0"
+                                       Command="{Binding CycleThemeCommand}"
+                                       HorizontalAlignment="Stretch"
+                                       Padding="8,7">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="{Binding ThemeIcon}" Margin="0,0,6,0" />
+                                    <TextBlock Text="{Binding ThemeLabel}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </ui:Button>
+                            <ui:Button Grid.Column="2"
+                                       Command="{Binding ToggleLanguageCommand}"
+                                       HorizontalAlignment="Stretch"
+                                       Padding="8,7">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="LocalLanguage24" Margin="0,0,6,0" />
+                                    <TextBlock Text="{DynamicResource Login.SwitchLang}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </ui:Button>
+                        </Grid>
+                        <ui:Button Content="{DynamicResource Nav.SignOut}"
+                                   Icon="{ui:SymbolIcon SignOut24}"
+                                   Command="{Binding SignOutCommand}"
+                                   HorizontalAlignment="Stretch"
+                                   Padding="10,8" />
                     </StackPanel>
-                </ScrollViewer>
-            </DockPanel>
-        </Border>
 
-        <!-- Content Area -->
-        <ContentControl Grid.Column="1"
-                        Margin="24"
-                        Content="{Binding CurrentContent}" />
+                    <!-- Navigation Links -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Home24}"
+                                       Content="{DynamicResource Nav.Dashboard}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Dashboard}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Box24}"
+                                       Content="{DynamicResource Nav.Inventory}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Inventory}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Wrench24}"
+                                       Content="{DynamicResource Nav.Manufacturing}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Manufacturing}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Cart24}"
+                                       Content="{DynamicResource Nav.Purchases}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Purchases}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Receipt24}"
+                                       Content="{DynamicResource Nav.Sales}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Sales}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Wallet24}"
+                                       Content="{DynamicResource Nav.Payments}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Payments}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon DataBarVertical24}"
+                                       Content="{DynamicResource Nav.Reports}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Reports}" />
+
+                            <Separator Margin="0,8,0,10" />
+
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon People24}"
+                                       Content="{DynamicResource Nav.Users}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Users}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon Settings24}"
+                                       Content="{DynamicResource Nav.Settings}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Settings}" />
+                            <ui:Button Style="{StaticResource SidebarNavButtonStyle}"
+                                       Icon="{ui:SymbolIcon HeartPulse24}"
+                                       Content="{DynamicResource Nav.Diagnostics}"
+                                       Command="{Binding NavigateCommand}"
+                                       CommandParameter="{x:Static svc:NavigationSection.Diagnostics}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Workspace Content -->
+            <ContentControl Grid.Column="1"
+                            Margin="20,4,20,16"
+                            Content="{Binding CurrentContent}" />
+        </Grid>
     </Grid>
-</Window>
+</ui:FluentWindow>

@@ -20,6 +20,7 @@ Build a **100% local-first, offline-capable Windows desktop application** for sm
 - **Strict Financial Integrity:** Exact decimal/integer arithmetic (no `double`/`float` rounding drift), atomic ACID transactions across stock + balances + ledger, and immutable posted financial history.
 - **Clean Separation of Concerns:** Business rules, accounting math, and validation live strictly in `Domain` and `Application`, completely decoupled from WPF UI and SQLite/QuestPDF infrastructure.
 - **Bilingual Native (Arabic RTL & English LTR):** Full right-to-left (Arabic) and left-to-right (English) support across the WPF UI, validation messages, reports, and printable PDF invoices.
+- **Modern Windows 11 Fluent UX:** Native Fluent styling (`WPF-UI` `FluentWindow`, Mica backdrop, `SymbolIcon` iconography) with full **Light**, **Dark**, and **System** (OS-synced) theme support using dynamic theme brushes (zero hardcoded light-only colors).
 
 ---
 
@@ -41,8 +42,8 @@ Mini-Trade/
 │   │   │                                  # ItemType, ItemCategory, ItemTypeAssignment, Store, Client,
 │   │   │                                  # BomRecipe, BomRecipeLine, ProductionOrder,
 │   │   │                                  # PurchaseInvoice, SalesInvoice, Payment, LedgerEntry
-│   │   ├── Enums/                         # UserRole, AppLanguage (En, Ar), TaxMode, PaymentDirection,
-│   │   │                                  # PaymentMethod, LedgerEntryType, LedgerAccount
+│   │   ├── Enums/                         # UserRole, AppLanguage (En, Ar), AppThemeMode (System, Light, Dark),
+│   │   │                                  # TaxMode, PaymentDirection, PaymentMethod, LedgerEntryType, LedgerAccount
 │   │   ├── ValueObjects/                  # Money, Quantity, TaxRate, Sku, Username
 │   │   └── Exceptions/                    # DomainException, InsufficientStockException
 │   │
@@ -98,7 +99,7 @@ Mini-Trade/
 │       ├── Views/                         # XAML Pages/Windows (Login, Dashboard, Inventory, Assembly,
 │       │                                  # Purchases, Sales, Payments, Reports, Settings)
 │       ├── Services/                      # INavigationService, IDialogService, ILocalizationService,
-│       │                                  # CurrentUserSession (manages Culture + FlowDirection)
+│       │                                  # IThemeService (System/Light/Dark), CurrentUserSession
 │       ├── Converters/                    # Value converters (Currency formatting, Visibility, etc.)
 │       ├── App.xaml.cs                    # Generic Host DI setup, migrations, QuestPDF license init
 │       └── MainWindow.xaml
@@ -140,6 +141,11 @@ Mini-Trade/
 - Support generating Purchase & Sales PDFs in **Arabic (RTL)** or **English (LTR)** (matching active language or invoice export preference).
 - Use QuestPDF's RTL layout support (`ContentFromRightToLeft()` for `ar`, `ContentFromLeftToRight()` for `en`) and configure an Arabic-capable Unicode font (e.g., `Segoe UI`, `Tahoma`, `Cairo`, or bundled `Noto Sans Arabic` TTF) so Arabic text shapes and joins properly.
 - All PDF headings, table columns, subtotal/VAT labels, and paid/due summaries must be localized in both `ar` and `en`.
+
+### Modern Windows 11 UI & Theming Rules
+- Support **`AppThemeMode`** (`System`, `Light`, `Dark`) persisted in `AppSettings.ThemeMode` and switchable live via `IThemeService` (`WPF-UI` `ApplicationThemeManager` + `SystemThemeWatcher`).
+- Use `ui:FluentWindow` (`WindowBackdropType="Mica"`, `ExtendsContentIntoTitleBar="True"`, `ui:TitleBar`) and consistent `ui:SymbolIcon` icons across navigation, theme controls, and primary actions.
+- **No Hardcoded Light/Dark Brushes:** Always use dynamic Fluent theme brushes (`CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`, `ControlStrokeColorDefaultBrush`, etc.) and theme-aware `DataGrid` styles so every screen is crisp and high-contrast in both Light and Dark modes.
 
 ---
 
@@ -323,3 +329,4 @@ Detailed requirements, domain contracts, validation rules, PR slice breakdowns, 
 | 07 | Sales Operations & Bilingual Printable PDF Invoices          | 04    | [07-sales-and-pdf-invoices.md](docs/features/07-sales-and-pdf-invoices.md)     |
 | 08 | Store/Client Payments & Immutable Debit/Credit Ledger        | 04    | [08-payments-and-ledger.md](docs/features/08-payments-and-ledger.md)           |
 | 09 | Financial Reports & Executive Dashboard                      | 05    | [09-financial-reports-dashboard.md](docs/features/09-financial-reports-dashboard.md) |
+| 10 | Modern Windows 11 Fluent UI, Theming (Light/Dark/System) & Icons | 02 | [10-modern-fluent-ui-theming.md](docs/features/10-modern-fluent-ui-theming.md) |

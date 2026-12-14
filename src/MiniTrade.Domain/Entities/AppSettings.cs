@@ -26,7 +26,8 @@ public sealed class AppSettings : Entity<int>
         decimal defaultTaxRatePercent,
         AppLanguage uiLanguage,
         bool autoBackupOnExit,
-        string? backupFolderPath) : base(id)
+        string? backupFolderPath,
+        AppThemeMode themeMode = AppThemeMode.System) : base(id)
     {
         BusinessName = businessName;
         Address = address;
@@ -36,6 +37,7 @@ public sealed class AppSettings : Entity<int>
         TaxEnabled = taxEnabled;
         DefaultTaxRatePercent = defaultTaxRatePercent;
         UiLanguage = uiLanguage;
+        ThemeMode = themeMode;
         AutoBackupOnExit = autoBackupOnExit;
         BackupFolderPath = backupFolderPath;
     }
@@ -48,6 +50,7 @@ public sealed class AppSettings : Entity<int>
     public bool TaxEnabled { get; private set; }
     public decimal DefaultTaxRatePercent { get; private set; }
     public AppLanguage UiLanguage { get; private set; }
+    public AppThemeMode ThemeMode { get; private set; } = AppThemeMode.System;
     public bool AutoBackupOnExit { get; private set; }
     public string? BackupFolderPath { get; private set; }
     public DateTimeOffset? LastBackupAtUtc { get; private set; }
@@ -62,7 +65,8 @@ public sealed class AppSettings : Entity<int>
         TaxRate defaultTaxRate,
         AppLanguage uiLanguage,
         bool autoBackupOnExit = false,
-        string? backupFolderPath = null)
+        string? backupFolderPath = null,
+        AppThemeMode themeMode = AppThemeMode.System)
     {
         var settings = new AppSettings(
             SingletonId,
@@ -87,7 +91,8 @@ public sealed class AppSettings : Entity<int>
             defaultTaxRate,
             uiLanguage,
             autoBackupOnExit,
-            backupFolderPath);
+            backupFolderPath,
+            themeMode);
 
         return updateResult.IsSuccess
             ? settings
@@ -104,7 +109,8 @@ public sealed class AppSettings : Entity<int>
         TaxRate defaultTaxRate,
         AppLanguage uiLanguage,
         bool autoBackupOnExit,
-        string? backupFolderPath)
+        string? backupFolderPath,
+        AppThemeMode themeMode = AppThemeMode.System)
     {
         var trimmedName = businessName.Trim();
         var trimmedCode = currencyCode.Trim().ToUpperInvariant();
@@ -133,6 +139,7 @@ public sealed class AppSettings : Entity<int>
         TaxEnabled = taxEnabled;
         DefaultTaxRatePercent = taxEnabled ? defaultTaxRate.Percent : 0m;
         UiLanguage = uiLanguage;
+        ThemeMode = themeMode;
         AutoBackupOnExit = autoBackupOnExit;
         BackupFolderPath = string.IsNullOrWhiteSpace(backupFolderPath) ? null : backupFolderPath.Trim();
 

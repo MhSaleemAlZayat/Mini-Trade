@@ -8,6 +8,10 @@
     <sys:String x:Key="Common.Language">اللغة</sys:String>
     <sys:String x:Key="Common.English">English</sys:String>
     <sys:String x:Key="Common.Arabic">العربية</sys:String>
+    <sys:String x:Key="Common.Theme">المظهر</sys:String>
+    <sys:String x:Key="Theme.System">النظام</sys:String>
+    <sys:String x:Key="Theme.Light">فاتح</sys:String>
+    <sys:String x:Key="Theme.Dark">داكن</sys:String>
     <sys:String x:Key="Common.Save">حفظ</sys:String>
     <sys:String x:Key="Common.Refresh">تحديث</sys:String>
     <sys:String x:Key="Common.Active">نشط</sys:String>
