@@ -81,6 +81,13 @@
     <sys:String x:Key="Settings.BackupFolder">مسار مجلد النسخ الاحتياطي</sys:String>
     <sys:String x:Key="Settings.Browse">استعراض...</sys:String>
     <sys:String x:Key="Settings.AdminNote">المديرون فقط يمكنهم تعديل إعدادات النظام.</sys:String>
+    <sys:String x:Key="Settings.BackupSection">النسخ الاحتياطي والاستعادة لقاعدة البيانات</sys:String>
+    <sys:String x:Key="Settings.BackupNow">نسخ احتياطي الآن...</sys:String>
+    <sys:String x:Key="Settings.RestoreNow">استعادة قاعدة البيانات...</sys:String>
+    <sys:String x:Key="Settings.BackupSuccess">تم حفظ النسخة الاحتياطية لقاعدة البيانات بنجاح.</sys:String>
+    <sys:String x:Key="Settings.RestoreConfirmTitle">تأكيد استعادة قاعدة البيانات</sys:String>
+    <sys:String x:Key="Settings.RestoreConfirmMessage">ستؤدي الاستعادة إلى استبدال قاعدة البيانات الحالية بالنسخة المختارة (مع حفظ نسخة أمان تلقائية أولاً) وإعادتك لشاشة تسجيل الدخول. هل تريد المتابعة؟</sys:String>
+    <sys:String x:Key="Settings.RestoreSuccess">تمت استعادة قاعدة البيانات بنجاح. يرجى تسجيل الدخول مرة أخرى.</sys:String>
 
     <!-- Diagnostics -->
     <sys:String x:Key="Diag.Header">تشخيص وفحص النظام المحلي</sys:String>
@@ -120,4 +127,14 @@
     <sys:String x:Key="Error.Settings.CurrencyCodeInvalid">يجب أن يكون رمز العملة بين 1 و10 أحرف.</sys:String>
     <sys:String x:Key="Error.Settings.CurrencySymbolInvalid">يجب أن تكون علامة العملة بين 1 و5 أحرف.</sys:String>
     <sys:String x:Key="Error.Tax.RateRange">يجب أن تكون نسبة الضريبة بين 0 و100.</sys:String>
+    <sys:String x:Key="Error.Backup.DestinationRequired">يرجى تحديد مسار ملف النسخ الاحتياطي أو إعداد مجلد النسخ.</sys:String>
+    <sys:String x:Key="Error.Backup.SourceRequired">يرجى اختيار ملف نسخة احتياطية للاستعادة.</sys:String>
+    <sys:String x:Key="Error.Backup.SourceNotFound">ملف النسخة الاحتياطية المختار غير موجود.</sys:String>
+    <sys:String x:Key="Error.Backup.InvalidFile">الملف المختار ليس قاعدة بيانات SQLite صالحة.</sys:String>
+    <sys:String x:Key="Error.Backup.InvalidSchema">النسخة المختارة لا تحتوي على بنية قاعدة بيانات ميني تريد صالحة.</sys:String>
+    <sys:String x:Key="Error.Backup.IncompatibleSchema">تم إنشاء هذه النسخة بإصدار أحدث غير متوافق من التطبيق.</sys:String>
+    <sys:String x:Key="Error.Backup.SameAsLiveDatabase">لا يمكن الكتابة فوق ملف قاعدة البيانات النشط أو الاستعادة منه مباشرة.</sys:String>
+    <sys:String x:Key="Error.Backup.CreateFailed">فشل إنشاء النسخة الاحتياطية لقاعدة البيانات.</sys:String>
+    <sys:String x:Key="Error.Backup.RestoreFailed">فشل استعادة قاعدة البيانات من النسخة الاحتياطية.</sys:String>
+    <sys:String x:Key="Error.Backup.LiveDatabaseMissing">تعذر العثور على ملف قاعدة البيانات النشط.</sys:String>
 </ResourceDictionary>

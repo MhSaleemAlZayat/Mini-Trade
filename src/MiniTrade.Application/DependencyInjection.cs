@@ -23,6 +23,9 @@ public static class DependencyInjection
         services.AddTransient<GetAppSettingsHandler>();
         services.AddTransient<UpdateAppSettingsHandler>();
         services.AddTransient<GetSystemHealthHandler>();
+        services.AddTransient<BackupDatabaseHandler>();
+        services.AddTransient<ValidateBackupHandler>();
+        services.AddTransient<RestoreDatabaseHandler>();
 
         return services;
     }

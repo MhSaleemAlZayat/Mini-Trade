@@ -56,6 +56,7 @@ public sealed partial class MainViewModel : ObservableObject
 
             case NavigationSection.Settings:
                 var settingsVm = _services.GetRequiredService<SettingsViewModel>();
+                settingsVm.DatabaseRestored += (_, _) => SignOut();
                 await settingsVm.LoadAsync();
                 CurrentContent = settingsVm;
                 break;

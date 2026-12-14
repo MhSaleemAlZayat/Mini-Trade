@@ -44,6 +44,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     public bool IsAdmin => _currentUser.Role == UserRole.Admin;
     public IReadOnlyList<AppLanguage> AvailableLanguages { get; } = [AppLanguage.En, AppLanguage.Ar];
 
+    public event EventHandler? DatabaseRestored;
+
     [RelayCommand]
     public async Task LoadAsync()
     {
@@ -121,5 +123,82 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         _localization.SetLanguage(result.Value.UiLanguage);
         StatusMessage = _localization.GetString("Common.SavedSuccess", "Changes saved successfully.");
+    }
+
+    [RelayCommand]
+    private async Task BackupNowAsync()
+    {
+        StatusMessage = null;
+        IsError = false;
+
+        var defaultName = $"minitrade-backup-{DateTime.UtcNow:yyyyMMdd-HHmmss}.db";
+        var destPath = _dialogs.SaveFile(defaultName, "SQLite Database (*.db)|*.db", BackupFolderPath);
+        if (string.IsNullOrWhiteSpace(destPath))
+        {
+            return;
+        }
+
+        await using var scope = _scopeFactory.CreateAsyncScope();
+        var handler = scope.ServiceProvider.GetRequiredService<BackupDatabaseHandler>();
+        var result = await handler.HandleAsync(new BackupDatabaseCommand(destPath), CancellationToken.None);
+        if (result.IsFailure)
+        {
+            StatusMessage = _localization.TranslateError(result.Error);
+            IsError = true;
+            return;
+        }
+
+        StatusMessage = $"{_localization.GetString("Settings.BackupSuccess", "Backup saved.")} ({result.Value.FilePath})";
+    }
+
+    [RelayCommand]
+    private async Task RestoreNowAsync()
+    {
+        StatusMessage = null;
+        IsError = false;
+
+        var sourcePath = _dialogs.OpenFile("SQLite Database (*.db)|*.db", BackupFolderPath);
+        if (string.IsNullOrWhiteSpace(sourcePath))
+        {
+            return;
+        }
+
+        await using var scope = _scopeFactory.CreateAsyncScope();
+        var validate = scope.ServiceProvider.GetRequiredService<ValidateBackupHandler>();
+        var preview = await validate.HandleAsync(new ValidateBackupQuery(sourcePath), CancellationToken.None);
+        if (preview.IsFailure)
+        {
+            StatusMessage = _localization.TranslateError(preview.Error);
+            IsError = true;
+            return;
+        }
+
+        if (!preview.Value.IsCompatible)
+        {
+            StatusMessage = _localization.GetString("Error.Backup.IncompatibleSchema", "Incompatible backup version.");
+            IsError = true;
+            return;
+        }
+
+        var confirmed = _dialogs.Confirm(
+            _localization.GetString("Settings.RestoreConfirmMessage", "Restore database and return to Login?"),
+            _localization.GetString("Settings.RestoreConfirmTitle", "Confirm Restore"));
+
+        if (!confirmed)
+        {
+            return;
+        }
+
+        var restore = scope.ServiceProvider.GetRequiredService<RestoreDatabaseHandler>();
+        var result = await restore.HandleAsync(new RestoreDatabaseCommand(sourcePath), CancellationToken.None);
+        if (result.IsFailure)
+        {
+            StatusMessage = _localization.TranslateError(result.Error);
+            IsError = true;
+            return;
+        }
+
+        _dialogs.ShowInfo(_localization.GetString("Settings.RestoreSuccess", "Database restored. Please sign in again."));
+        DatabaseRestored?.Invoke(this, EventArgs.Empty);
     }
 }

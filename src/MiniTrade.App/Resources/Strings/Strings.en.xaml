@@ -81,6 +81,13 @@
     <sys:String x:Key="Settings.BackupFolder">Backup Folder Path</sys:String>
     <sys:String x:Key="Settings.Browse">Browse...</sys:String>
     <sys:String x:Key="Settings.AdminNote">Only Administrators can modify business settings.</sys:String>
+    <sys:String x:Key="Settings.BackupSection">Database Backup &amp; Restore</sys:String>
+    <sys:String x:Key="Settings.BackupNow">Backup Now...</sys:String>
+    <sys:String x:Key="Settings.RestoreNow">Restore Database...</sys:String>
+    <sys:String x:Key="Settings.BackupSuccess">Database backup saved successfully.</sys:String>
+    <sys:String x:Key="Settings.RestoreConfirmTitle">Confirm Database Restore</sys:String>
+    <sys:String x:Key="Settings.RestoreConfirmMessage">Restoring will replace your active database with the selected backup (a pre-restore safety copy will be saved first) and sign you out to the Login screen. Continue?</sys:String>
+    <sys:String x:Key="Settings.RestoreSuccess">Database restored successfully. Please sign in again.</sys:String>
 
     <!-- Diagnostics -->
     <sys:String x:Key="Diag.Header">Local System Diagnostics</sys:String>
@@ -120,4 +127,14 @@
     <sys:String x:Key="Error.Settings.CurrencyCodeInvalid">Currency code must be between 1 and 10 characters.</sys:String>
     <sys:String x:Key="Error.Settings.CurrencySymbolInvalid">Currency symbol must be between 1 and 5 characters.</sys:String>
     <sys:String x:Key="Error.Tax.RateRange">Tax rate percentage must be between 0 and 100.</sys:String>
+    <sys:String x:Key="Error.Backup.DestinationRequired">Please select a backup file path or configure a backup folder.</sys:String>
+    <sys:String x:Key="Error.Backup.SourceRequired">Please select a backup file to restore.</sys:String>
+    <sys:String x:Key="Error.Backup.SourceNotFound">The selected backup file was not found.</sys:String>
+    <sys:String x:Key="Error.Backup.InvalidFile">The selected file is not a valid SQLite database.</sys:String>
+    <sys:String x:Key="Error.Backup.InvalidSchema">The selected backup does not contain a valid Mini-Trade database.</sys:String>
+    <sys:String x:Key="Error.Backup.IncompatibleSchema">This backup was created by a newer incompatible version of Mini-Trade.</sys:String>
+    <sys:String x:Key="Error.Backup.SameAsLiveDatabase">Cannot overwrite or restore directly from the active database file.</sys:String>
+    <sys:String x:Key="Error.Backup.CreateFailed">Failed to create the database backup.</sys:String>
+    <sys:String x:Key="Error.Backup.RestoreFailed">Failed to restore the database from backup.</sys:String>
+    <sys:String x:Key="Error.Backup.LiveDatabaseMissing">The active database file could not be found.</sys:String>
 </ResourceDictionary>

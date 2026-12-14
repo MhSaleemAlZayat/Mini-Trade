@@ -7,7 +7,9 @@ using MiniTrade.App.Services;
 using MiniTrade.App.ViewModels;
 using MiniTrade.App.Views;
 using MiniTrade.Application;
+using MiniTrade.Application.Abstractions.Backup;
 using MiniTrade.Application.Abstractions.Diagnostics;
+using MiniTrade.Application.Abstractions.Persistence;
 using MiniTrade.Application.Abstractions.Security;
 using MiniTrade.Application.Features.Auth;
 using MiniTrade.Application.Features.Settings;
@@ -191,10 +193,11 @@ public partial class App : System.Windows.Application
             window.Close();
         };
 
-        window.Closed += (_, _) =>
+        window.Closed += async (_, _) =>
         {
             if (signingOut)
             {
+                await ApplySavedLanguageAsync();
                 ShowLoginWindow();
             }
             else
@@ -245,11 +248,55 @@ public partial class App : System.Windows.Application
     {
         if (_host is not null)
         {
+            await TryAutoBackupOnExitAsync();
             await _host.StopAsync(TimeSpan.FromSeconds(5));
             _host.Dispose();
         }
 
         await Log.CloseAndFlushAsync();
         base.OnExit(e);
+    }
+
+    private async Task TryAutoBackupOnExitAsync()
+    {
+        if (_host is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var scope = _host.Services.CreateAsyncScope();
+            var settingsRepo = scope.ServiceProvider.GetRequiredService<ISettingsRepository>();
+            var settings = await settingsRepo.GetAsync(CancellationToken.None);
+            if (settings is null || !settings.AutoBackupOnExit || string.IsNullOrWhiteSpace(settings.BackupFolderPath))
+            {
+                return;
+            }
+
+            var backupService = scope.ServiceProvider.GetRequiredService<IDatabaseBackupService>();
+            var dest = Path.Combine(
+                settings.BackupFolderPath,
+                $"minitrade-auto-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}.db");
+
+            var result = await backupService.CreateBackupAsync(dest, CancellationToken.None);
+            if (result.IsSuccess)
+            {
+                settings.MarkBackupCompleted(result.Value.CompletedAtUtc);
+                var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+                await uow.SaveChangesAsync(CancellationToken.None);
+                _host.Services.GetService<IAppMetrics>()?.RecordBackupOperation("backup", true);
+                Log.Information("Auto-backup completed on exit ({SizeBytes} bytes)", result.Value.FileSizeBytes);
+            }
+            else
+            {
+                _host.Services.GetService<IAppMetrics>()?.RecordBackupOperation("backup", false);
+                Log.Warning("Auto-backup on exit failed with {ErrorCode}", result.Error.Code);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Unexpected error during auto-backup on exit");
+        }
     }
 }
