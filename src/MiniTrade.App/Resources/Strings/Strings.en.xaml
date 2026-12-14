@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="App.Title">Mini-Trade</sys:String>
+    <sys:String x:Key="App.Subtitle">Local Inventory, Manufacturing &amp; Accounting</sys:String>
+
+    <!-- Common -->
+    <sys:String x:Key="Common.Language">Language</sys:String>
+    <sys:String x:Key="Common.English">English</sys:String>
+    <sys:String x:Key="Common.Arabic">العربية</sys:String>
+    <sys:String x:Key="Common.Save">Save</sys:String>
+    <sys:String x:Key="Common.Refresh">Refresh</sys:String>
+    <sys:String x:Key="Common.Active">Active</sys:String>
+    <sys:String x:Key="Common.Inactive">Inactive</sys:String>
+    <sys:String x:Key="Common.Status">Status</sys:String>
+    <sys:String x:Key="Common.Actions">Actions</sys:String>
+    <sys:String x:Key="Common.Role">Role</sys:String>
+    <sys:String x:Key="Common.Admin">Admin</sys:String>
+    <sys:String x:Key="Common.Staff">Staff</sys:String>
+    <sys:String x:Key="Common.Yes">Yes</sys:String>
+    <sys:String x:Key="Common.No">No</sys:String>
+    <sys:String x:Key="Common.Healthy">Healthy</sys:String>
+    <sys:String x:Key="Common.IssueDetected">Issue Detected</sys:String>
+    <sys:String x:Key="Common.SavedSuccess">Changes saved successfully.</sys:String>
+    <sys:String x:Key="Common.UnexpectedError">An unexpected error occurred. Check the logs folder for details.</sys:String>
+
+    <!-- Setup -->
+    <sys:String x:Key="Setup.Title">First-Run Setup — Mini-Trade</sys:String>
+    <sys:String x:Key="Setup.Header">Welcome to Mini-Trade</sys:String>
+    <sys:String x:Key="Setup.Description">Create your local Administrator account and business profile to get started.</sys:String>
+    <sys:String x:Key="Setup.BusinessName">Business Name</sys:String>
+    <sys:String x:Key="Setup.CurrencyCode">Currency Code (e.g. USD, EGP)</sys:String>
+    <sys:String x:Key="Setup.CurrencySymbol">Currency Symbol (e.g. $)</sys:String>
+    <sys:String x:Key="Setup.ConfirmPassword">Confirm Password</sys:String>
+    <sys:String x:Key="Setup.PasswordMismatch">Passwords do not match.</sys:String>
+    <sys:String x:Key="Setup.CreateAndContinue">Create Account &amp; Continue</sys:String>
+
+    <!-- Login -->
+    <sys:String x:Key="Login.Title">Sign In — Mini-Trade</sys:String>
+    <sys:String x:Key="Login.Header">Sign In</sys:String>
+    <sys:String x:Key="Login.Username">Username</sys:String>
+    <sys:String x:Key="Login.Password">Password</sys:String>
+    <sys:String x:Key="Login.SignIn">Sign In</sys:String>
+    <sys:String x:Key="Login.SwitchLang">العربية</sys:String>
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav.Dashboard">Dashboard</sys:String>
+    <sys:String x:Key="Nav.Inventory">Inventory</sys:String>
+    <sys:String x:Key="Nav.Manufacturing">Assembly</sys:String>
+    <sys:String x:Key="Nav.Purchases">Purchases</sys:String>
+    <sys:String x:Key="Nav.Sales">Sales</sys:String>
+    <sys:String x:Key="Nav.Payments">Payments &amp; Ledger</sys:String>
+    <sys:String x:Key="Nav.Reports">Reports</sys:String>
+    <sys:String x:Key="Nav.Users">Users</sys:String>
+    <sys:String x:Key="Nav.Settings">Settings</sys:String>
+    <sys:String x:Key="Nav.Diagnostics">Diagnostics</sys:String>
+    <sys:String x:Key="Nav.SignOut">Sign Out</sys:String>
+
+    <!-- Users & Security -->
+    <sys:String x:Key="Users.Header">User Accounts &amp; Password</sys:String>
+    <sys:String x:Key="Users.ChangePasswordTitle">Change My Password</sys:String>
+    <sys:String x:Key="Users.CurrentPassword">Current Password</sys:String>
+    <sys:String x:Key="Users.NewPassword">New Password (min 8 chars)</sys:String>
+    <sys:String x:Key="Users.UpdatePassword">Update Password</sys:String>
+    <sys:String x:Key="Users.PasswordUpdated">Password updated successfully.</sys:String>
+    <sys:String x:Key="Users.CreateUserTitle">Create New User (Admin)</sys:String>
+    <sys:String x:Key="Users.CreateUser">Create User</sys:String>
+    <sys:String x:Key="Users.ListTitle">Local Users</sys:String>
+    <sys:String x:Key="Users.CreatedAt">Created At</sys:String>
+    <sys:String x:Key="Users.Deactivate">Deactivate</sys:String>
+    <sys:String x:Key="Users.Activate">Activate</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Header">Business, Currency, Tax &amp; Language Settings</sys:String>
+    <sys:String x:Key="Settings.BusinessProfile">Business Profile</sys:String>
+    <sys:String x:Key="Settings.Address">Address</sys:String>
+    <sys:String x:Key="Settings.Phone">Phone</sys:String>
+    <sys:String x:Key="Settings.TaxEnabled">Enable Optional Tax / VAT on Invoices</sys:String>
+    <sys:String x:Key="Settings.DefaultTaxRate">Default Tax Rate (%)</sys:String>
+    <sys:String x:Key="Settings.AutoBackupOnExit">Auto-backup database on exit</sys:String>
+    <sys:String x:Key="Settings.BackupFolder">Backup Folder Path</sys:String>
+    <sys:String x:Key="Settings.Browse">Browse...</sys:String>
+    <sys:String x:Key="Settings.AdminNote">Only Administrators can modify business settings.</sys:String>
+
+    <!-- Diagnostics -->
+    <sys:String x:Key="Diag.Header">Local System Diagnostics</sys:String>
+    <sys:String x:Key="Diag.OverallStatus">Overall Health</sys:String>
+    <sys:String x:Key="Diag.DbConnected">SQLite Database Connected</sys:String>
+    <sys:String x:Key="Diag.IntegrityCheck">PRAGMA integrity_check</sys:String>
+    <sys:String x:Key="Diag.SchemaVersion">Applied Schema Migration</sys:String>
+    <sys:String x:Key="Diag.DatabaseSize">Database File Size</sys:String>
+    <sys:String x:Key="Diag.BackupWritable">Backup Folder Writable</sys:String>
+    <sys:String x:Key="Diag.ArabicFonts">Arabic PDF Fonts Available</sys:String>
+    <sys:String x:Key="Diag.LastBackup">Last Backup (UTC)</sys:String>
+    <sys:String x:Key="Diag.LogsFolder">Logs Folder</sys:String>
+    <sys:String x:Key="Diag.OpenLogs">Open Logs Folder</sys:String>
+    <sys:String x:Key="Diag.Never">Never</sys:String>
+
+    <!-- Placeholders for upcoming modules -->
+    <sys:String x:Key="Placeholder.Title">Module Ready for Next Phase</sys:String>
+    <sys:String x:Key="Placeholder.Description">This workspace module will be enabled as its feature slice is completed.</sys:String>
+
+    <!-- Error Codes -->
+    <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>
+    <sys:String x:Key="Error.Auth.UserInactive">This user account is deactivated.</sys:String>
+    <sys:String x:Key="Error.Auth.UsernameInvalid">Username must be 3–32 characters using letters, digits, '.', '-', or '_'.</sys:String>
+    <sys:String x:Key="Error.Auth.UsernameLength">Username must be between 3 and 32 characters.</sys:String>
+    <sys:String x:Key="Error.Auth.UsernameFormat">Username may only contain letters, digits, '.', '-', and '_'.</sys:String>
+    <sys:String x:Key="Error.Auth.UsernameRequired">Username is required.</sys:String>
+    <sys:String x:Key="Error.Auth.PasswordRequired">Password is required.</sys:String>
+    <sys:String x:Key="Error.Auth.PasswordTooShort">Password must be at least 8 characters.</sys:String>
+    <sys:String x:Key="Error.Auth.UsernameTaken">Username is already taken.</sys:String>
+    <sys:String x:Key="Error.Auth.CannotDeactivateSelf">You cannot deactivate your own active account.</sys:String>
+    <sys:String x:Key="Error.Auth.LastAdminRequired">At least one active administrator account is required.</sys:String>
+    <sys:String x:Key="Error.Auth.WrongCurrentPassword">Current password is incorrect.</sys:String>
+    <sys:String x:Key="Error.Auth.CurrentPasswordRequired">Current password is required.</sys:String>
+    <sys:String x:Key="Error.Auth.AdminRequired">Administrator role is required.</sys:String>
+    <sys:String x:Key="Error.Auth.AlreadyInitialized">Initial administrator account already exists.</sys:String>
+    <sys:String x:Key="Error.Settings.BusinessNameInvalid">Business name must be between 1 and 120 characters.</sys:String>
+    <sys:String x:Key="Error.Settings.CurrencyCodeInvalid">Currency code must be between 1 and 10 characters.</sys:String>
+    <sys:String x:Key="Error.Settings.CurrencySymbolInvalid">Currency symbol must be between 1 and 5 characters.</sys:String>
+    <sys:String x:Key="Error.Tax.RateRange">Tax rate percentage must be between 0 and 100.</sys:String>
+</ResourceDictionary>

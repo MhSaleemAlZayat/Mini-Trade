@@ -1,0 +1,50 @@
+<Window x:Class="MiniTrade.App.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{DynamicResource Login.Title}"
+        FlowDirection="{Binding FlowDirection}"
+        Width="400"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Grid Margin="28">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <TextBlock Text="{DynamicResource App.Title}"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           DockPanel.Dock="Left" />
+                <ui:Button Content="{DynamicResource Login.SwitchLang}"
+                           Command="{Binding ToggleLanguageCommand}"
+                           HorizontalAlignment="Right"
+                           DockPanel.Dock="Right" />
+            </DockPanel>
+
+            <TextBlock Text="{DynamicResource Login.Header}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,14" />
+
+            <TextBlock Text="{DynamicResource Login.Username}" Margin="0,0,0,4" />
+            <ui:TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+            <TextBlock Text="{DynamicResource Login.Password}" Margin="0,0,0,4" />
+            <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" Margin="0,0,0,14" />
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Crimson"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+
+            <ui:Button Appearance="Primary"
+                       Content="{DynamicResource Login.SignIn}"
+                       Command="{Binding SignInCommand}"
+                       IsDefault="True"
+                       IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                       HorizontalAlignment="Stretch"
+                       Padding="12,10" />
+        </StackPanel>
+    </Grid>
+</Window>
