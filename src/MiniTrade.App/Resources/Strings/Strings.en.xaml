@@ -205,6 +205,33 @@
     <sys:String x:Key="Pur.Validation.DateRequired">Please select a valid invoice date.</sys:String>
     <sys:String x:Key="Pur.Validation.ItemRequired">Please select an item.</sys:String>
 
+    <!-- Manufacturing / Assembly -->
+    <sys:String x:Key="Mfg.Header">Light Manufacturing &amp; Assembly</sys:String>
+    <sys:String x:Key="Mfg.TabBuild">Build / Assemble Product</sys:String>
+    <sys:String x:Key="Mfg.TabRecipes">BOM Recipes</sys:String>
+    <sys:String x:Key="Mfg.TabHistory">Production History</sys:String>
+    <sys:String x:Key="Mfg.OutputItem">Finished Product</sys:String>
+    <sys:String x:Key="Mfg.LoadRecipe">Load Saved Recipe (Optional)</sys:String>
+    <sys:String x:Key="Mfg.OutputQty">Output Quantity</sys:String>
+    <sys:String x:Key="Mfg.LaborCost">Labor / Overhead Cost</sys:String>
+    <sys:String x:Key="Mfg.ProducedDate">Production Date</sys:String>
+    <sys:String x:Key="Mfg.ComponentItem">Component Item</sys:String>
+    <sys:String x:Key="Mfg.QtyUsed">Qty Used</sys:String>
+    <sys:String x:Key="Mfg.Available">Available</sys:String>
+    <sys:String x:Key="Mfg.ShortStock">Short</sys:String>
+    <sys:String x:Key="Mfg.AddComponent">Add Component</sys:String>
+    <sys:String x:Key="Mfg.ComponentsCost">Components Cost</sys:String>
+    <sys:String x:Key="Mfg.TotalBatchCost">Total Batch Cost</sys:String>
+    <sys:String x:Key="Mfg.ProjectedUnitCost">Unit Cost</sys:String>
+    <sys:String x:Key="Mfg.ExecuteBuild">Execute Build</sys:String>
+    <sys:String x:Key="Mfg.BuildSuccess">Production order completed successfully.</sys:String>
+    <sys:String x:Key="Mfg.RecipeName">Recipe Name</sys:String>
+    <sys:String x:Key="Mfg.SaveRecipe">Save Recipe</sys:String>
+    <sys:String x:Key="Mfg.OrderNumber">Order #</sys:String>
+    <sys:String x:Key="Mfg.Consumptions">Components Consumed</sys:String>
+    <sys:String x:Key="Mfg.Validation.OutputRequired">Please select a manufacturable product.</sys:String>
+    <sys:String x:Key="Mfg.Validation.ComponentRequired">Please select a component item.</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">This user account is deactivated.</sys:String>
@@ -264,4 +291,13 @@
     <sys:String x:Key="Error.Purchase.PaidAmountInvalid">Paid amount must be between 0 and the invoice total.</sys:String>
     <sys:String x:Key="Error.Purchase.ItemNotPurchasable">Selected item is inactive or not marked as purchasable.</sys:String>
     <sys:String x:Key="Error.Purchase.NotFound">Purchase invoice was not found.</sys:String>
+    <sys:String x:Key="Error.Assembly.RecipeNameInvalid">Recipe name must be between 1 and 120 characters.</sys:String>
+    <sys:String x:Key="Error.Assembly.DuplicateRecipeName">A recipe with this name already exists.</sys:String>
+    <sys:String x:Key="Error.Assembly.RecipeNotFound">BOM recipe was not found.</sys:String>
+    <sys:String x:Key="Error.Assembly.OutputNotManufacturable">Selected product must be active and marked as manufacturable.</sys:String>
+    <sys:String x:Key="Error.Assembly.InvalidOutput">Output quantity must be greater than 0 and labor cost >= 0.</sys:String>
+    <sys:String x:Key="Error.Assembly.ComponentsRequired">Add at least one component item.</sys:String>
+    <sys:String x:Key="Error.Assembly.SelfConsumptionNotAllowed">A product cannot consume itself as a component.</sys:String>
+    <sys:String x:Key="Error.Assembly.InvalidComponentQty">Component quantity must be greater than 0.</sys:String>
+    <sys:String x:Key="Error.Assembly.OrderNumberRequired">Production order number is required.</sys:String>
 </ResourceDictionary>

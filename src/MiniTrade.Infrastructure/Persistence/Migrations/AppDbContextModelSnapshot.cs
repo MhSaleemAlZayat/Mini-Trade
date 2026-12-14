@@ -35,6 +35,34 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.ToTable("app_settings", (string)null);
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipe", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<long>("DefaultLaborCost").HasColumnType("INTEGER");
+            b.Property<decimal>("DefaultOutputQuantity").HasPrecision(18, 4).HasColumnType("TEXT");
+            b.Property<bool>("IsActive").HasColumnType("INTEGER");
+            b.Property<string>("Name").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<string>("NormalizedName").IsRequired().HasMaxLength(120).HasColumnType("TEXT");
+            b.Property<Guid>("OutputItemId").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("NormalizedName").IsUnique();
+            b.HasIndex("OutputItemId");
+            b.ToTable("bom_recipes", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipeLine", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<Guid>("BomRecipeId").HasColumnType("TEXT");
+            b.Property<Guid>("ComponentItemId").HasColumnType("TEXT");
+            b.Property<decimal>("QuantityRequired").HasPrecision(18, 4).HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("BomRecipeId");
+            b.HasIndex("ComponentItemId");
+            b.ToTable("bom_recipe_lines", (string)null);
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.Category", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -83,6 +111,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.HasKey("Id");
             b.HasIndex("NormalizedSku").IsUnique();
             b.ToTable("items", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipe", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipeLine", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany("Lines").HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
 
         modelBuilder.Entity("MiniTrade.Domain.Entities.ItemCategory", b =>
@@ -135,6 +174,54 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.ToTable("ledger_entries", (string)null);
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionConsumption", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<Guid>("ComponentItemId").HasColumnType("TEXT");
+            b.Property<long>("LineTotalCost").HasColumnType("INTEGER");
+            b.Property<Guid>("ProductionOrderId").HasColumnType("TEXT");
+            b.Property<decimal>("QuantityUsed").HasPrecision(18, 4).HasColumnType("TEXT");
+            b.Property<long>("UnitCostAtConsumption").HasColumnType("INTEGER");
+            b.HasKey("Id");
+            b.HasIndex("ComponentItemId");
+            b.HasIndex("ProductionOrderId");
+            b.ToTable("production_consumptions", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<Guid?>("BomRecipeId").HasColumnType("TEXT");
+            b.Property<long>("ComponentsTotalCost").HasColumnType("INTEGER");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<Guid>("CreatedByUserId").HasColumnType("TEXT");
+            b.Property<long>("LaborOrOverheadCost").HasColumnType("INTEGER");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<string>("OrderNumber").IsRequired().HasMaxLength(32).HasColumnType("TEXT");
+            b.Property<Guid>("OutputItemId").HasColumnType("TEXT");
+            b.Property<decimal>("OutputQuantity").HasPrecision(18, 4).HasColumnType("TEXT");
+            b.Property<long>("ProducedAtUtc").HasColumnType("INTEGER");
+            b.Property<long>("TotalCost").HasColumnType("INTEGER");
+            b.Property<long>("UnitCost").HasColumnType("INTEGER");
+            b.HasKey("Id");
+            b.HasIndex("BomRecipeId");
+            b.HasIndex("OrderNumber").IsUnique();
+            b.HasIndex("OutputItemId", "ProducedAtUtc");
+            b.ToTable("production_orders", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionConsumption", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.ProductionOrder", null).WithMany("Consumptions").HasForeignKey("ProductionOrderId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany().HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -171,6 +258,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.HasIndex("ItemId");
             b.HasIndex("PurchaseInvoiceId");
             b.ToTable("purchase_lines", (string)null);
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionConsumption", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.ProductionOrder", null).WithMany("Consumptions").HasForeignKey("ProductionOrderId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany().HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
 
         modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
@@ -232,6 +331,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.ToTable("users", (string)null);
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipe", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipeLine", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany("Lines").HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.ItemCategory", b =>
         {
             b.HasOne("MiniTrade.Domain.Entities.Category", "Category")
@@ -262,6 +372,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.Navigation("ItemType");
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionConsumption", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.ProductionOrder", null).WithMany("Consumptions").HasForeignKey("ProductionOrderId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany().HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
         {
             b.HasOne("MiniTrade.Domain.Entities.Store", null).WithMany().HasForeignKey("StoreId").OnDelete(DeleteBehavior.Restrict).IsRequired();
@@ -282,10 +404,24 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 .IsRequired();
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.BomRecipe", b => { b.Navigation("Lines"); });
         modelBuilder.Entity("MiniTrade.Domain.Entities.Item", b =>
         {
             b.Navigation("Categories");
             b.Navigation("ItemTypes");
+        });
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b => { b.Navigation("Consumptions"); });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionConsumption", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ComponentItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("MiniTrade.Domain.Entities.ProductionOrder", null).WithMany("Consumptions").HasForeignKey("ProductionOrderId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.ProductionOrder", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.BomRecipe", null).WithMany().HasForeignKey("BomRecipeId").OnDelete(DeleteBehavior.SetNull);
+            b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("OutputItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
 
         modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
