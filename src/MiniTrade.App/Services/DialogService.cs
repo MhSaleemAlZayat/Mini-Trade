@@ -15,6 +15,7 @@ public interface IDialogService
     string? SaveFile(string defaultFileName, string filter, string? initialDirectory = null);
     string? OpenFile(string filter, string? initialDirectory = null);
     void OpenFolderInExplorer(string folderPath);
+    void OpenFileInShell(string filePath);
 }
 
 public sealed class DialogService(ILocalizationService localization) : IDialogService
@@ -75,6 +76,16 @@ public sealed class DialogService(ILocalizationService localization) : IDialogSe
         Process.Start(new ProcessStartInfo
         {
             FileName = folderPath,
+            UseShellExecute = true
+        });
+    }
+
+    public void OpenFileInShell(string filePath)
+    {
+        if (!File.Exists(filePath)) return;
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = filePath,
             UseShellExecute = true
         });
     }
