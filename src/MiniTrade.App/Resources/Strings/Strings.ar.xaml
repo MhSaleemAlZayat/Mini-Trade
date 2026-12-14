@@ -201,6 +201,9 @@
     <sys:String x:Key="Pur.Store">المتجر</sys:String>
     <sys:String x:Key="Pur.DetailTitle">تفاصيل الفاتورة</sys:String>
     <sys:String x:Key="Pur.PostedSuccess">تم تسجيل فاتورة الشراء بنجاح.</sys:String>
+    <sys:String x:Key="Pur.Validation.StoreRequired">يرجى اختيار المتجر (المورد).</sys:String>
+    <sys:String x:Key="Pur.Validation.DateRequired">يرجى اختيار تاريخ فاتورة صحيح.</sys:String>
+    <sys:String x:Key="Pur.Validation.ItemRequired">يرجى اختيار المنتج.</sys:String>
 
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>

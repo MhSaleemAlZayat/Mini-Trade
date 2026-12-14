@@ -147,6 +147,7 @@ Mini-Trade/
 - Use `ui:FluentWindow` (`WindowBackdropType="Mica"`, `ExtendsContentIntoTitleBar="True"`, `ui:TitleBar`) and consistent `ui:SymbolIcon` icons across navigation, theme controls, and primary actions.
 - **No Hardcoded Light/Dark Brushes:** Always use dynamic Fluent theme brushes (`CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`, `ControlStrokeColorDefaultBrush`, etc.) and theme-aware `DataGrid` styles so every screen is crisp and high-contrast in both Light and Dark modes.
 - **Destructive Action Confirmation (Mandatory Rule):** Deleting any record in the UI (Clients, Stores, Categories, Item Types, BOM Recipes, or any future deletable entity) MUST first display a localized warning confirmation dialog (`IDialogService.Confirm(...)` naming the target record, defaulting to `No`, and respecting active Arabic RTL / English LTR direction). Never delete any record directly on click.
+- **Inline Input Validation Feedback (Mandatory Rule):** All data-entry forms MUST validate required fields, dates, and numeric ranges before submitting and display localized inline validation text directly **under each invalid input** (`SystemFillColorCriticalBrush`, collapsed when valid, cleared automatically as the user edits the field). Avoid relying solely on modal message boxes for form validation; reserve error dialogs for unexpected system failures.
 
 ---
 

@@ -201,6 +201,9 @@
     <sys:String x:Key="Pur.Store">Store</sys:String>
     <sys:String x:Key="Pur.DetailTitle">Invoice Details</sys:String>
     <sys:String x:Key="Pur.PostedSuccess">Purchase invoice posted successfully.</sys:String>
+    <sys:String x:Key="Pur.Validation.StoreRequired">Please select a store.</sys:String>
+    <sys:String x:Key="Pur.Validation.DateRequired">Please select a valid invoice date.</sys:String>
+    <sys:String x:Key="Pur.Validation.ItemRequired">Please select an item.</sys:String>
 
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>

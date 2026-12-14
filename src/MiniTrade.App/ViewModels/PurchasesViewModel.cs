@@ -32,7 +32,7 @@ public sealed partial class PurchasesViewModel : ObservableObject
     private readonly ILocalizationService _localization;
 
     [ObservableProperty] private ContactSummaryDto? _selectedStore;
-    [ObservableProperty] private DateTime _invoiceDate = DateTime.Today;
+    [ObservableProperty] private DateTime? _invoiceDate = DateTime.Today;
     [ObservableProperty] private bool _isTaxEnabled;
     [ObservableProperty] private TaxMode _selectedTaxMode = TaxMode.None;
     [ObservableProperty] private string _taxRateText = "0";
@@ -49,6 +49,14 @@ public sealed partial class PurchasesViewModel : ObservableObject
     [ObservableProperty] private decimal _remainingDue;
     [ObservableProperty] private string? _statusMessage;
 
+    // Inline per-field validation errors displayed directly under each input
+    [ObservableProperty] private string? _storeError;
+    [ObservableProperty] private string? _invoiceDateError;
+    [ObservableProperty] private string? _taxRateError;
+    [ObservableProperty] private string? _itemLineError;
+    [ObservableProperty] private string? _linesError;
+    [ObservableProperty] private string? _paidAmountError;
+
     [ObservableProperty] private PurchaseDetailDto? _selectedPurchaseDetail;
 
     public PurchasesViewModel(IServiceScopeFactory scopeFactory, ILocalizationService localization)
@@ -63,8 +71,14 @@ public sealed partial class PurchasesViewModel : ObservableObject
     public ObservableCollection<PurchaseDraftLine> DraftLines { get; } = [];
     public ObservableCollection<PurchaseSummaryDto> Purchases { get; } = [];
 
+    partial void OnSelectedStoreChanged(ContactSummaryDto? value) => StoreError = null;
+    partial void OnInvoiceDateChanged(DateTime? value) => InvoiceDateError = null;
+    partial void OnLineQuantityTextChanged(string value) => ItemLineError = null;
+    partial void OnLineUnitPriceTextChanged(string value) => ItemLineError = null;
+
     partial void OnSelectedTaxModeChanged(TaxMode value)
     {
+        TaxRateError = null;
         if (value == TaxMode.None)
         {
             TaxRateText = "0";
@@ -72,11 +86,21 @@ public sealed partial class PurchasesViewModel : ObservableObject
         RecalculateDraftLines();
     }
 
-    partial void OnTaxRateTextChanged(string value) => RecalculateDraftLines();
-    partial void OnPaidAmountTextChanged(string value) => RecalculateTotalsOnly();
+    partial void OnTaxRateTextChanged(string value)
+    {
+        TaxRateError = null;
+        RecalculateDraftLines();
+    }
+
+    partial void OnPaidAmountTextChanged(string value)
+    {
+        PaidAmountError = null;
+        RecalculateTotalsOnly();
+    }
 
     partial void OnSelectedItemChanged(ItemSummaryDto? value)
     {
+        ItemLineError = null;
         if (value is not null)
         {
             LineUnitPriceText = value.AvgUnitCost.ToString("0.00", CultureInfo.InvariantCulture);
@@ -121,17 +145,20 @@ public sealed partial class PurchasesViewModel : ObservableObject
     [RelayCommand]
     private void AddLine()
     {
+        ItemLineError = null;
+        LinesError = null;
         StatusMessage = null;
+
         if (SelectedItem is null)
         {
-            StatusMessage = _localization.GetString("Error.Inventory.ItemNotFound", "Select an item.");
+            ItemLineError = _localization.GetString("Pur.Validation.ItemRequired", "Please select an item.");
             return;
         }
 
         if (!TryParseDecimal(LineQuantityText, out var qty) || qty <= 0m ||
             !TryParseDecimal(LineUnitPriceText, out var price) || price < 0m)
         {
-            StatusMessage = _localization.GetString("Error.Purchase.InvalidLine", "Invalid quantity or unit price.");
+            ItemLineError = _localization.GetString("Error.Purchase.InvalidLine", "Quantity must be > 0 and unit price >= 0.");
             return;
         }
 
@@ -168,37 +195,21 @@ public sealed partial class PurchasesViewModel : ObservableObject
     [RelayCommand]
     private async Task PostPurchaseAsync()
     {
+        ClearValidationErrors();
         StatusMessage = null;
 
-        if (SelectedStore is null)
+        if (!ValidateBeforePost(out var invoiceDateUtc, out var taxMode, out var taxRate, out var paid))
         {
-            StatusMessage = _localization.GetString("Error.Contacts.StoreNotFound", "Select a store.");
             return;
         }
-
-        if (DraftLines.Count == 0)
-        {
-            StatusMessage = _localization.GetString("Error.Purchase.LinesRequired", "Add at least one line.");
-            return;
-        }
-
-        if (!TryParseDecimal(PaidAmountText, out var paid) || paid < 0m)
-        {
-            StatusMessage = _localization.GetString("Error.Purchase.PaidAmountInvalid", "Invalid paid amount.");
-            return;
-        }
-
-        var taxMode = IsTaxEnabled ? SelectedTaxMode : TaxMode.None;
-        TryParseDecimal(TaxRateText, out var taxRate);
-        if (taxMode == TaxMode.None) taxRate = 0m;
 
         var lines = DraftLines.Select(l => new PurchaseLineInputDto(l.ItemId, l.Quantity, l.UnitPrice)).ToList();
 
         await using var scope = _scopeFactory.CreateAsyncScope();
         var result = await scope.ServiceProvider.GetRequiredService<CreatePurchaseInvoiceHandler>().HandleAsync(
             new CreatePurchaseInvoiceCommand(
-                SelectedStore.Id,
-                new DateTimeOffset(InvoiceDate, TimeSpan.Zero),
+                SelectedStore!.Id,
+                invoiceDateUtc,
                 taxMode,
                 taxRate,
                 paid,
@@ -219,6 +230,77 @@ public sealed partial class PurchasesViewModel : ObservableObject
         SelectedPurchaseDetail = result.Value;
         StatusMessage = $"{_localization.GetString("Pur.PostedSuccess", "Posted.")} ({result.Value.InvoiceNumber})";
         await RefreshHistoryAsync();
+    }
+
+    private bool ValidateBeforePost(
+        out DateTimeOffset invoiceDateUtc,
+        out TaxMode effectiveTaxMode,
+        out decimal effectiveTaxRate,
+        out decimal paidAmount)
+    {
+        var isValid = true;
+        invoiceDateUtc = default;
+        effectiveTaxMode = IsTaxEnabled ? SelectedTaxMode : TaxMode.None;
+        effectiveTaxRate = 0m;
+        paidAmount = 0m;
+
+        if (SelectedStore is null)
+        {
+            StoreError = _localization.GetString("Pur.Validation.StoreRequired", "Please select a store.");
+            isValid = false;
+        }
+
+        if (!InvoiceDate.HasValue || InvoiceDate.Value.Year < 2000 || InvoiceDate.Value.Year > 2100)
+        {
+            InvoiceDateError = _localization.GetString("Pur.Validation.DateRequired", "Please select a valid invoice date.");
+            isValid = false;
+        }
+        else
+        {
+            var utcDate = DateTime.SpecifyKind(InvoiceDate.Value.Date, DateTimeKind.Utc);
+            invoiceDateUtc = new DateTimeOffset(utcDate, TimeSpan.Zero);
+        }
+
+        if (effectiveTaxMode != TaxMode.None)
+        {
+            if (!TryParseDecimal(TaxRateText, out var parsedRate) || parsedRate < 0m || parsedRate > 100m)
+            {
+                TaxRateError = _localization.GetString("Error.Tax.RateRange", "Tax rate must be between 0 and 100.");
+                isValid = false;
+            }
+            else
+            {
+                effectiveTaxRate = parsedRate;
+            }
+        }
+
+        if (DraftLines.Count == 0)
+        {
+            LinesError = _localization.GetString("Error.Purchase.LinesRequired", "Add at least one item line.");
+            isValid = false;
+        }
+
+        if (!TryParseDecimal(PaidAmountText, out var parsedPaid) || parsedPaid < 0m || parsedPaid > GrandTotal)
+        {
+            PaidAmountError = _localization.GetString("Error.Purchase.PaidAmountInvalid", "Paid amount must be between 0 and total.");
+            isValid = false;
+        }
+        else
+        {
+            paidAmount = parsedPaid;
+        }
+
+        return isValid;
+    }
+
+    private void ClearValidationErrors()
+    {
+        StoreError = null;
+        InvoiceDateError = null;
+        TaxRateError = null;
+        ItemLineError = null;
+        LinesError = null;
+        PaidAmountError = null;
     }
 
     [RelayCommand]
