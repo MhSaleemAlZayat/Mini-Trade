@@ -133,9 +133,29 @@ internal sealed class ClientRepository(AppDbContext dbContext) : IClientReposito
                 (c.Phone?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false));
         }
 
-        return filtered
-            .Select(c => new ContactSummaryDto(c.Id, c.Name, c.Phone, c.Address, c.Notes, c.IsActive, 0m, 0m, 0m, c.CreatedAtUtc))
-            .ToList();
+        var clients = filtered.ToList();
+        var clientIds = clients.Select(c => c.Id).ToList();
+        var invoices = clientIds.Count == 0
+            ? []
+            : await dbContext.SalesInvoices.AsNoTracking()
+                .Where(s => clientIds.Contains(s.ClientId))
+                .ToListAsync(ct);
+
+        var totalsByClient = invoices
+            .GroupBy(s => s.ClientId)
+            .ToDictionary(
+                g => g.Key,
+                g => (
+                    Volume: g.Sum(x => x.TotalAmount.ToDecimal()),
+                    Paid: g.Sum(x => x.PaidAmount.ToDecimal())));
+
+        return clients.Select(c =>
+        {
+            totalsByClient.TryGetValue(c.Id, out var agg);
+            return new ContactSummaryDto(
+                c.Id, c.Name, c.Phone, c.Address, c.Notes, c.IsActive,
+                agg.Volume, agg.Paid, agg.Volume - agg.Paid, c.CreatedAtUtc);
+        }).ToList();
     }
 
     public async Task<ContactStatementDto?> GetStatementAsync(Guid clientId, CancellationToken ct)
@@ -143,12 +163,45 @@ internal sealed class ClientRepository(AppDbContext dbContext) : IClientReposito
         var client = await dbContext.Clients.AsNoTracking().FirstOrDefaultAsync(c => c.Id == clientId, ct);
         if (client is null) return null;
 
-        var summary = new ContactSummaryDto(client.Id, client.Name, client.Phone, client.Address, client.Notes, client.IsActive, 0m, 0m, 0m, client.CreatedAtUtc);
-        return new ContactStatementDto(summary, []);
+        var invoices = await dbContext.SalesInvoices
+            .AsNoTracking()
+            .Where(s => s.ClientId == clientId)
+            .OrderBy(s => s.InvoiceDateUtc)
+            .ToListAsync(ct);
+
+        var lines = new List<ContactStatementLineDto>();
+        decimal running = 0m;
+        decimal totalVol = 0m;
+        decimal totalPaid = 0m;
+
+        foreach (var inv in invoices)
+        {
+            var total = inv.TotalAmount.ToDecimal();
+            var paid = inv.PaidAmount.ToDecimal();
+            totalVol += total;
+            totalPaid += paid;
+
+            running += total;
+            lines.Add(new ContactStatementLineDto(
+                inv.InvoiceDateUtc, "Sale", inv.InvoiceNumber, total, 0m, running, inv.Notes));
+
+            if (paid > 0m)
+            {
+                running -= paid;
+                lines.Add(new ContactStatementLineDto(
+                    inv.InvoiceDateUtc, "Payment", inv.InvoiceNumber, 0m, paid, running, inv.Notes));
+            }
+        }
+
+        var summary = new ContactSummaryDto(
+            client.Id, client.Name, client.Phone, client.Address, client.Notes, client.IsActive,
+            totalVol, totalPaid, totalVol - totalPaid, client.CreatedAtUtc);
+
+        return new ContactStatementDto(summary, lines);
     }
 
     public Task<bool> HasOperationalHistoryAsync(Guid clientId, CancellationToken ct)
-        => Task.FromResult(false);
+        => dbContext.SalesInvoices.AnyAsync(s => s.ClientId == clientId, ct);
 
     public async Task AddAsync(Client client, CancellationToken ct)
         => await dbContext.Clients.AddAsync(client, ct);

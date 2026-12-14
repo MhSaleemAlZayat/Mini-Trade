@@ -22,6 +22,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<BomRecipeLine> BomRecipeLines => Set<BomRecipeLine>();
     public DbSet<ProductionOrder> ProductionOrders => Set<ProductionOrder>();
     public DbSet<ProductionConsumption> ProductionConsumptions => Set<ProductionConsumption>();
+    public DbSet<SalesInvoice> SalesInvoices => Set<SalesInvoice>();
+    public DbSet<SalesLine> SalesLines => Set<SalesLine>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -85,7 +85,8 @@ internal sealed class ItemRepository(AppDbContext dbContext) : IItemRepository
     public async Task<bool> HasOperationalHistoryAsync(Guid itemId, CancellationToken ct)
     {
         return await dbContext.StockMovements.AnyAsync(m => m.ItemId == itemId, ct)
-            || await dbContext.PurchaseLines.AnyAsync(l => l.ItemId == itemId, ct);
+            || await dbContext.PurchaseLines.AnyAsync(l => l.ItemId == itemId, ct)
+            || await dbContext.SalesLines.AnyAsync(l => l.ItemId == itemId, ct);
     }
 
     public async Task AddAsync(Item item, CancellationToken ct)
