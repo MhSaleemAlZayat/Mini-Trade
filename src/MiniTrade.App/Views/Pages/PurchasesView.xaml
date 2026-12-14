@@ -1,0 +1,247 @@
+<UserControl x:Class="MiniTrade.App.Views.Pages.PurchasesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <ui:SymbolIcon Symbol="Cart24" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center" />
+            <TextBlock Text="{DynamicResource Pur.Header}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <!-- New Purchase Invoice -->
+            <TabItem Header="{DynamicResource Pur.TabNew}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="320" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Header + Add Line + Draft Lines -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Store & Date & Tax -->
+                        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="14" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{DynamicResource Pur.SelectStore}" Margin="0,0,0,4" />
+                                    <ComboBox ItemsSource="{Binding ActiveStores}" SelectedItem="{Binding SelectedStore}" DisplayMemberPath="Name" />
+                                    <TextBlock Text="{Binding StoreError}" FontSize="11" Margin="0,3,0,0"
+                                               Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{DynamicResource Pur.InvoiceDate}" Margin="0,0,0,4" />
+                                    <DatePicker SelectedDate="{Binding InvoiceDate}" />
+                                    <TextBlock Text="{Binding InvoiceDateError}" FontSize="11" Margin="0,3,0,0"
+                                               Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="4" IsEnabled="{Binding IsTaxEnabled}">
+                                    <TextBlock Text="{DynamicResource Pur.TaxMode}" Margin="0,0,0,4" />
+                                    <ComboBox ItemsSource="{Binding AvailableTaxModes}" SelectedItem="{Binding SelectedTaxMode}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="6" IsEnabled="{Binding IsTaxEnabled}">
+                                    <TextBlock Text="{DynamicResource Pur.TaxRate}" Margin="0,0,0,4" />
+                                    <ui:TextBox Text="{Binding TaxRateText, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{Binding TaxRateError}" FontSize="11" Margin="0,3,0,0"
+                                               Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Add Line Bar -->
+                        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Pur.SelectItem}" Margin="0,0,0,4" />
+                                        <ComboBox ItemsSource="{Binding PurchasableItems}" SelectedItem="{Binding SelectedItem}" DisplayMemberPath="Name" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource Pur.Quantity}" Margin="0,0,0,4" />
+                                        <ui:TextBox Text="{Binding LineQuantityText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="{DynamicResource Pur.UnitPrice}" Margin="0,0,0,4" />
+                                        <ui:TextBox Text="{Binding LineUnitPriceText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <ui:Button Grid.Column="6" Appearance="Primary" Icon="{ui:SymbolIcon Add24}"
+                                               VerticalAlignment="Bottom"
+                                               Content="{DynamicResource Pur.AddLine}"
+                                               Command="{Binding AddLineCommand}" />
+                                </Grid>
+                                <TextBlock Text="{Binding ItemLineError}" FontSize="11" Margin="0,4,0,0"
+                                           Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Draft Lines Grid -->
+                        <DockPanel Grid.Row="2">
+                            <TextBlock DockPanel.Dock="Bottom" Text="{Binding LinesError}" FontSize="11" Margin="2,4,0,0"
+                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                            <DataGrid ItemsSource="{Binding DraftLines}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding ItemSku}" Width="90" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Pur.Quantity}" Binding="{Binding Quantity}" Width="75" />
+                                <DataGridTextColumn Header="{DynamicResource Pur.UnitPrice}" Binding="{Binding UnitPrice, StringFormat=0.00}" Width="85" />
+                                <DataGridTextColumn Header="{DynamicResource Pur.LineNet}" Binding="{Binding LineNetTotal, StringFormat=0.00}" Width="85" />
+                                <DataGridTextColumn Header="{DynamicResource Pur.LineTax}" Binding="{Binding LineTaxAmount, StringFormat=0.00}" Width="75" />
+                                <DataGridTextColumn Header="{DynamicResource Pur.LineTotal}" Binding="{Binding LineGrossTotal, StringFormat=0.00}" Width="90" />
+                                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="56">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                                       Icon="{ui:SymbolIcon Delete24}"
+                                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                                       ToolTip="{DynamicResource Inv.Delete}"
+                                                       Command="{Binding DataContext.RemoveLineCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                       CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        </DockPanel>
+                    </Grid>
+
+                    <!-- Right: Summary & Payment Card -->
+                    <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Pur.GrandTotal}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+                            <DockPanel Margin="0,0,0,6">
+                                <TextBlock Text="{DynamicResource Pur.Subtotal}" DockPanel.Dock="Left" />
+                                <TextBlock Text="{Binding Subtotal, StringFormat=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,6">
+                                <TextBlock Text="{DynamicResource Pur.TaxAmount}" DockPanel.Dock="Left" />
+                                <TextBlock Text="{Binding TaxAmount, StringFormat=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                            </DockPanel>
+                            <Separator Margin="0,6,0,8" />
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Pur.GrandTotal}" FontSize="16" FontWeight="Bold" DockPanel.Dock="Left" />
+                                <TextBlock Text="{Binding GrandTotal, StringFormat=0.00}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" />
+                            </DockPanel>
+
+                            <TextBlock Text="{DynamicResource Pur.PaidAmount}" Margin="0,0,0,4" />
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:TextBox Grid.Column="0" Text="{Binding PaidAmountText, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:Button Grid.Column="2" Content="{DynamicResource Pur.PayFull}" Command="{Binding PayFullCommand}" />
+                            </Grid>
+                            <TextBlock Text="{Binding PaidAmountError}" FontSize="11" Margin="0,0,0,8"
+                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="{DynamicResource Pur.RemainingDue}" DockPanel.Dock="Left" />
+                                <TextBlock Text="{Binding RemainingDue, StringFormat=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                            </DockPanel>
+
+                            <TextBlock Text="{DynamicResource Contacts.Notes}" Margin="0,0,0,4" />
+                            <ui:TextBox Text="{Binding NotesInput, UpdateSourceTrigger=PropertyChanged}"
+                                        AcceptsReturn="True" TextWrapping="Wrap" Height="64" Margin="0,0,0,12" />
+
+                            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                            <ui:Button Appearance="Primary" Icon="{ui:SymbolIcon Checkmark24}"
+                                       Content="{DynamicResource Pur.PostPurchase}"
+                                       Command="{Binding PostPurchaseCommand}"
+                                       HorizontalAlignment="Stretch" Padding="12,10" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Purchases History -->
+            <TabItem Header="{DynamicResource Pur.TabHistory}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="210" />
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Grid.Row="0" ItemsSource="{Binding Purchases}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Pur.InvoiceNumber}" Binding="{Binding InvoiceNumber}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Pur.InvoiceDate}" Binding="{Binding InvoiceDateUtc, StringFormat=yyyy-MM-dd}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Pur.Store}" Binding="{Binding StoreName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Pur.GrandTotal}" Binding="{Binding TotalAmount, StringFormat=0.00}" Width="100" />
+                            <DataGridTextColumn Header="{DynamicResource Pur.PaidAmount}" Binding="{Binding PaidAmount, StringFormat=0.00}" Width="100" />
+                            <DataGridTextColumn Header="{DynamicResource Pur.RemainingDue}" Binding="{Binding RemainingAmount, StringFormat=0.00}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Common.Status}" Binding="{Binding Status}" Width="90" />
+                            <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="64">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                                   Icon="{ui:SymbolIcon DocumentText24}"
+                                                   ToolTip="{DynamicResource Pur.DetailTitle}"
+                                                   Command="{Binding DataContext.LoadDetailCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                   CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,12,0,0">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock Text="{DynamicResource Pur.DetailTitle}" FontWeight="SemiBold" />
+                                <TextBlock Text=" — " />
+                                <TextBlock Text="{Binding SelectedPurchaseDetail.InvoiceNumber, TargetNullValue='—'}" />
+                            </StackPanel>
+                            <DataGrid ItemsSource="{Binding SelectedPurchaseDetail.Lines}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding ItemSku}" Width="100" />
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Pur.Quantity}" Binding="{Binding Quantity}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Pur.UnitPrice}" Binding="{Binding UnitPrice, StringFormat=0.00}" Width="100" />
+                                    <DataGridTextColumn Header="{DynamicResource Pur.LineTax}" Binding="{Binding LineTaxAmount, StringFormat=0.00}" Width="90" />
+                                    <DataGridTextColumn Header="{DynamicResource Pur.LineTotal}" Binding="{Binding LineGrossTotal, StringFormat=0.00}" Width="100" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

@@ -82,9 +82,10 @@ internal sealed class ItemRepository(AppDbContext dbContext) : IItemRepository
         return filtered.ToList();
     }
 
-    public Task<bool> HasOperationalHistoryAsync(Guid itemId, CancellationToken ct)
+    public async Task<bool> HasOperationalHistoryAsync(Guid itemId, CancellationToken ct)
     {
-        return dbContext.StockMovements.AnyAsync(m => m.ItemId == itemId, ct);
+        return await dbContext.StockMovements.AnyAsync(m => m.ItemId == itemId, ct)
+            || await dbContext.PurchaseLines.AnyAsync(l => l.ItemId == itemId, ct);
     }
 
     public async Task AddAsync(Item item, CancellationToken ct)
