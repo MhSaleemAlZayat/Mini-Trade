@@ -1,0 +1,260 @@
+<UserControl x:Class="MiniTrade.App.Views.Pages.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:pages="clr-namespace:MiniTrade.App.Views.Pages">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{DynamicResource Inv.Header}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+        <TabControl Grid.Row="1">
+            <!-- Products Tab -->
+            <TabItem Header="{DynamicResource Inv.TabProducts}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="360" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Filters + Items DataGrid + Stock History -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="180" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Filters -->
+                        <Border Grid.Row="0" Padding="12" Margin="0,0,0,10" BorderThickness="1" CornerRadius="6"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:TextBox Grid.Column="0"
+                                                PlaceholderText="{DynamicResource Inv.SearchPlaceholder}"
+                                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                    <CheckBox Grid.Column="2" Content="{DynamicResource Inv.LowStockOnly}"
+                                              IsChecked="{Binding LowStockOnly}" VerticalAlignment="Center" />
+                                    <ui:Button Grid.Column="4" Appearance="Primary" Content="{DynamicResource Common.Refresh}"
+                                               Command="{Binding RefreshItemsCommand}" />
+                                </Grid>
+
+                                <TextBlock Text="{DynamicResource Inv.FilterCategories}" FontSize="12" Opacity="0.75" Margin="0,8,0,4" />
+                                <ItemsControl ItemsSource="{Binding FilterCategories}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,0,10,4" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Text="{DynamicResource Inv.FilterTypes}" FontSize="12" Opacity="0.75" Margin="0,4,0,4" />
+                                <ItemsControl ItemsSource="{Binding FilterItemTypes}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,0,10,4" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Items Grid -->
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding Sku}" Width="90" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.Categories}" Binding="{Binding CategoriesDisplay}" Width="140" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.ItemTypes}" Binding="{Binding ItemTypesDisplay}" Width="130" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.QtyOnHand}" Binding="{Binding QuantityOnHand}" Width="80" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding AvgUnitCost, StringFormat=0.00}" Width="80" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.SalePrice}" Binding="{Binding DefaultSalePrice, StringFormat=0.00}" Width="85" />
+                                <DataGridCheckBoxColumn Header="{DynamicResource Inv.LowStock}" Binding="{Binding IsLowStock}" Width="75" />
+                                <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="210">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <ui:Button Content="{DynamicResource Inv.Edit}"
+                                                           Command="{Binding DataContext.EditItemCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                           CommandParameter="{Binding}" Margin="2" />
+                                                <ui:Button Content="{DynamicResource Inv.Movements}"
+                                                           Command="{Binding DataContext.LoadMovementsCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                           CommandParameter="{Binding}" Margin="2" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Stock Movements -->
+                        <Border Grid.Row="2" Margin="0,10,0,0" Padding="10" BorderThickness="1" CornerRadius="6"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Text="{DynamicResource Inv.Movements}" FontWeight="SemiBold" />
+                                    <TextBlock Text=" — " />
+                                    <TextBlock Text="{Binding SelectedItemNameForHistory, TargetNullValue='—'}" />
+                                </StackPanel>
+                                <DataGrid ItemsSource="{Binding StockMovements}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{DynamicResource Inv.Date}" Binding="{Binding OccurredAtUtc, StringFormat=yyyy-MM-dd HH:mm}" Width="140" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.MovementType}" Binding="{Binding MovementType}" Width="130" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.Delta}" Binding="{Binding QuantityDelta}" Width="80" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.BalanceAfter}" Binding="{Binding BalanceAfter}" Width="90" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding UnitCost, StringFormat=0.00}" Width="80" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.Reference}" Binding="{Binding ReferenceType}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Right: Product Editor with On-The-Fly Category & Type Creation -->
+                    <Border Grid.Column="2" Padding="14" BorderThickness="1" CornerRadius="6"
+                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="{DynamicResource Inv.NewProduct}" FontSize="16" FontWeight="SemiBold"
+                                               Visibility="{Binding IsCreatingNew, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    <TextBlock Text="{DynamicResource Inv.EditProduct}" FontSize="16" FontWeight="SemiBold"
+                                               Visibility="{Binding IsCreatingNew, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                    <ui:Button Content="{DynamicResource Inv.Clear}" Command="{Binding StartNewItemCommand}"
+                                               HorizontalAlignment="Right" DockPanel.Dock="Right" />
+                                </DockPanel>
+
+                                <TextBlock Text="{DynamicResource Inv.Sku}" Margin="0,0,0,3" />
+                                <ui:TextBox Text="{Binding SkuInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+
+                                <TextBlock Text="{DynamicResource Inv.Name}" Margin="0,0,0,3" />
+                                <ui:TextBox Text="{Binding NameInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+
+                                <TextBlock Text="{DynamicResource Inv.Unit}" Margin="0,0,0,3" />
+                                <ui:TextBox Text="{Binding UnitInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+
+                                <WrapPanel Margin="0,4,0,8">
+                                    <CheckBox Content="{DynamicResource Inv.CanPurchase}" IsChecked="{Binding CanPurchase}" Margin="0,0,10,4" />
+                                    <CheckBox Content="{DynamicResource Inv.CanManufacture}" IsChecked="{Binding CanManufacture}" Margin="0,0,10,4" />
+                                    <CheckBox Content="{DynamicResource Inv.CanSell}" IsChecked="{Binding CanSell}" Margin="0,0,0,4" />
+                                </WrapPanel>
+
+                                <Grid Margin="0,0,0,8" IsEnabled="{Binding IsCreatingNew}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Inv.InitialQty}" Margin="0,0,0,3" />
+                                        <ui:TextBox Text="{Binding InitialQtyText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource Inv.InitialCost}" Margin="0,0,0,3" />
+                                        <ui:TextBox Text="{Binding InitialCostText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource Inv.SalePrice}" Margin="0,0,0,3" />
+                                        <ui:TextBox Text="{Binding SalePriceText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource Inv.ReorderLevel}" Margin="0,0,0,3" />
+                                        <ui:TextBox Text="{Binding ReorderLevelText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Multi-Categories + On-The-Fly Add -->
+                                <TextBlock Text="{DynamicResource Inv.Categories}" FontWeight="SemiBold" Margin="0,4,0,4" />
+                                <ItemsControl ItemsSource="{Binding EditorCategories}" Margin="0,0,0,6">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,0,10,4" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:TextBox Grid.Column="0" PlaceholderText="{DynamicResource Inv.NewTagPlaceholder}"
+                                                Text="{Binding NewCategoryOnFly, UpdateSourceTrigger=PropertyChanged}" />
+                                    <ui:Button Grid.Column="2" Content="{DynamicResource Inv.AddCategoryOnFly}"
+                                               Command="{Binding AddCategoryOnTheFlyCommand}" />
+                                </Grid>
+
+                                <!-- Multi-Types + On-The-Fly Add -->
+                                <TextBlock Text="{DynamicResource Inv.ItemTypes}" FontWeight="SemiBold" Margin="0,4,0,4" />
+                                <ItemsControl ItemsSource="{Binding EditorItemTypes}" Margin="0,0,0,6">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}" Margin="0,0,10,4" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="6" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:TextBox Grid.Column="0" PlaceholderText="{DynamicResource Inv.NewTagPlaceholder}"
+                                                Text="{Binding NewTypeOnFly, UpdateSourceTrigger=PropertyChanged}" />
+                                    <ui:Button Grid.Column="2" Content="{DynamicResource Inv.AddTypeOnFly}"
+                                               Command="{Binding AddTypeOnTheFlyCommand}" />
+                                </Grid>
+
+                                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                                <ui:Button Appearance="Primary" Content="{DynamicResource Common.Save}"
+                                           Command="{Binding SaveItemCommand}" HorizontalAlignment="Stretch" Padding="10" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Standalone Categories Tab -->
+            <TabItem Header="{DynamicResource Inv.TabCategories}">
+                <pages:TagManagerControl DataContext="{Binding CategoriesManager}" />
+            </TabItem>
+
+            <!-- Standalone Item Types Tab -->
+            <TabItem Header="{DynamicResource Inv.TabTypes}">
+                <pages:TagManagerControl DataContext="{Binding TypesManager}" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

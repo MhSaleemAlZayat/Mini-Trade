@@ -107,6 +107,48 @@
     <sys:String x:Key="Placeholder.Title">Module Ready for Next Phase</sys:String>
     <sys:String x:Key="Placeholder.Description">This workspace module will be enabled as its feature slice is completed.</sys:String>
 
+    <!-- Inventory & Catalog -->
+    <sys:String x:Key="Inv.Header">Inventory &amp; Product Catalog</sys:String>
+    <sys:String x:Key="Inv.TabProducts">Products</sys:String>
+    <sys:String x:Key="Inv.TabCategories">Categories</sys:String>
+    <sys:String x:Key="Inv.TabTypes">Item Types</sys:String>
+    <sys:String x:Key="Inv.SearchPlaceholder">Search by Name or SKU...</sys:String>
+    <sys:String x:Key="Inv.LowStockOnly">Low stock only</sys:String>
+    <sys:String x:Key="Inv.FilterCategories">Filter by Categories</sys:String>
+    <sys:String x:Key="Inv.FilterTypes">Filter by Types</sys:String>
+    <sys:String x:Key="Inv.NewProduct">New Product</sys:String>
+    <sys:String x:Key="Inv.EditProduct">Edit Product</sys:String>
+    <sys:String x:Key="Inv.Sku">SKU</sys:String>
+    <sys:String x:Key="Inv.Name">Name</sys:String>
+    <sys:String x:Key="Inv.Unit">Unit (e.g. pcs, kg)</sys:String>
+    <sys:String x:Key="Inv.Description">Description</sys:String>
+    <sys:String x:Key="Inv.CanPurchase">Can Purchase</sys:String>
+    <sys:String x:Key="Inv.CanManufacture">Can Manufacture</sys:String>
+    <sys:String x:Key="Inv.CanSell">Can Sell</sys:String>
+    <sys:String x:Key="Inv.InitialQty">Initial Qty</sys:String>
+    <sys:String x:Key="Inv.InitialCost">Initial Unit Cost</sys:String>
+    <sys:String x:Key="Inv.AvgCost">Avg Cost</sys:String>
+    <sys:String x:Key="Inv.SalePrice">Default Sale Price</sys:String>
+    <sys:String x:Key="Inv.ReorderLevel">Reorder Level</sys:String>
+    <sys:String x:Key="Inv.QtyOnHand">Qty On Hand</sys:String>
+    <sys:String x:Key="Inv.LowStock">Low Stock</sys:String>
+    <sys:String x:Key="Inv.Categories">Categories</sys:String>
+    <sys:String x:Key="Inv.ItemTypes">Item Types</sys:String>
+    <sys:String x:Key="Inv.AddCategoryOnFly">+ Add Category</sys:String>
+    <sys:String x:Key="Inv.AddTypeOnFly">+ Add Type</sys:String>
+    <sys:String x:Key="Inv.NewTagPlaceholder">New tag name...</sys:String>
+    <sys:String x:Key="Inv.Edit">Edit</sys:String>
+    <sys:String x:Key="Inv.Delete">Delete</sys:String>
+    <sys:String x:Key="Inv.Clear">Clear</sys:String>
+    <sys:String x:Key="Inv.Movements">Stock History</sys:String>
+    <sys:String x:Key="Inv.MovementType">Type</sys:String>
+    <sys:String x:Key="Inv.Delta">Delta</sys:String>
+    <sys:String x:Key="Inv.BalanceAfter">Balance After</sys:String>
+    <sys:String x:Key="Inv.Reference">Reference</sys:String>
+    <sys:String x:Key="Inv.Date">Date (UTC)</sys:String>
+    <sys:String x:Key="Inv.TagName">Tag Name</sys:String>
+    <sys:String x:Key="Inv.SaveTag">Save Tag</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">This user account is deactivated.</sys:String>
@@ -137,4 +179,17 @@
     <sys:String x:Key="Error.Backup.CreateFailed">Failed to create the database backup.</sys:String>
     <sys:String x:Key="Error.Backup.RestoreFailed">Failed to restore the database from backup.</sys:String>
     <sys:String x:Key="Error.Backup.LiveDatabaseMissing">The active database file could not be found.</sys:String>
+    <sys:String x:Key="Error.Inventory.SkuInvalid">SKU must be between 1 and 40 characters.</sys:String>
+    <sys:String x:Key="Error.Inventory.NameInvalid">Item name must be between 1 and 120 characters.</sys:String>
+    <sys:String x:Key="Error.Inventory.UnitInvalid">Unit must be between 1 and 20 characters.</sys:String>
+    <sys:String x:Key="Error.Inventory.CapabilityRequired">Select at least one capability (Purchase, Manufacture, or Sell).</sys:String>
+    <sys:String x:Key="Error.Inventory.NegativeValuesNotAllowed">Quantity, costs, prices, and reorder level cannot be negative.</sys:String>
+    <sys:String x:Key="Error.Inventory.DuplicateSku">An item with this SKU already exists.</sys:String>
+    <sys:String x:Key="Error.Inventory.ItemNotFound">Item was not found.</sys:String>
+    <sys:String x:Key="Error.Inventory.InsufficientStock">Insufficient stock available for this operation.</sys:String>
+    <sys:String x:Key="Error.Catalog.NameInvalid">Name must be between 1 and 80 characters.</sys:String>
+    <sys:String x:Key="Error.Catalog.DuplicateName">A category or type with this name already exists.</sys:String>
+    <sys:String x:Key="Error.Catalog.TagInUse">Cannot delete a tag assigned to existing products. Archive it instead.</sys:String>
+    <sys:String x:Key="Error.Catalog.CategoryNotFound">Category was not found.</sys:String>
+    <sys:String x:Key="Error.Catalog.ItemTypeNotFound">Item type was not found.</sys:String>
 </ResourceDictionary>
