@@ -62,6 +62,7 @@
     <sys:String x:Key="Nav.Settings">الإعدادات</sys:String>
     <sys:String x:Key="Nav.Diagnostics">فحص النظام</sys:String>
     <sys:String x:Key="Nav.SignOut">تسجيل الخروج</sys:String>
+    <sys:String x:Key="Nav.ToggleMenu">إظهار / إخفاء القائمة الرئيسية</sys:String>
 
     <!-- Users & Security -->
     <sys:String x:Key="Users.Header">حسابات المستخدمين وكلمة المرور</sys:String>

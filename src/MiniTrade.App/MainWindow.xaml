@@ -50,19 +50,42 @@
         </ui:TitleBar>
 
         <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="248" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <!-- Fluent Navigation Sidebar -->
-            <Border Grid.Column="0"
-                    Margin="12,4,0,12"
-                    Padding="12"
-                    CornerRadius="10"
-                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                    BorderThickness="1">
+            <!-- Compact Menu Toggle Strip (Left in English, Right in Arabic via FlowDirection) -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="12,0,12,6">
+                <ui:Button Appearance="Transparent"
+                           Icon="{ui:SymbolIcon Navigation24}"
+                           ToolTip="{DynamicResource Nav.ToggleMenu}"
+                           Command="{Binding ToggleMenuCommand}"
+                           Width="36"
+                           Height="32"
+                           Padding="0" />
+            </StackPanel>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Smoothly Collapsible Fluent Navigation Sidebar -->
+                <Grid x:Name="SidebarContainer"
+                      Grid.Column="0"
+                      Width="260"
+                      ClipToBounds="True"
+                      HorizontalAlignment="Left">
+                    <Border Width="248"
+                            Margin="12,0,0,12"
+                            Padding="12"
+                            CornerRadius="10"
+                            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            HorizontalAlignment="Right">
                 <DockPanel>
                     <!-- User Badge -->
                     <Border DockPanel.Dock="Top"
@@ -178,12 +201,14 @@
                         </StackPanel>
                     </ScrollViewer>
                 </DockPanel>
-            </Border>
+                    </Border>
+                </Grid>
 
-            <!-- Workspace Content -->
-            <ContentControl Grid.Column="1"
-                            Margin="20,4,20,16"
-                            Content="{Binding CurrentContent}" />
+                <!-- Workspace Content (expands/shrinks smoothly with sidebar) -->
+                <ContentControl Grid.Column="1"
+                                Margin="20,0,20,16"
+                                Content="{Binding CurrentContent}" />
+            </Grid>
         </Grid>
     </Grid>
 </ui:FluentWindow>

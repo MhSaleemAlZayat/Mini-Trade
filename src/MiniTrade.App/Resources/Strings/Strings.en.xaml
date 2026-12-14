@@ -62,6 +62,7 @@
     <sys:String x:Key="Nav.Settings">Settings</sys:String>
     <sys:String x:Key="Nav.Diagnostics">Diagnostics</sys:String>
     <sys:String x:Key="Nav.SignOut">Sign Out</sys:String>
+    <sys:String x:Key="Nav.ToggleMenu">Toggle Navigation Menu</sys:String>
 
     <!-- Users & Security -->
     <sys:String x:Key="Users.Header">User Accounts &amp; Password</sys:String>

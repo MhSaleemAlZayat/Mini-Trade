@@ -17,6 +17,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     [ObservableProperty] private NavigationSection _selectedSection = NavigationSection.Dashboard;
     [ObservableProperty] private object? _currentContent;
+    [ObservableProperty] private bool _isMenuExpanded = true;
 
     public MainViewModel(
         IServiceProvider services,
@@ -114,6 +115,12 @@ public sealed partial class MainViewModel : ObservableObject
     private void CycleTheme()
     {
         _theme.CycleTheme();
+    }
+
+    [RelayCommand]
+    private void ToggleMenu()
+    {
+        IsMenuExpanded = !IsMenuExpanded;
     }
 
     [RelayCommand]
