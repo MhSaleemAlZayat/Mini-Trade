@@ -91,7 +91,7 @@
                                 <DataGridTextColumn Header="{DynamicResource Inv.QtyOnHand}" Binding="{Binding QuantityOnHand}" Width="80" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding AvgUnitCost, StringFormat=0.00}" Width="80" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.SalePrice}" Binding="{Binding DefaultSalePrice, StringFormat=0.00}" Width="85" />
-                                <DataGridCheckBoxColumn Header="{DynamicResource Inv.LowStock}" Binding="{Binding IsLowStock}" Width="75" />
+                                <DataGridCheckBoxColumn Header="{DynamicResource Inv.LowStock}" Binding="{Binding IsLowStock, Mode=OneWay}" Width="75" />
                                 <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="210">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>

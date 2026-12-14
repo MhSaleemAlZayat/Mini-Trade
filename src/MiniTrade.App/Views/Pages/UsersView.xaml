@@ -93,7 +93,7 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{DynamicResource Login.Username}" Binding="{Binding Username}" Width="*" />
                         <DataGridTextColumn Header="{DynamicResource Common.Role}" Binding="{Binding Role}" Width="140" />
-                        <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive}" Width="100" />
+                        <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="100" />
                         <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="150">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>

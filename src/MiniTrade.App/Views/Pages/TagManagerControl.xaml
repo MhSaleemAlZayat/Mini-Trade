@@ -41,7 +41,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{DynamicResource Inv.TagName}" Binding="{Binding Name}" Width="220" />
                 <DataGridTextColumn Header="{DynamicResource Inv.Description}" Binding="{Binding Description}" Width="*" />
-                <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive}" Width="90" />
+                <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="90" />
                 <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="220">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
