@@ -18,6 +18,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<PurchaseInvoice> PurchaseInvoices => Set<PurchaseInvoice>();
     public DbSet<PurchaseLine> PurchaseLines => Set<PurchaseLine>();
     public DbSet<LedgerEntry> LedgerEntries => Set<LedgerEntry>();
+    public DbSet<BomRecipe> BomRecipes => Set<BomRecipe>();
+    public DbSet<BomRecipeLine> BomRecipeLines => Set<BomRecipeLine>();
+    public DbSet<ProductionOrder> ProductionOrders => Set<ProductionOrder>();
+    public DbSet<ProductionConsumption> ProductionConsumptions => Set<ProductionConsumption>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
