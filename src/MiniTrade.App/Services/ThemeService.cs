@@ -18,7 +18,7 @@ public interface IThemeService
 
 public sealed class ThemeService : IThemeService
 {
-    private readonly List<WeakReference<Window>> _trackedWindows = [];
+    private readonly Dictionary<Window, bool> _trackedWindows = [];
 
     public AppThemeMode CurrentTheme { get; private set; } = AppThemeMode.System;
 
@@ -52,21 +52,19 @@ public sealed class ThemeService : IThemeService
 
     public void AttachWindow(Window window)
     {
-        _trackedWindows.RemoveAll(r => !r.TryGetTarget(out _));
-        _trackedWindows.Add(new WeakReference<Window>(window));
-
-        if (System.Windows.Application.Current is null)
+        if (_trackedWindows.ContainsKey(window))
         {
+            SyncWindowWatcher(window);
             return;
         }
 
-        if (CurrentTheme == AppThemeMode.System)
+        _trackedWindows[window] = false;
+        window.Loaded += (_, _) => SyncWindowWatcher(window);
+        window.Closed += (_, _) => DetachWindow(window);
+
+        if (window.IsLoaded)
         {
-            SystemThemeWatcher.Watch(window, WindowBackdropType.Mica, updateAccents: true);
-        }
-        else
-        {
-            SystemThemeWatcher.UnWatch(window);
+            SyncWindowWatcher(window);
         }
     }
 
@@ -80,22 +78,45 @@ public sealed class ThemeService : IThemeService
         var targetTheme = ResolveApplicationTheme(CurrentTheme);
         ApplicationThemeManager.Apply(targetTheme, WindowBackdropType.Mica, updateAccent: true);
 
-        _trackedWindows.RemoveAll(r => !r.TryGetTarget(out _));
-        foreach (var weak in _trackedWindows)
+        foreach (var window in _trackedWindows.Keys.ToList())
         {
-            if (!weak.TryGetTarget(out var window))
-            {
-                continue;
-            }
+            SyncWindowWatcher(window);
+        }
+    }
 
-            if (CurrentTheme == AppThemeMode.System)
+    private void SyncWindowWatcher(Window window)
+    {
+        if (System.Windows.Application.Current is null ||
+            !_trackedWindows.TryGetValue(window, out var isWatched) ||
+            !window.IsLoaded ||
+            PresentationSource.FromVisual(window) is null)
+        {
+            return;
+        }
+
+        if (CurrentTheme == AppThemeMode.System)
+        {
+            if (!isWatched)
             {
                 SystemThemeWatcher.Watch(window, WindowBackdropType.Mica, updateAccents: true);
+                _trackedWindows[window] = true;
             }
-            else
-            {
-                SystemThemeWatcher.UnWatch(window);
-            }
+        }
+        else if (isWatched)
+        {
+            SystemThemeWatcher.UnWatch(window);
+            _trackedWindows[window] = false;
+        }
+    }
+
+    private void DetachWindow(Window window)
+    {
+        if (_trackedWindows.Remove(window, out var isWatched) &&
+            isWatched &&
+            window.IsLoaded &&
+            PresentationSource.FromVisual(window) is not null)
+        {
+            SystemThemeWatcher.UnWatch(window);
         }
     }
 
