@@ -1,0 +1,87 @@
+using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
+using MiniTrade.App.Services;
+using MiniTrade.Domain.Enums;
+
+namespace MiniTrade.App.ViewModels;
+
+public sealed partial class MainViewModel : ObservableObject
+{
+    private readonly IServiceProvider _services;
+    private readonly CurrentUserSession _session;
+    private readonly ILocalizationService _localization;
+
+    [ObservableProperty] private NavigationSection _selectedSection = NavigationSection.Dashboard;
+    [ObservableProperty] private object? _currentContent;
+
+    public MainViewModel(
+        IServiceProvider services,
+        CurrentUserSession session,
+        ILocalizationService localization)
+    {
+        _services = services;
+        _session = session;
+        _localization = localization;
+        _localization.LanguageChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(FlowDirection));
+            OnPropertyChanged(nameof(RoleLabel));
+        };
+    }
+
+    public FlowDirection FlowDirection => _localization.CurrentFlowDirection;
+    public string Username => _session.Username ?? string.Empty;
+    public string RoleLabel => _session.Role == UserRole.Admin
+        ? _localization.GetString("Common.Admin", "Admin")
+        : _localization.GetString("Common.Staff", "Staff");
+
+    public event EventHandler? SignOutRequested;
+
+    public Task InitializeAsync() => NavigateAsync(NavigationSection.Dashboard);
+
+    [RelayCommand]
+    private async Task NavigateAsync(NavigationSection section)
+    {
+        SelectedSection = section;
+
+        switch (section)
+        {
+            case NavigationSection.Users:
+                var usersVm = _services.GetRequiredService<UsersViewModel>();
+                await usersVm.LoadAsync();
+                CurrentContent = usersVm;
+                break;
+
+            case NavigationSection.Settings:
+                var settingsVm = _services.GetRequiredService<SettingsViewModel>();
+                await settingsVm.LoadAsync();
+                CurrentContent = settingsVm;
+                break;
+
+            case NavigationSection.Diagnostics:
+                var diagVm = _services.GetRequiredService<DiagnosticsViewModel>();
+                await diagVm.RefreshAsync();
+                CurrentContent = diagVm;
+                break;
+
+            default:
+                CurrentContent = new ModulePlaceholderViewModel(section);
+                break;
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleLanguage()
+    {
+        _localization.ToggleLanguage();
+    }
+
+    [RelayCommand]
+    private void SignOut()
+    {
+        _session.SignOut();
+        SignOutRequested?.Invoke(this, EventArgs.Empty);
+    }
+}

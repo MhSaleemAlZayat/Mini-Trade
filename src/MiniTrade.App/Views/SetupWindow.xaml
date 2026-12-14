@@ -1,0 +1,68 @@
+<Window x:Class="MiniTrade.App.Views.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{DynamicResource Setup.Title}"
+        FlowDirection="{Binding FlowDirection}"
+        Width="480"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <Grid Margin="28">
+        <StackPanel>
+            <TextBlock Text="{DynamicResource Setup.Header}"
+                       FontSize="22"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource Setup.Description}"
+                       TextWrapping="Wrap"
+                       Margin="0,6,0,18"
+                       Opacity="0.8" />
+
+            <TextBlock Text="{DynamicResource Common.Language}" Margin="0,0,0,4" />
+            <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                      SelectedItem="{Binding SelectedLanguage}"
+                      Margin="0,0,0,12" />
+
+            <TextBlock Text="{DynamicResource Setup.BusinessName}" Margin="0,0,0,4" />
+            <ui:TextBox Text="{Binding BusinessName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{DynamicResource Setup.CurrencyCode}" Margin="0,0,0,4" />
+                    <ui:TextBox Text="{Binding CurrencyCode, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="{DynamicResource Setup.CurrencySymbol}" Margin="0,0,0,4" />
+                    <ui:TextBox Text="{Binding CurrencySymbol, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{DynamicResource Login.Username}" Margin="0,0,0,4" />
+            <ui:TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,12" />
+
+            <TextBlock Text="{DynamicResource Login.Password}" Margin="0,0,0,4" />
+            <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" Margin="0,0,0,12" />
+
+            <TextBlock Text="{DynamicResource Setup.ConfirmPassword}" Margin="0,0,0,4" />
+            <PasswordBox x:Name="ConfirmPasswordInput" PasswordChanged="OnConfirmPasswordChanged" Margin="0,0,0,14" />
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Crimson"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+
+            <ui:Button Appearance="Primary"
+                       Content="{DynamicResource Setup.CreateAndContinue}"
+                       Command="{Binding CreateAdminCommand}"
+                       IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                       HorizontalAlignment="Stretch"
+                       Padding="12,10" />
+        </StackPanel>
+    </Grid>
+</Window>
