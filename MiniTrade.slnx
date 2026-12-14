@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MiniTrade.Domain/MiniTrade.Domain.csproj" />
+    <Project Path="src/MiniTrade.Application/MiniTrade.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MiniTrade.Domain.Tests/MiniTrade.Domain.Tests.csproj" />
+    <Project Path="tests/MiniTrade.Application.Tests/MiniTrade.Application.Tests.csproj" />
+  </Folder>
+</Solution>
