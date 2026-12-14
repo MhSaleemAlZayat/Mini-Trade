@@ -146,6 +146,7 @@ Mini-Trade/
 - Support **`AppThemeMode`** (`System`, `Light`, `Dark`) persisted in `AppSettings.ThemeMode` and switchable live via `IThemeService` (`WPF-UI` `ApplicationThemeManager` + `SystemThemeWatcher`).
 - Use `ui:FluentWindow` (`WindowBackdropType="Mica"`, `ExtendsContentIntoTitleBar="True"`, `ui:TitleBar`) and consistent `ui:SymbolIcon` icons across navigation, theme controls, and primary actions.
 - **No Hardcoded Light/Dark Brushes:** Always use dynamic Fluent theme brushes (`CardBackgroundFillColorDefaultBrush`, `TextFillColorPrimaryBrush`, `ControlStrokeColorDefaultBrush`, etc.) and theme-aware `DataGrid` styles so every screen is crisp and high-contrast in both Light and Dark modes.
+- **Destructive Action Confirmation (Mandatory Rule):** Deleting any record in the UI (Clients, Stores, Categories, Item Types, BOM Recipes, or any future deletable entity) MUST first display a localized warning confirmation dialog (`IDialogService.Confirm(...)` naming the target record, defaulting to `No`, and respecting active Arabic RTL / English LTR direction). Never delete any record directly on click.
 
 ---
 

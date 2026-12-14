@@ -27,6 +27,8 @@
     <sys:String x:Key="Common.IssueDetected">Issue Detected</sys:String>
     <sys:String x:Key="Common.SavedSuccess">Changes saved successfully.</sys:String>
     <sys:String x:Key="Common.UnexpectedError">An unexpected error occurred. Check the logs folder for details.</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteTitle">Confirm Deletion</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteMessage">Are you sure you want to permanently delete '{0}'? This action cannot be undone.</sys:String>
 
     <!-- Setup -->
     <sys:String x:Key="Setup.Title">First-Run Setup — Mini-Trade</sys:String>

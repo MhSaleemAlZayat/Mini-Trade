@@ -20,6 +20,7 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
     private readonly ContactKind _kind;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILocalizationService _localization;
+    private readonly IDialogService _dialogs;
 
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private Guid? _editingId;
@@ -33,11 +34,13 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
     public ContactDirectoryViewModel(
         ContactKind kind,
         IServiceScopeFactory scopeFactory,
-        ILocalizationService localization)
+        ILocalizationService localization,
+        IDialogService dialogs)
     {
         _kind = kind;
         _scopeFactory = scopeFactory;
         _localization = localization;
+        _dialogs = dialogs;
     }
 
     public bool IsCreatingNew => !EditingId.HasValue;
@@ -153,6 +156,16 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
     private async Task DeleteAsync(ContactSummaryDto? contact)
     {
         if (contact is null) return;
+
+        var message = string.Format(
+            _localization.GetString("Common.ConfirmDeleteMessage", "Are you sure you want to permanently delete '{0}'?"),
+            contact.Name);
+        var title = _localization.GetString("Common.ConfirmDeleteTitle", "Confirm Deletion");
+        if (!_dialogs.Confirm(message, title))
+        {
+            return;
+        }
+
         StatusMessage = null;
         await using var scope = _scopeFactory.CreateAsyncScope();
 
@@ -199,10 +212,13 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
     }
 }
 
-public sealed class ContactsViewModel(IServiceScopeFactory scopeFactory, ILocalizationService localization) : ObservableObject
+public sealed class ContactsViewModel(
+    IServiceScopeFactory scopeFactory,
+    ILocalizationService localization,
+    IDialogService dialogs) : ObservableObject
 {
-    public ContactDirectoryViewModel Stores { get; } = new(ContactKind.Store, scopeFactory, localization);
-    public ContactDirectoryViewModel Clients { get; } = new(ContactKind.Client, scopeFactory, localization);
+    public ContactDirectoryViewModel Stores { get; } = new(ContactKind.Store, scopeFactory, localization, dialogs);
+    public ContactDirectoryViewModel Clients { get; } = new(ContactKind.Client, scopeFactory, localization, dialogs);
 
     public async Task InitializeAsync()
     {

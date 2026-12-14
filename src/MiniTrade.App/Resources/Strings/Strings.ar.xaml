@@ -27,6 +27,8 @@
     <sys:String x:Key="Common.IssueDetected">يوجد تنبيه</sys:String>
     <sys:String x:Key="Common.SavedSuccess">تم حفظ التغييرات بنجاح.</sys:String>
     <sys:String x:Key="Common.UnexpectedError">حدث خطأ غير متوقع. يرجى مراجعة مجلد السجلات للتفاصيل.</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteTitle">تأكيد الحذف</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteMessage">هل أنت متأكد من حذف '{0}' نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</sys:String>
 
     <!-- Setup -->
     <sys:String x:Key="Setup.Title">الإعداد الأولي — ميني تريد</sys:String>
