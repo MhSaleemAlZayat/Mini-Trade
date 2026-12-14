@@ -10,7 +10,10 @@ public interface IDialogService
 {
     void ShowInfo(string message, string? title = null);
     void ShowError(string message, string? title = null);
+    bool Confirm(string message, string? title = null);
     string? BrowseFolder(string? initialPath = null);
+    string? SaveFile(string defaultFileName, string filter, string? initialDirectory = null);
+    string? OpenFile(string filter, string? initialDirectory = null);
     void OpenFolderInExplorer(string folderPath);
 }
 
@@ -18,12 +21,17 @@ public sealed class DialogService(ILocalizationService localization) : IDialogSe
 {
     public void ShowInfo(string message, string? title = null)
     {
-        ShowMessage(message, title, MessageBoxImage.Information);
+        ShowMessage(message, title, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     public void ShowError(string message, string? title = null)
     {
-        ShowMessage(message, title, MessageBoxImage.Error);
+        ShowMessage(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+
+    public bool Confirm(string message, string? title = null)
+    {
+        return ShowMessage(message, title, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
     }
 
     public string? BrowseFolder(string? initialPath = null)
@@ -37,6 +45,30 @@ public sealed class DialogService(ILocalizationService localization) : IDialogSe
         return dialog.ShowDialog() == true ? dialog.FolderName : null;
     }
 
+    public string? SaveFile(string defaultFileName, string filter, string? initialDirectory = null)
+    {
+        var dialog = new SaveFileDialog
+        {
+            FileName = defaultFileName,
+            Filter = filter,
+            InitialDirectory = Directory.Exists(initialDirectory) ? initialDirectory : string.Empty
+        };
+
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
+
+    public string? OpenFile(string filter, string? initialDirectory = null)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Filter = filter,
+            Multiselect = false,
+            InitialDirectory = Directory.Exists(initialDirectory) ? initialDirectory : string.Empty
+        };
+
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
+
     public void OpenFolderInExplorer(string folderPath)
     {
         Directory.CreateDirectory(folderPath);
@@ -47,18 +79,18 @@ public sealed class DialogService(ILocalizationService localization) : IDialogSe
         });
     }
 
-    private void ShowMessage(string message, string? title, MessageBoxImage icon)
+    private MessageBoxResult ShowMessage(string message, string? title, MessageBoxButton buttons, MessageBoxImage icon)
     {
         var options = localization.CurrentLanguage == AppLanguage.Ar
             ? MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading
             : MessageBoxOptions.None;
 
-        MessageBox.Show(
+        return MessageBox.Show(
             message,
             title ?? localization.GetString("App.Title", "Mini-Trade"),
-            MessageBoxButton.OK,
+            buttons,
             icon,
-            MessageBoxResult.OK,
+            MessageBoxResult.No,
             options);
     }
 }
