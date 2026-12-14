@@ -172,6 +172,8 @@
     <sys:String x:Key="Contacts.Debit">مدين</sys:String>
     <sys:String x:Key="Contacts.Credit">دائن</sys:String>
     <sys:String x:Key="Contacts.RunningBalance">الرصيد التراكمي</sys:String>
+    <sys:String x:Key="Contacts.ToggleActive">تفعيل / تعطيل</sys:String>
+    <sys:String x:Key="Contacts.ShowDisabled">إظهار المعطّلين</sys:String>
 
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">اسم المستخدم أو كلمة المرور غير صحيحة.</sys:String>

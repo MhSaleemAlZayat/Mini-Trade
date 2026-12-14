@@ -23,6 +23,7 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
     private readonly IDialogService _dialogs;
 
     [ObservableProperty] private string _searchText = string.Empty;
+    [ObservableProperty] private bool _showDisabled = true;
     [ObservableProperty] private Guid? _editingId;
     [ObservableProperty] private string _nameInput = string.Empty;
     [ObservableProperty] private string _phoneInput = string.Empty;
@@ -56,9 +57,9 @@ public sealed partial class ContactDirectoryViewModel : ObservableObject
         await using var scope = _scopeFactory.CreateAsyncScope();
         var result = _kind == ContactKind.Store
             ? await scope.ServiceProvider.GetRequiredService<ListStoresHandler>()
-                .HandleAsync(new ListStoresQuery(SearchText, IncludeInactive: true), CancellationToken.None)
+                .HandleAsync(new ListStoresQuery(SearchText, IncludeInactive: ShowDisabled), CancellationToken.None)
             : await scope.ServiceProvider.GetRequiredService<ListClientsHandler>()
-                .HandleAsync(new ListClientsQuery(SearchText, IncludeInactive: true), CancellationToken.None);
+                .HandleAsync(new ListClientsQuery(SearchText, IncludeInactive: ShowDisabled), CancellationToken.None);
 
         if (result.IsFailure)
         {

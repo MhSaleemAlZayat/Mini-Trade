@@ -172,6 +172,8 @@
     <sys:String x:Key="Contacts.Debit">Debit</sys:String>
     <sys:String x:Key="Contacts.Credit">Credit</sys:String>
     <sys:String x:Key="Contacts.RunningBalance">Running Balance</sys:String>
+    <sys:String x:Key="Contacts.ToggleActive">Enable / Disable</sys:String>
+    <sys:String x:Key="Contacts.ShowDisabled">Show disabled</sys:String>
 
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>

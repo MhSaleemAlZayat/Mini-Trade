@@ -25,7 +25,10 @@ Manage the **Stores** you purchase items from and the **Clients** you sell raw o
 ### Validation Rules & Constraints
 - `Name`: Required, trimmed, `1–120` chars.
 - Warn or prevent duplicate active Store/Client names if exact case-insensitive match exists (configurable; enforce trimmed non-empty uniqueness or clear validation message).
-- **Referential Integrity:** A Store or Client with any recorded invoice or payment CANNOT be hard-deleted; use `IsActive = false` (archived contacts remain visible on historical invoices and reports).
+- **Referential Integrity & Disable Feature:**
+  - A Store or Client with any recorded transactions (invoices or payments) CANNOT be deleted (`Contacts.HasHistory`).
+  - Users can **Disable / Re-enable** (`IsActive = false / true`) any Store or Client directly from the directory.
+  - Disabled (`IsActive == false`) Stores and Clients MUST NOT appear when creating Purchase or Sales invoices (and are rejected by invoice handlers), while remaining visible on historical statements and reports.
 - Balances (`OutstandingPayable`, `OutstandingReceivable`) are derived consistently from posted invoices minus payments (never edited manually outside recorded transactions).
 
 ---

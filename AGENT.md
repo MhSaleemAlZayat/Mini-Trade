@@ -191,7 +191,8 @@ Enforced via `Domain` invariants AND `FluentValidation` in `Application/Validato
 
 3. **Stores & Clients:**
    - `Name`: Required (`1–120` chars). Optional phone, address, and notes.
-   - Cannot delete a Store or Client that has existing invoices or payments (archive/deactivate instead, or block deletion cleanly).
+   - **No Delete With Transactions:** Cannot delete a Store or Client that has existing transactions (invoices or payments); return `Contacts.HasHistory` and require disabling instead.
+   - **Disabled Contacts Hidden from New Invoices:** Disabled (`IsActive == false`) Stores and Clients MUST NOT appear in Store/Client pickers when creating Purchase or Sales invoices (and invoice creation handlers MUST reject inactive contacts), while remaining readable on historical statements and reports.
 
 4. **Purchases & Sales Invoices:**
    - Must reference a valid active `Store` (Purchase) or `Client` (Sale).

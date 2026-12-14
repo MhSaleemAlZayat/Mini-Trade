@@ -23,12 +23,18 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="10" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <ui:TextBox Grid.Column="0"
                                 Icon="{ui:SymbolIcon Search24}"
                                 PlaceholderText="{DynamicResource Contacts.SearchPlaceholder}"
                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-                    <ui:Button Grid.Column="2" Appearance="Primary"
+                    <CheckBox Grid.Column="2"
+                              Content="{DynamicResource Contacts.ShowDisabled}"
+                              IsChecked="{Binding ShowDisabled}"
+                              VerticalAlignment="Center" />
+                    <ui:Button Grid.Column="4" Appearance="Primary"
                                Icon="{ui:SymbolIcon ArrowClockwise24}"
                                Content="{DynamicResource Common.Refresh}"
                                Command="{Binding RefreshCommand}" />
@@ -43,7 +49,7 @@
                     <DataGridTextColumn Header="{DynamicResource Contacts.TotalSettled}" Binding="{Binding TotalSettled, StringFormat=0.00}" Width="110" />
                     <DataGridTextColumn Header="{DynamicResource Contacts.BalanceDue}" Binding="{Binding OutstandingBalance, StringFormat=0.00}" Width="105" />
                     <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="70" />
-                    <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="120">
+                    <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="148">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -56,6 +62,11 @@
                                                Icon="{ui:SymbolIcon DocumentText24}"
                                                ToolTip="{DynamicResource Contacts.Statement}"
                                                Command="{Binding DataContext.LoadStatementCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                               CommandParameter="{Binding}" />
+                                    <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                               Icon="{ui:SymbolIcon ToggleLeft24}"
+                                               ToolTip="{DynamicResource Contacts.ToggleActive}"
+                                               Command="{Binding DataContext.ToggleActiveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}" />
                                     <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
                                                Icon="{ui:SymbolIcon Delete24}"
