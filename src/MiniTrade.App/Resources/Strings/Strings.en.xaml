@@ -27,6 +27,8 @@
     <sys:String x:Key="Common.IssueDetected">Issue Detected</sys:String>
     <sys:String x:Key="Common.SavedSuccess">Changes saved successfully.</sys:String>
     <sys:String x:Key="Common.UnexpectedError">An unexpected error occurred. Check the logs folder for details.</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteTitle">Confirm Deletion</sys:String>
+    <sys:String x:Key="Common.ConfirmDeleteMessage">Are you sure you want to permanently delete '{0}'? This action cannot be undone.</sys:String>
 
     <!-- Setup -->
     <sys:String x:Key="Setup.Title">First-Run Setup — Mini-Trade</sys:String>
@@ -50,6 +52,7 @@
     <!-- Navigation -->
     <sys:String x:Key="Nav.Dashboard">Dashboard</sys:String>
     <sys:String x:Key="Nav.Inventory">Inventory</sys:String>
+    <sys:String x:Key="Nav.Contacts">Stores &amp; Clients</sys:String>
     <sys:String x:Key="Nav.Manufacturing">Assembly</sys:String>
     <sys:String x:Key="Nav.Purchases">Purchases</sys:String>
     <sys:String x:Key="Nav.Sales">Sales</sys:String>
@@ -59,6 +62,7 @@
     <sys:String x:Key="Nav.Settings">Settings</sys:String>
     <sys:String x:Key="Nav.Diagnostics">Diagnostics</sys:String>
     <sys:String x:Key="Nav.SignOut">Sign Out</sys:String>
+    <sys:String x:Key="Nav.ToggleMenu">Toggle Navigation Menu</sys:String>
 
     <!-- Users & Security -->
     <sys:String x:Key="Users.Header">User Accounts &amp; Password</sys:String>
@@ -153,6 +157,24 @@
     <sys:String x:Key="Inv.TagName">Tag Name</sys:String>
     <sys:String x:Key="Inv.SaveTag">Save Tag</sys:String>
 
+    <!-- Contacts (Stores & Clients) -->
+    <sys:String x:Key="Contacts.Header">Stores (Suppliers) &amp; Clients (Customers)</sys:String>
+    <sys:String x:Key="Contacts.TabStores">Stores (Suppliers)</sys:String>
+    <sys:String x:Key="Contacts.TabClients">Clients (Customers)</sys:String>
+    <sys:String x:Key="Contacts.SearchPlaceholder">Search by Name or Phone...</sys:String>
+    <sys:String x:Key="Contacts.NewContact">New Contact</sys:String>
+    <sys:String x:Key="Contacts.EditContact">Edit Contact</sys:String>
+    <sys:String x:Key="Contacts.Notes">Notes</sys:String>
+    <sys:String x:Key="Contacts.TotalVolume">Total Volume</sys:String>
+    <sys:String x:Key="Contacts.TotalSettled">Total Paid / Collected</sys:String>
+    <sys:String x:Key="Contacts.BalanceDue">Balance Due</sys:String>
+    <sys:String x:Key="Contacts.Statement">Statement</sys:String>
+    <sys:String x:Key="Contacts.Debit">Debit</sys:String>
+    <sys:String x:Key="Contacts.Credit">Credit</sys:String>
+    <sys:String x:Key="Contacts.RunningBalance">Running Balance</sys:String>
+    <sys:String x:Key="Contacts.ToggleActive">Enable / Disable</sys:String>
+    <sys:String x:Key="Contacts.ShowDisabled">Show disabled</sys:String>
+
     <!-- Error Codes -->
     <sys:String x:Key="Error.Auth.InvalidCredentials">Invalid username or password.</sys:String>
     <sys:String x:Key="Error.Auth.UserInactive">This user account is deactivated.</sys:String>
@@ -196,4 +218,12 @@
     <sys:String x:Key="Error.Catalog.TagInUse">Cannot delete a tag assigned to existing products. Archive it instead.</sys:String>
     <sys:String x:Key="Error.Catalog.CategoryNotFound">Category was not found.</sys:String>
     <sys:String x:Key="Error.Catalog.ItemTypeNotFound">Item type was not found.</sys:String>
+    <sys:String x:Key="Error.Contacts.NameInvalid">Contact name must be between 1 and 120 characters.</sys:String>
+    <sys:String x:Key="Error.Contacts.PhoneInvalid">Phone number must not exceed 40 characters.</sys:String>
+    <sys:String x:Key="Error.Contacts.AddressInvalid">Address must not exceed 250 characters.</sys:String>
+    <sys:String x:Key="Error.Contacts.NotesInvalid">Notes must not exceed 500 characters.</sys:String>
+    <sys:String x:Key="Error.Contacts.DuplicateName">A contact with this name already exists.</sys:String>
+    <sys:String x:Key="Error.Contacts.HasHistory">Cannot delete a contact with existing invoices or payments. Archive it instead.</sys:String>
+    <sys:String x:Key="Error.Contacts.StoreNotFound">Store was not found.</sys:String>
+    <sys:String x:Key="Error.Contacts.ClientNotFound">Client was not found.</sys:String>
 </ResourceDictionary>

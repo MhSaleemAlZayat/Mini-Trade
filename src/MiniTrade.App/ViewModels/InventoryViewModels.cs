@@ -44,6 +44,7 @@ public sealed partial class TagManagerViewModel : ObservableObject
     private readonly TagKind _kind;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILocalizationService _localization;
+    private readonly IDialogService _dialogs;
     private readonly Func<Task> _onTagsChanged;
 
     [ObservableProperty] private Guid? _editingId;
@@ -55,11 +56,13 @@ public sealed partial class TagManagerViewModel : ObservableObject
         TagKind kind,
         IServiceScopeFactory scopeFactory,
         ILocalizationService localization,
+        IDialogService dialogs,
         Func<Task> onTagsChanged)
     {
         _kind = kind;
         _scopeFactory = scopeFactory;
         _localization = localization;
+        _dialogs = dialogs;
         _onTagsChanged = onTagsChanged;
     }
 
@@ -169,6 +172,16 @@ public sealed partial class TagManagerViewModel : ObservableObject
     private async Task DeleteAsync(CatalogTagDto? tag)
     {
         if (tag is null) return;
+
+        var message = string.Format(
+            _localization.GetString("Common.ConfirmDeleteMessage", "Are you sure you want to permanently delete '{0}'?"),
+            tag.Name);
+        var title = _localization.GetString("Common.ConfirmDeleteTitle", "Confirm Deletion");
+        if (!_dialogs.Confirm(message, title))
+        {
+            return;
+        }
+
         StatusMessage = null;
         await using var scope = _scopeFactory.CreateAsyncScope();
 
@@ -220,12 +233,15 @@ public sealed partial class InventoryViewModel : ObservableObject
 
     [ObservableProperty] private string? _selectedItemNameForHistory;
 
-    public InventoryViewModel(IServiceScopeFactory scopeFactory, ILocalizationService localization)
+    public InventoryViewModel(
+        IServiceScopeFactory scopeFactory,
+        ILocalizationService localization,
+        IDialogService dialogs)
     {
         _scopeFactory = scopeFactory;
         _localization = localization;
-        CategoriesManager = new TagManagerViewModel(TagKind.Category, scopeFactory, localization, RefreshTagPickersAsync);
-        TypesManager = new TagManagerViewModel(TagKind.ItemType, scopeFactory, localization, RefreshTagPickersAsync);
+        CategoriesManager = new TagManagerViewModel(TagKind.Category, scopeFactory, localization, dialogs, RefreshTagPickersAsync);
+        TypesManager = new TagManagerViewModel(TagKind.ItemType, scopeFactory, localization, dialogs, RefreshTagPickersAsync);
     }
 
     public bool IsCreatingNew => !EditingItemId.HasValue;

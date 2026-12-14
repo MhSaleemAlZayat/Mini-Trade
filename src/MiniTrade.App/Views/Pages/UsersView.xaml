@@ -94,14 +94,15 @@
                         <DataGridTextColumn Header="{DynamicResource Login.Username}" Binding="{Binding Username}" Width="*" />
                         <DataGridTextColumn Header="{DynamicResource Common.Role}" Binding="{Binding Role}" Width="140" />
                         <DataGridCheckBoxColumn Header="{DynamicResource Common.Active}" Binding="{Binding IsActive, Mode=OneWay}" Width="100" />
-                        <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="150">
+                        <DataGridTemplateColumn Header="{DynamicResource Common.Actions}" Width="72">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <ui:Button Icon="{ui:SymbolIcon ToggleLeft24}"
-                                               Content="{DynamicResource Users.Activate}"
+                                    <ui:Button Style="{StaticResource GridActionIconButtonStyle}"
+                                               Icon="{ui:SymbolIcon ToggleLeft24}"
+                                               ToolTip="{DynamicResource Users.Activate}"
                                                Command="{Binding DataContext.ToggleActiveCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                                CommandParameter="{Binding}"
-                                               Margin="4" />
+                                               HorizontalAlignment="Center" />
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>

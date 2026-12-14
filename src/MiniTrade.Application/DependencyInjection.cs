@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using MiniTrade.Application.Features.Auth;
+using MiniTrade.Application.Features.Contacts;
 using MiniTrade.Application.Features.Items;
 using MiniTrade.Application.Features.Settings;
 using MiniTrade.Application.Validators;
@@ -48,6 +49,20 @@ public static class DependencyInjection
         services.AddTransient<ListItemsHandler>();
         services.AddTransient<GetItemDetailHandler>();
         services.AddTransient<GetItemStockMovementsHandler>();
+
+        services.AddTransient<ListStoresHandler>();
+        services.AddTransient<CreateStoreHandler>();
+        services.AddTransient<UpdateStoreHandler>();
+        services.AddTransient<ArchiveStoreHandler>();
+        services.AddTransient<DeleteStoreHandler>();
+        services.AddTransient<GetStoreStatementHandler>();
+
+        services.AddTransient<ListClientsHandler>();
+        services.AddTransient<CreateClientHandler>();
+        services.AddTransient<UpdateClientHandler>();
+        services.AddTransient<ArchiveClientHandler>();
+        services.AddTransient<DeleteClientHandler>();
+        services.AddTransient<GetClientStatementHandler>();
 
         return services;
     }
