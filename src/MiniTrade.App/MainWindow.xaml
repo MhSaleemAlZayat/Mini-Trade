@@ -16,6 +16,9 @@
                  MinHeight="620"
                  WindowStartupLocation="CenterScreen">
     <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <pages:DashboardView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
             <pages:InventoryView />
         </DataTemplate>
@@ -33,6 +36,9 @@
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:PaymentsViewModel}">
             <pages:PaymentsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <pages:ReportsView />
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:UsersViewModel}">
             <pages:UsersView />
