@@ -133,6 +133,16 @@ internal sealed class SalesRepository(AppDbContext dbContext) : ISalesRepository
             s.PaymentStatus)).ToList();
     }
 
+    public async Task<IReadOnlyList<SalesInvoice>> ListUnpaidByClientAsync(Guid clientId, CancellationToken ct)
+    {
+        var invoices = await dbContext.SalesInvoices
+            .Where(s => s.ClientId == clientId)
+            .OrderBy(s => s.InvoiceDateUtc)
+            .ToListAsync(ct);
+
+        return invoices.Where(s => s.RemainingAmount.IsPositive).ToList();
+    }
+
     public async Task AddAsync(SalesInvoice invoice, CancellationToken ct)
         => await dbContext.SalesInvoices.AddAsync(invoice, ct);
 }

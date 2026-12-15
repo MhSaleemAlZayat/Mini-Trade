@@ -283,6 +283,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.HasOne("MiniTrade.Domain.Entities.PurchaseInvoice", null).WithMany("Lines").HasForeignKey("PurchaseInvoiceId").OnDelete(DeleteBehavior.Cascade).IsRequired();
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.Payment", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<long>("Amount").HasColumnType("INTEGER");
+            b.Property<Guid?>("ClientId").HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<Guid>("CreatedByUserId").HasColumnType("TEXT");
+            b.Property<string>("Direction").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
+            b.Property<string>("Method").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<long>("PaidAtUtc").HasColumnType("INTEGER");
+            b.Property<string>("PaymentNumber").IsRequired().HasMaxLength(32).HasColumnType("TEXT");
+            b.Property<Guid?>("PurchaseInvoiceId").HasColumnType("TEXT");
+            b.Property<string>("Reference").HasMaxLength(80).HasColumnType("TEXT");
+            b.Property<Guid?>("SalesInvoiceId").HasColumnType("TEXT");
+            b.Property<Guid?>("StoreId").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("PaymentNumber").IsUnique();
+            b.HasIndex("PurchaseInvoiceId");
+            b.HasIndex("SalesInvoiceId");
+            b.HasIndex("ClientId", "PaidAtUtc");
+            b.HasIndex("StoreId", "PaidAtUtc");
+            b.ToTable("payments", (string)null);
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.SalesInvoice", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -435,6 +460,31 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.HasOne("MiniTrade.Domain.Entities.PurchaseInvoice", null).WithMany("Lines").HasForeignKey("PurchaseInvoiceId").OnDelete(DeleteBehavior.Cascade).IsRequired();
         });
 
+        modelBuilder.Entity("MiniTrade.Domain.Entities.Payment", b =>
+        {
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
+            b.Property<long>("Amount").HasColumnType("INTEGER");
+            b.Property<Guid?>("ClientId").HasColumnType("TEXT");
+            b.Property<DateTimeOffset>("CreatedAtUtc").HasColumnType("TEXT");
+            b.Property<Guid>("CreatedByUserId").HasColumnType("TEXT");
+            b.Property<string>("Direction").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
+            b.Property<string>("Method").IsRequired().HasMaxLength(16).HasColumnType("TEXT");
+            b.Property<string>("Notes").HasMaxLength(500).HasColumnType("TEXT");
+            b.Property<long>("PaidAtUtc").HasColumnType("INTEGER");
+            b.Property<string>("PaymentNumber").IsRequired().HasMaxLength(32).HasColumnType("TEXT");
+            b.Property<Guid?>("PurchaseInvoiceId").HasColumnType("TEXT");
+            b.Property<string>("Reference").HasMaxLength(80).HasColumnType("TEXT");
+            b.Property<Guid?>("SalesInvoiceId").HasColumnType("TEXT");
+            b.Property<Guid?>("StoreId").HasColumnType("TEXT");
+            b.HasKey("Id");
+            b.HasIndex("PaymentNumber").IsUnique();
+            b.HasIndex("PurchaseInvoiceId");
+            b.HasIndex("SalesInvoiceId");
+            b.HasIndex("ClientId", "PaidAtUtc");
+            b.HasIndex("StoreId", "PaidAtUtc");
+            b.ToTable("payments", (string)null);
+        });
+
         modelBuilder.Entity("MiniTrade.Domain.Entities.SalesInvoice", b =>
         {
             b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("TEXT");
@@ -513,6 +563,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         {
             b.HasOne("MiniTrade.Domain.Entities.Item", null).WithMany().HasForeignKey("ItemId").OnDelete(DeleteBehavior.Restrict).IsRequired();
             b.HasOne("MiniTrade.Domain.Entities.SalesInvoice", null).WithMany("Lines").HasForeignKey("SalesInvoiceId").OnDelete(DeleteBehavior.Cascade).IsRequired();
+        });
+
+        modelBuilder.Entity("MiniTrade.Domain.Entities.Payment", b =>
+        {
+            b.HasOne("MiniTrade.Domain.Entities.Client", null).WithMany().HasForeignKey("ClientId").OnDelete(DeleteBehavior.Restrict);
+            b.HasOne("MiniTrade.Domain.Entities.PurchaseInvoice", null).WithMany().HasForeignKey("PurchaseInvoiceId").OnDelete(DeleteBehavior.Restrict);
+            b.HasOne("MiniTrade.Domain.Entities.SalesInvoice", null).WithMany().HasForeignKey("SalesInvoiceId").OnDelete(DeleteBehavior.Restrict);
+            b.HasOne("MiniTrade.Domain.Entities.Store", null).WithMany().HasForeignKey("StoreId").OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity("MiniTrade.Domain.Entities.PurchaseInvoice", b =>
