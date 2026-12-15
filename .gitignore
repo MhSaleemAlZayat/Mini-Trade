@@ -49,3 +49,5 @@ Desktop.ini
 # Installer & packaging outputs
 artifacts/
 *_wpftmp.csproj
+installer/MiniTrade.Setup/Debug/
+installer/MiniTrade.Setup/Release/
