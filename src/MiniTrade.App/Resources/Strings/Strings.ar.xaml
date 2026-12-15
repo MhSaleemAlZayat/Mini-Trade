@@ -300,4 +300,30 @@
     <sys:String x:Key="Error.Assembly.SelfConsumptionNotAllowed">لا يمكن للمنتج استهلاك نفسه كمكوّن.</sys:String>
     <sys:String x:Key="Error.Assembly.InvalidComponentQty">يجب أن تكون كمية المكوّن أكبر من 0.</sys:String>
     <sys:String x:Key="Error.Assembly.OrderNumberRequired">رقم أمر الإنتاج مطلوب.</sys:String>
+
+    <!-- Sales & PDF Invoices -->
+    <sys:String x:Key="Sal.Header">المبيعات والفواتير</sys:String>
+    <sys:String x:Key="Sal.TabNew">فاتورة بيع جديدة</sys:String>
+    <sys:String x:Key="Sal.TabHistory">سجل المبيعات</sys:String>
+    <sys:String x:Key="Sal.SelectClient">العميل</sys:String>
+    <sys:String x:Key="Sal.PostSale">ترحيل الفاتورة</sys:String>
+    <sys:String x:Key="Sal.PostedSuccess">تم ترحيل فاتورة البيع {0} بنجاح.</sys:String>
+    <sys:String x:Key="Sal.ExportPdf">تصدير / طباعة PDF</sys:String>
+    <sys:String x:Key="Sal.ExportPdfCurrent">تصدير آخر فاتورة PDF</sys:String>
+    <sys:String x:Key="Sal.PdfExported">تم حفظ ملف PDF في {0}</sys:String>
+    <sys:String x:Key="Sal.AvailableStock">المتاح</sys:String>
+    <sys:String x:Key="Sal.Cogs">تكلفة البضاعة</sys:String>
+    <sys:String x:Key="Sal.GrossProfit">إجمالي الربح</sys:String>
+    <sys:String x:Key="Sal.DetailTitle">تفاصيل فاتورة البيع</sys:String>
+    <sys:String x:Key="Sal.Validation.ClientRequired">يرجى اختيار العميل.</sys:String>
+    <sys:String x:Key="Sal.Validation.InsufficientStock">الكمية المطلوبة ({0}) تتجاوز المخزون المتاح ({1}).</sys:String>
+    <sys:String x:Key="Error.Contacts.ClientInactive">لا يمكن إنشاء فاتورة بيع لعميل معطّل.</sys:String>
+    <sys:String x:Key="Error.Sales.InvoiceNumberRequired">رقم الفاتورة مطلوب.</sys:String>
+    <sys:String x:Key="Error.Sales.LinesRequired">يرجى إضافة صنف واحد على الأقل قبل الترحيل.</sys:String>
+    <sys:String x:Key="Error.Sales.InvalidLine">يجب أن تكون الكمية أكبر من 0 وسعر الوحدة 0 أو أكثر.</sys:String>
+    <sys:String x:Key="Error.Sales.PaidAmountInvalid">يجب أن يكون المبلغ المدفوع بين 0 وإجمالي الفاتورة.</sys:String>
+    <sys:String x:Key="Error.Sales.ItemNotSellable">الصنف المختار معطّل أو غير قابل للبيع.</sys:String>
+    <sys:String x:Key="Error.Sales.NotFound">لم يتم العثور على فاتورة البيع.</sys:String>
+    <sys:String x:Key="Error.Pdf.OutputPathRequired">مسار حفظ ملف PDF مطلوب.</sys:String>
+    <sys:String x:Key="Error.Pdf.GenerationFailed">تعذر إنشاء ملف PDF للفاتورة.</sys:String>
 </ResourceDictionary>
