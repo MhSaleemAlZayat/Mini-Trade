@@ -300,4 +300,30 @@
     <sys:String x:Key="Error.Assembly.SelfConsumptionNotAllowed">A product cannot consume itself as a component.</sys:String>
     <sys:String x:Key="Error.Assembly.InvalidComponentQty">Component quantity must be greater than 0.</sys:String>
     <sys:String x:Key="Error.Assembly.OrderNumberRequired">Production order number is required.</sys:String>
+
+    <!-- Sales & PDF Invoices -->
+    <sys:String x:Key="Sal.Header">Sales &amp; Invoices</sys:String>
+    <sys:String x:Key="Sal.TabNew">New Sale</sys:String>
+    <sys:String x:Key="Sal.TabHistory">Sales History</sys:String>
+    <sys:String x:Key="Sal.SelectClient">Client</sys:String>
+    <sys:String x:Key="Sal.PostSale">Post Sale</sys:String>
+    <sys:String x:Key="Sal.PostedSuccess">Sale {0} posted successfully.</sys:String>
+    <sys:String x:Key="Sal.ExportPdf">Export / Print PDF</sys:String>
+    <sys:String x:Key="Sal.ExportPdfCurrent">Export Last Posted PDF</sys:String>
+    <sys:String x:Key="Sal.PdfExported">PDF saved to {0}</sys:String>
+    <sys:String x:Key="Sal.AvailableStock">Available</sys:String>
+    <sys:String x:Key="Sal.Cogs">COGS</sys:String>
+    <sys:String x:Key="Sal.GrossProfit">Gross Profit</sys:String>
+    <sys:String x:Key="Sal.DetailTitle">Sales Invoice Details</sys:String>
+    <sys:String x:Key="Sal.Validation.ClientRequired">Please select a client.</sys:String>
+    <sys:String x:Key="Sal.Validation.InsufficientStock">Requested quantity ({0}) exceeds available stock ({1}).</sys:String>
+    <sys:String x:Key="Error.Contacts.ClientInactive">Cannot create a sale for a disabled client.</sys:String>
+    <sys:String x:Key="Error.Sales.InvoiceNumberRequired">Invoice number is required.</sys:String>
+    <sys:String x:Key="Error.Sales.LinesRequired">Add at least one item line before posting.</sys:String>
+    <sys:String x:Key="Error.Sales.InvalidLine">Quantity must be greater than 0 and unit price must be 0 or more.</sys:String>
+    <sys:String x:Key="Error.Sales.PaidAmountInvalid">Paid amount must be between 0 and the invoice total.</sys:String>
+    <sys:String x:Key="Error.Sales.ItemNotSellable">Selected item is inactive or not marked as sellable.</sys:String>
+    <sys:String x:Key="Error.Sales.NotFound">Sales invoice was not found.</sys:String>
+    <sys:String x:Key="Error.Pdf.OutputPathRequired">Output PDF file path is required.</sys:String>
+    <sys:String x:Key="Error.Pdf.GenerationFailed">Failed to generate invoice PDF.</sys:String>
 </ResourceDictionary>

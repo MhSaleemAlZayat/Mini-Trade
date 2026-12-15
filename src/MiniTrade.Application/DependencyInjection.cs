@@ -5,6 +5,7 @@ using MiniTrade.Application.Features.Contacts;
 using MiniTrade.Application.Features.Items;
 using MiniTrade.Application.Features.Manufacturing;
 using MiniTrade.Application.Features.Purchases;
+using MiniTrade.Application.Features.Sales;
 using MiniTrade.Application.Features.Settings;
 using MiniTrade.Application.Validators;
 
@@ -76,6 +77,11 @@ public static class DependencyInjection
         services.AddTransient<DeleteBomRecipeHandler>();
         services.AddTransient<ExecuteProductionOrderHandler>();
         services.AddTransient<ListProductionOrdersHandler>();
+
+        services.AddTransient<CreateSalesInvoiceHandler>();
+        services.AddTransient<ListSalesHandler>();
+        services.AddTransient<GetSalesDetailHandler>();
+        services.AddTransient<ExportSalesInvoicePdfHandler>();
 
         return services;
     }
