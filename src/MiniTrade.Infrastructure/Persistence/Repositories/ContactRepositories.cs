@@ -98,8 +98,9 @@ internal sealed class StoreRepository(AppDbContext dbContext) : IStoreRepository
         return new ContactStatementDto(summary, lines);
     }
 
-    public Task<bool> HasOperationalHistoryAsync(Guid storeId, CancellationToken ct)
-        => dbContext.PurchaseInvoices.AnyAsync(p => p.StoreId == storeId, ct);
+    public async Task<bool> HasOperationalHistoryAsync(Guid storeId, CancellationToken ct)
+        => await dbContext.PurchaseInvoices.AnyAsync(p => p.StoreId == storeId, ct)
+        || await dbContext.Payments.AnyAsync(p => p.StoreId == storeId, ct);
 
     public async Task AddAsync(Store store, CancellationToken ct)
         => await dbContext.Stores.AddAsync(store, ct);
@@ -200,8 +201,9 @@ internal sealed class ClientRepository(AppDbContext dbContext) : IClientReposito
         return new ContactStatementDto(summary, lines);
     }
 
-    public Task<bool> HasOperationalHistoryAsync(Guid clientId, CancellationToken ct)
-        => dbContext.SalesInvoices.AnyAsync(s => s.ClientId == clientId, ct);
+    public async Task<bool> HasOperationalHistoryAsync(Guid clientId, CancellationToken ct)
+        => await dbContext.SalesInvoices.AnyAsync(s => s.ClientId == clientId, ct)
+        || await dbContext.Payments.AnyAsync(p => p.ClientId == clientId, ct);
 
     public async Task AddAsync(Client client, CancellationToken ct)
         => await dbContext.Clients.AddAsync(client, ct);

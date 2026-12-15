@@ -29,3 +29,15 @@ public enum PaymentStatus
     Partial = 1,
     Paid = 2
 }
+
+public enum PaymentDirection
+{
+    ToStore = 0,
+    FromClient = 1
+}
+
+public enum PaymentMethod
+{
+    Cash = 0,
+    Bank = 1
+}
