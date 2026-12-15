@@ -326,4 +326,44 @@
     <sys:String x:Key="Error.Sales.NotFound">Sales invoice was not found.</sys:String>
     <sys:String x:Key="Error.Pdf.OutputPathRequired">Output PDF file path is required.</sys:String>
     <sys:String x:Key="Error.Pdf.GenerationFailed">Failed to generate invoice PDF.</sys:String>
+
+    <!-- Payments & Ledger -->
+    <sys:String x:Key="Pay.Header">Payments &amp; Ledger</sys:String>
+    <sys:String x:Key="Pay.TabPayStore">Pay Store</sys:String>
+    <sys:String x:Key="Pay.TabReceiveClient">Receive from Client</sys:String>
+    <sys:String x:Key="Pay.TabHistory">Payments History</sys:String>
+    <sys:String x:Key="Pay.TabLedger">Ledger Explorer</sys:String>
+    <sys:String x:Key="Pay.StoreWithBalance">Store (Payables)</sys:String>
+    <sys:String x:Key="Pay.ClientWithBalance">Client (Receivables)</sys:String>
+    <sys:String x:Key="Pay.OutstandingBalance">Outstanding Balance</sys:String>
+    <sys:String x:Key="Pay.TargetInvoice">Target Invoice (optional — blank for FIFO)</sys:String>
+    <sys:String x:Key="Pay.FifoAuto">Auto-allocate oldest invoices (FIFO)</sys:String>
+    <sys:String x:Key="Pay.Amount">Amount</sys:String>
+    <sys:String x:Key="Pay.PayFullBalance">Full Balance</sys:String>
+    <sys:String x:Key="Pay.Method">Method</sys:String>
+    <sys:String x:Key="Pay.Date">Payment Date</sys:String>
+    <sys:String x:Key="Pay.Reference">Reference</sys:String>
+    <sys:String x:Key="Pay.PostStorePayment">Post Store Payment</sys:String>
+    <sys:String x:Key="Pay.PostClientReceipt">Post Client Receipt</sys:String>
+    <sys:String x:Key="Pay.StorePaymentSuccess">Payment {0} recorded successfully.</sys:String>
+    <sys:String x:Key="Pay.ClientReceiptSuccess">Receipt {0} recorded successfully.</sys:String>
+    <sys:String x:Key="Pay.PaymentNo">Payment #</sys:String>
+    <sys:String x:Key="Pay.Direction">Direction</sys:String>
+    <sys:String x:Key="Pay.Contact">Contact</sys:String>
+    <sys:String x:Key="Pay.UnpaidInvoices">Unpaid / Partial Invoices</sys:String>
+    <sys:String x:Key="Pay.AllDirections">All</sys:String>
+    <sys:String x:Key="Pay.LedgerAccount">Account</sys:String>
+    <sys:String x:Key="Pay.LedgerEntryType">Entry Type</sys:String>
+    <sys:String x:Key="Pay.LedgerDebit">Debit</sys:String>
+    <sys:String x:Key="Pay.LedgerCredit">Credit</sys:String>
+    <sys:String x:Key="Pay.LedgerDescription">Description</sys:String>
+    <sys:String x:Key="Pay.LedgerTotalDebit">Total Debit:</sys:String>
+    <sys:String x:Key="Pay.LedgerTotalCredit">Total Credit:</sys:String>
+    <sys:String x:Key="Pay.Validation.AmountRequired">Enter an amount greater than 0.</sys:String>
+    <sys:String x:Key="Pay.Validation.DateRequired">Please select a payment date.</sys:String>
+    <sys:String x:Key="Error.Payment.NumberRequired">Payment number is required.</sys:String>
+    <sys:String x:Key="Error.Payment.AmountInvalid">Payment amount must be greater than zero.</sys:String>
+    <sys:String x:Key="Error.Payment.ExceedsBalance">Payment amount exceeds the remaining balance.</sys:String>
+    <sys:String x:Key="Error.Payment.ReferenceInvalid">Reference must not exceed 80 characters.</sys:String>
+    <sys:String x:Key="Error.Payment.NotesInvalid">Notes must not exceed 500 characters.</sys:String>
 </ResourceDictionary>

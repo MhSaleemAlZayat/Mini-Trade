@@ -127,6 +127,16 @@ internal sealed class PurchaseRepository(AppDbContext dbContext) : IPurchaseRepo
             p.PaymentStatus)).ToList();
     }
 
+    public async Task<IReadOnlyList<PurchaseInvoice>> ListUnpaidByStoreAsync(Guid storeId, CancellationToken ct)
+    {
+        var invoices = await dbContext.PurchaseInvoices
+            .Where(p => p.StoreId == storeId)
+            .OrderBy(p => p.InvoiceDateUtc)
+            .ToListAsync(ct);
+
+        return invoices.Where(p => p.RemainingAmount.IsPositive).ToList();
+    }
+
     public async Task AddAsync(PurchaseInvoice invoice, CancellationToken ct)
         => await dbContext.PurchaseInvoices.AddAsync(invoice, ct);
 }
@@ -135,4 +145,42 @@ internal sealed class LedgerRepository(AppDbContext dbContext) : ILedgerReposito
 {
     public async Task AddRangeAsync(IEnumerable<LedgerEntry> entries, CancellationToken ct)
         => await dbContext.LedgerEntries.AddRangeAsync(entries, ct);
+
+    public async Task<IReadOnlyList<LedgerEntryDto>> QueryAsync(LedgerFilter filter, CancellationToken ct)
+    {
+        var query = dbContext.LedgerEntries.AsNoTracking().AsQueryable();
+
+        if (filter.FromDateUtc.HasValue)
+        {
+            query = query.Where(e => e.OccurredAtUtc >= filter.FromDateUtc.Value);
+        }
+
+        if (filter.ToDateUtc.HasValue)
+        {
+            query = query.Where(e => e.OccurredAtUtc <= filter.ToDateUtc.Value);
+        }
+
+        if (filter.Account.HasValue)
+        {
+            query = query.Where(e => e.Account == filter.Account.Value);
+        }
+
+        if (filter.EntryType.HasValue)
+        {
+            query = query.Where(e => e.EntryType == filter.EntryType.Value);
+        }
+
+        var entries = await query.OrderByDescending(e => e.OccurredAtUtc).ToListAsync(ct);
+        return entries.Select(e => new LedgerEntryDto(
+            e.Id,
+            e.TransactionGroupId,
+            e.OccurredAtUtc,
+            e.EntryType,
+            e.ReferenceType,
+            e.ReferenceId,
+            e.Account,
+            e.DebitAmount.ToDecimal(),
+            e.CreditAmount.ToDecimal(),
+            e.Description)).ToList();
+    }
 }
