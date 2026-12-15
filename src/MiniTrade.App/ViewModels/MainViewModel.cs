@@ -68,6 +68,13 @@ public sealed partial class MainViewModel : ObservableObject
 
         switch (section)
         {
+            case NavigationSection.Dashboard:
+                var dashVm = _services.GetRequiredService<DashboardViewModel>();
+                dashVm.NavigationRequested += (_, target) => _ = NavigateAsync(target);
+                await dashVm.RefreshAsync();
+                CurrentContent = dashVm;
+                break;
+
             case NavigationSection.Inventory:
                 var invVm = _services.GetRequiredService<InventoryViewModel>();
                 await invVm.InitializeAsync();
@@ -102,6 +109,12 @@ public sealed partial class MainViewModel : ObservableObject
                 var paymentsVm = _services.GetRequiredService<PaymentsViewModel>();
                 await paymentsVm.InitializeAsync();
                 CurrentContent = paymentsVm;
+                break;
+
+            case NavigationSection.Reports:
+                var reportsVm = _services.GetRequiredService<ReportsViewModel>();
+                await reportsVm.InitializeAsync();
+                CurrentContent = reportsVm;
                 break;
 
             case NavigationSection.Users:

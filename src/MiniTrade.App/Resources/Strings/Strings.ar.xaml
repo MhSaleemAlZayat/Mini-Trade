@@ -366,4 +366,52 @@
     <sys:String x:Key="Error.Payment.ExceedsBalance">مبلغ الدفع يتجاوز الرصيد المتبقي.</sys:String>
     <sys:String x:Key="Error.Payment.ReferenceInvalid">يجب ألا يتجاوز المرجع 80 حرفاً.</sys:String>
     <sys:String x:Key="Error.Payment.NotesInvalid">يجب ألا تتجاوز الملاحظات 500 حرف.</sys:String>
+
+    <!-- Dashboard & Financial Reports -->
+    <sys:String x:Key="Dash.Header">لوحة التحكم التنفيذية</sys:String>
+    <sys:String x:Key="Dash.CashBalance">الرصيد النقدي</sys:String>
+    <sys:String x:Key="Dash.TotalPayables">مستحق للمتاجر (ذمم دائنة)</sys:String>
+    <sys:String x:Key="Dash.TotalReceivables">مستحق من العملاء (ذمم مدينة)</sys:String>
+    <sys:String x:Key="Dash.InventoryValue">قيمة المخزون</sys:String>
+    <sys:String x:Key="Dash.ThisMonth">هذا الشهر</sys:String>
+    <sys:String x:Key="Dash.SalesRevenue">إيرادات المبيعات</sys:String>
+    <sys:String x:Key="Dash.PurchasesTotal">إجمالي المشتريات</sys:String>
+    <sys:String x:Key="Dash.LowStockAlerts">تنبيهات انخفاض المخزون</sys:String>
+    <sys:String x:Key="Dash.TopPayables">المتاجر المستحقة للدفع</sys:String>
+    <sys:String x:Key="Dash.TopReceivables">العملاء المدينون</sys:String>
+    <sys:String x:Key="Dash.QuickSale">فاتورة بيع جديدة</sys:String>
+    <sys:String x:Key="Dash.QuickPurchase">فاتورة شراء جديدة</sys:String>
+    <sys:String x:Key="Dash.QuickBuild">تصنيع منتج</sys:String>
+    <sys:String x:Key="Dash.QuickPayments">المدفوعات</sys:String>
+
+    <sys:String x:Key="Rep.Header">التقارير المالية والتشغيلية</sys:String>
+    <sys:String x:Key="Rep.TabPnl">الأرباح والخسائر / التدفق النقدي</sys:String>
+    <sys:String x:Key="Rep.TabPayables">المتاجر المستحقة</sys:String>
+    <sys:String x:Key="Rep.TabReceivables">العملاء المدينون</sys:String>
+    <sys:String x:Key="Rep.TabValuation">تقييم المخزون</sys:String>
+    <sys:String x:Key="Rep.TabProduction">سجل الإنتاج</sys:String>
+    <sys:String x:Key="Rep.FromDate">من</sys:String>
+    <sys:String x:Key="Rep.ToDate">إلى</sys:String>
+    <sys:String x:Key="Rep.Apply">تطبيق</sys:String>
+    <sys:String x:Key="Rep.ExportCsv">تصدير CSV</sys:String>
+    <sys:String x:Key="Rep.CsvExported">تم تصدير التقرير إلى {0}</sys:String>
+    <sys:String x:Key="Rep.IncludeZero">إظهار الأرصدة الصفرية</sys:String>
+    <sys:String x:Key="Rep.LowStockOnly">المخزون المنخفض فقط</sys:String>
+    <sys:String x:Key="Rep.TotalPurchased">إجمالي المشتريات</sys:String>
+    <sys:String x:Key="Rep.TotalPaid">إجمالي المدفوع</sys:String>
+    <sys:String x:Key="Rep.TotalSold">إجمالي المبيعات</sys:String>
+    <sys:String x:Key="Rep.TotalCollected">إجمالي المحصّل</sys:String>
+    <sys:String x:Key="Rep.UnpaidCount">فواتير غير مسددة</sys:String>
+    <sys:String x:Key="Rep.LastActivity">آخر حركة</sys:String>
+    <sys:String x:Key="Rep.StockValue">قيمة المخزون</sys:String>
+    <sys:String x:Key="Rep.GrossMargin">هامش الربح %</sys:String>
+    <sys:String x:Key="Rep.TaxCollected">ضريبة المبيعات المحصّلة</sys:String>
+    <sys:String x:Key="Rep.TaxPaid">ضريبة المشتريات المدفوعة</sys:String>
+    <sys:String x:Key="Rep.NetTax">صافي الضريبة المستحقة</sys:String>
+    <sys:String x:Key="Rep.CashInflow">التدفق النقدي الداخل</sys:String>
+    <sys:String x:Key="Rep.CashOutflow">التدفق النقدي الخارج</sys:String>
+    <sys:String x:Key="Rep.NetCashChange">صافي التغير النقدي</sys:String>
+    <sys:String x:Key="Rep.IncomeSection">الإيرادات والربحية</sys:String>
+    <sys:String x:Key="Rep.CashFlowSection">التدفق النقدي والضريبة</sys:String>
+    <sys:String x:Key="Error.Reports.InvalidDateRange">يجب أن يكون تاريخ البداية قبل أو يساوي تاريخ النهاية.</sys:String>
 </ResourceDictionary>

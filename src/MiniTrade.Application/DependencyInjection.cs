@@ -6,6 +6,7 @@ using MiniTrade.Application.Features.Items;
 using MiniTrade.Application.Features.Manufacturing;
 using MiniTrade.Application.Features.Payments;
 using MiniTrade.Application.Features.Purchases;
+using MiniTrade.Application.Features.Reports;
 using MiniTrade.Application.Features.Sales;
 using MiniTrade.Application.Features.Settings;
 using MiniTrade.Application.Validators;
@@ -88,6 +89,13 @@ public static class DependencyInjection
         services.AddTransient<ReceiveClientPaymentHandler>();
         services.AddTransient<ListPaymentsHandler>();
         services.AddTransient<QueryLedgerEntriesHandler>();
+
+        services.AddTransient<GetDashboardSummaryHandler>();
+        services.AddTransient<GetPayablesReportHandler>();
+        services.AddTransient<GetReceivablesReportHandler>();
+        services.AddTransient<GetInventoryValuationHandler>();
+        services.AddTransient<GetProfitAndLossHandler>();
+        services.AddTransient<GetProductionHistoryHandler>();
 
         return services;
     }

@@ -366,4 +366,52 @@
     <sys:String x:Key="Error.Payment.ExceedsBalance">Payment amount exceeds the remaining balance.</sys:String>
     <sys:String x:Key="Error.Payment.ReferenceInvalid">Reference must not exceed 80 characters.</sys:String>
     <sys:String x:Key="Error.Payment.NotesInvalid">Notes must not exceed 500 characters.</sys:String>
+
+    <!-- Dashboard & Financial Reports -->
+    <sys:String x:Key="Dash.Header">Executive Dashboard</sys:String>
+    <sys:String x:Key="Dash.CashBalance">Cash Balance</sys:String>
+    <sys:String x:Key="Dash.TotalPayables">Owed to Stores (Payables)</sys:String>
+    <sys:String x:Key="Dash.TotalReceivables">Owed by Clients (Receivables)</sys:String>
+    <sys:String x:Key="Dash.InventoryValue">Inventory Valuation</sys:String>
+    <sys:String x:Key="Dash.ThisMonth">This Month</sys:String>
+    <sys:String x:Key="Dash.SalesRevenue">Sales Revenue</sys:String>
+    <sys:String x:Key="Dash.PurchasesTotal">Purchases Total</sys:String>
+    <sys:String x:Key="Dash.LowStockAlerts">Low Stock Alerts</sys:String>
+    <sys:String x:Key="Dash.TopPayables">Stores to Pay</sys:String>
+    <sys:String x:Key="Dash.TopReceivables">Clients Who Owe You</sys:String>
+    <sys:String x:Key="Dash.QuickSale">New Sale</sys:String>
+    <sys:String x:Key="Dash.QuickPurchase">New Purchase</sys:String>
+    <sys:String x:Key="Dash.QuickBuild">Build Product</sys:String>
+    <sys:String x:Key="Dash.QuickPayments">Payments</sys:String>
+
+    <sys:String x:Key="Rep.Header">Financial &amp; Operational Reports</sys:String>
+    <sys:String x:Key="Rep.TabPnl">Profit &amp; Loss / Cash Flow</sys:String>
+    <sys:String x:Key="Rep.TabPayables">Stores to Pay</sys:String>
+    <sys:String x:Key="Rep.TabReceivables">Clients Who Owe</sys:String>
+    <sys:String x:Key="Rep.TabValuation">Inventory Valuation</sys:String>
+    <sys:String x:Key="Rep.TabProduction">Production History</sys:String>
+    <sys:String x:Key="Rep.FromDate">From</sys:String>
+    <sys:String x:Key="Rep.ToDate">To</sys:String>
+    <sys:String x:Key="Rep.Apply">Apply</sys:String>
+    <sys:String x:Key="Rep.ExportCsv">Export CSV</sys:String>
+    <sys:String x:Key="Rep.CsvExported">Report exported to {0}</sys:String>
+    <sys:String x:Key="Rep.IncludeZero">Include zero balances</sys:String>
+    <sys:String x:Key="Rep.LowStockOnly">Low stock only</sys:String>
+    <sys:String x:Key="Rep.TotalPurchased">Total Purchased</sys:String>
+    <sys:String x:Key="Rep.TotalPaid">Total Paid</sys:String>
+    <sys:String x:Key="Rep.TotalSold">Total Sold</sys:String>
+    <sys:String x:Key="Rep.TotalCollected">Total Collected</sys:String>
+    <sys:String x:Key="Rep.UnpaidCount">Unpaid Invoices</sys:String>
+    <sys:String x:Key="Rep.LastActivity">Last Activity</sys:String>
+    <sys:String x:Key="Rep.StockValue">Stock Value</sys:String>
+    <sys:String x:Key="Rep.GrossMargin">Gross Margin %</sys:String>
+    <sys:String x:Key="Rep.TaxCollected">Tax Collected (Output)</sys:String>
+    <sys:String x:Key="Rep.TaxPaid">Tax Paid (Input)</sys:String>
+    <sys:String x:Key="Rep.NetTax">Net Tax Liability</sys:String>
+    <sys:String x:Key="Rep.CashInflow">Cash Inflow</sys:String>
+    <sys:String x:Key="Rep.CashOutflow">Cash Outflow</sys:String>
+    <sys:String x:Key="Rep.NetCashChange">Net Cash Change</sys:String>
+    <sys:String x:Key="Rep.IncomeSection">Income &amp; Profitability</sys:String>
+    <sys:String x:Key="Rep.CashFlowSection">Cash Flow &amp; Tax</sys:String>
+    <sys:String x:Key="Error.Reports.InvalidDateRange">Start date must be on or before end date.</sys:String>
 </ResourceDictionary>
