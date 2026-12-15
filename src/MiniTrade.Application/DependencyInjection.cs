@@ -4,6 +4,7 @@ using MiniTrade.Application.Features.Auth;
 using MiniTrade.Application.Features.Contacts;
 using MiniTrade.Application.Features.Items;
 using MiniTrade.Application.Features.Manufacturing;
+using MiniTrade.Application.Features.Payments;
 using MiniTrade.Application.Features.Purchases;
 using MiniTrade.Application.Features.Sales;
 using MiniTrade.Application.Features.Settings;
@@ -82,6 +83,11 @@ public static class DependencyInjection
         services.AddTransient<ListSalesHandler>();
         services.AddTransient<GetSalesDetailHandler>();
         services.AddTransient<ExportSalesInvoicePdfHandler>();
+
+        services.AddTransient<PayStoreHandler>();
+        services.AddTransient<ReceiveClientPaymentHandler>();
+        services.AddTransient<ListPaymentsHandler>();
+        services.AddTransient<QueryLedgerEntriesHandler>();
 
         return services;
     }
