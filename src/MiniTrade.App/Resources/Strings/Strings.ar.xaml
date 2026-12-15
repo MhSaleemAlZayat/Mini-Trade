@@ -326,4 +326,44 @@
     <sys:String x:Key="Error.Sales.NotFound">لم يتم العثور على فاتورة البيع.</sys:String>
     <sys:String x:Key="Error.Pdf.OutputPathRequired">مسار حفظ ملف PDF مطلوب.</sys:String>
     <sys:String x:Key="Error.Pdf.GenerationFailed">تعذر إنشاء ملف PDF للفاتورة.</sys:String>
+
+    <!-- Payments & Ledger -->
+    <sys:String x:Key="Pay.Header">المدفوعات ودفتر الأستاذ</sys:String>
+    <sys:String x:Key="Pay.TabPayStore">دفع لمتجر</sys:String>
+    <sys:String x:Key="Pay.TabReceiveClient">تحصيل من عميل</sys:String>
+    <sys:String x:Key="Pay.TabHistory">سجل المدفوعات</sys:String>
+    <sys:String x:Key="Pay.TabLedger">دفتر الأستاذ</sys:String>
+    <sys:String x:Key="Pay.StoreWithBalance">المتجر (الذمم الدائنة)</sys:String>
+    <sys:String x:Key="Pay.ClientWithBalance">العميل (الذمم المدينة)</sys:String>
+    <sys:String x:Key="Pay.OutstandingBalance">الرصيد المتبقي</sys:String>
+    <sys:String x:Key="Pay.TargetInvoice">الفاتورة المستهدفة (اختياري — يُترك فارغاً للتوزيع التلقائي)</sys:String>
+    <sys:String x:Key="Pay.FifoAuto">توزيع تلقائي على أقدم الفواتير (FIFO)</sys:String>
+    <sys:String x:Key="Pay.Amount">المبلغ</sys:String>
+    <sys:String x:Key="Pay.PayFullBalance">كامل الرصيد</sys:String>
+    <sys:String x:Key="Pay.Method">طريقة الدفع</sys:String>
+    <sys:String x:Key="Pay.Date">تاريخ الدفع</sys:String>
+    <sys:String x:Key="Pay.Reference">المرجع</sys:String>
+    <sys:String x:Key="Pay.PostStorePayment">تسجيل دفعة للمتجر</sys:String>
+    <sys:String x:Key="Pay.PostClientReceipt">تسجيل تحصيل من العميل</sys:String>
+    <sys:String x:Key="Pay.StorePaymentSuccess">تم تسجيل الدفعة {0} بنجاح.</sys:String>
+    <sys:String x:Key="Pay.ClientReceiptSuccess">تم تسجيل التحصيل {0} بنجاح.</sys:String>
+    <sys:String x:Key="Pay.PaymentNo">رقم السند</sys:String>
+    <sys:String x:Key="Pay.Direction">النوع</sys:String>
+    <sys:String x:Key="Pay.Contact">جهة الاتصال</sys:String>
+    <sys:String x:Key="Pay.UnpaidInvoices">الفواتير غير المدفوعة / الجزئية</sys:String>
+    <sys:String x:Key="Pay.AllDirections">الكل</sys:String>
+    <sys:String x:Key="Pay.LedgerAccount">الحساب</sys:String>
+    <sys:String x:Key="Pay.LedgerEntryType">نوع القيد</sys:String>
+    <sys:String x:Key="Pay.LedgerDebit">مدين</sys:String>
+    <sys:String x:Key="Pay.LedgerCredit">دائن</sys:String>
+    <sys:String x:Key="Pay.LedgerDescription">البيان</sys:String>
+    <sys:String x:Key="Pay.LedgerTotalDebit">إجمالي المدين:</sys:String>
+    <sys:String x:Key="Pay.LedgerTotalCredit">إجمالي الدائن:</sys:String>
+    <sys:String x:Key="Pay.Validation.AmountRequired">أدخل مبلغاً أكبر من 0.</sys:String>
+    <sys:String x:Key="Pay.Validation.DateRequired">يرجى اختيار تاريخ الدفع.</sys:String>
+    <sys:String x:Key="Error.Payment.NumberRequired">رقم السند مطلوب.</sys:String>
+    <sys:String x:Key="Error.Payment.AmountInvalid">يجب أن يكون مبلغ الدفع أكبر من الصفر.</sys:String>
+    <sys:String x:Key="Error.Payment.ExceedsBalance">مبلغ الدفع يتجاوز الرصيد المتبقي.</sys:String>
+    <sys:String x:Key="Error.Payment.ReferenceInvalid">يجب ألا يتجاوز المرجع 80 حرفاً.</sys:String>
+    <sys:String x:Key="Error.Payment.NotesInvalid">يجب ألا تتجاوز الملاحظات 500 حرف.</sys:String>
 </ResourceDictionary>
