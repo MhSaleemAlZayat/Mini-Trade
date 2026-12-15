@@ -1,0 +1,68 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Mini-Trade"
+           Manufacturer="Mini-Trade"
+           Version="$(var.AppVersion)"
+           UpgradeCode="8D4E2F1A-6B9C-4C3E-9A7B-1F5D8C2E4A90"
+           Scope="perMachine">
+
+    <SummaryInformation Description="Mini-Trade Inventory, Assembly, Invoicing &amp; Accounting Installer" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Mini-Trade is already installed." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="..\..\src\MiniTrade.App\Assets\MiniTrade.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+    <ui:WixUI Id="WixUI_InstallDir" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Mini-Trade" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Mini-Trade" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainApplication" Title="Mini-Trade" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="AppShortcuts" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**">
+        <Exclude Files="$(var.PublishDir)\**\*.pdb" />
+      </Files>
+    </ComponentGroup>
+
+    <ComponentGroup Id="AppShortcuts">
+      <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="4B7F2C81-9E3A-4D56-B8C2-7A1E6F3D9042">
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="Mini-Trade"
+                  Description="Mini-Trade Local Inventory &amp; Accounting"
+                  Target="[INSTALLFOLDER]MiniTrade.App.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RemoveFolder Id="CleanUpStartMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Mini-Trade" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="C9A15E43-2D8B-4F17-8E65-3B9C1A7D2058">
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="Mini-Trade"
+                  Description="Mini-Trade Local Inventory &amp; Accounting"
+                  Target="[INSTALLFOLDER]MiniTrade.App.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\Mini-Trade" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

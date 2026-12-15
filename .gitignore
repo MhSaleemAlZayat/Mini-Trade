@@ -45,3 +45,9 @@ exports/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Installer & packaging outputs
+artifacts/
+*_wpftmp.csproj
+installer/MiniTrade.Setup/Debug/
+installer/MiniTrade.Setup/Release/

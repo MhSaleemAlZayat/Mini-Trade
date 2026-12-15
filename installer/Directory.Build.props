@@ -1,0 +1,3 @@
+<Project>
+  <!-- Isolates installer/*.wixproj from root C# Directory.Build.props -->
+</Project>
