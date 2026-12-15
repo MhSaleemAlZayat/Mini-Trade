@@ -1,0 +1,260 @@
+<UserControl x:Class="MiniTrade.App.Views.Pages.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <ui:SymbolIcon Symbol="DataBarVertical24" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center" />
+            <TextBlock Text="{DynamicResource Rep.Header}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <!-- Tab 1: Profit & Loss / Cash Flow -->
+            <TabItem Header="{DynamicResource Rep.TabPnl}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Rep.FromDate}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <DatePicker SelectedDate="{Binding PnlFromDate}" Margin="0,0,16,0" />
+                                <TextBlock Text="{DynamicResource Rep.ToDate}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <DatePicker SelectedDate="{Binding PnlToDate}" Margin="0,0,16,0" />
+                                <ui:Button Appearance="Primary" Content="{DynamicResource Rep.Apply}" Command="{Binding RefreshPnlCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding PnlDateError}" FontSize="11" Margin="0,4,0,0"
+                                       Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Rep.IncomeSection}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{DynamicResource Dash.SalesRevenue}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.GrossSalesRevenue, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{DynamicResource Sal.Cogs}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.TotalCogs, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <Separator Margin="0,6,0,10" />
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{DynamicResource Sal.GrossProfit}" FontSize="16" FontWeight="Bold" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.GrossProfit, StringFormat=N2, FallbackValue=0.00}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <DockPanel>
+                                    <TextBlock Text="{DynamicResource Rep.GrossMargin}" DockPanel.Dock="Left" Opacity="0.8" />
+                                    <TextBlock Text="{Binding PnlReport.GrossMarginPercent, StringFormat={}{0:0.##}%, FallbackValue=0%}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Rep.CashFlowSection}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{DynamicResource Rep.CashInflow}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.CashInflow, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{DynamicResource Rep.CashOutflow}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.CashOutflow, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,12">
+                                    <TextBlock Text="{DynamicResource Rep.NetCashChange}" FontWeight="Bold" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.NetCashChange, StringFormat=N2, FallbackValue=0.00}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <Separator Margin="0,4,0,10" />
+                                <DockPanel Margin="0,0,0,6">
+                                    <TextBlock Text="{DynamicResource Rep.TaxCollected}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.TaxCollected, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,6">
+                                    <TextBlock Text="{DynamicResource Rep.TaxPaid}" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.TaxPaid, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <DockPanel>
+                                    <TextBlock Text="{DynamicResource Rep.NetTax}" FontWeight="SemiBold" DockPanel.Dock="Left" />
+                                    <TextBlock Text="{Binding PnlReport.NetTaxLiability, StringFormat=N2, FallbackValue=0.00}" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Stores to Pay (Payables) -->
+            <TabItem Header="{DynamicResource Rep.TabPayables}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <CheckBox DockPanel.Dock="Left" Content="{DynamicResource Rep.IncludeZero}" IsChecked="{Binding IncludeZeroPayables}" VerticalAlignment="Center" />
+                        <ui:Button DockPanel.Dock="Right" HorizontalAlignment="Right" Appearance="Secondary" Icon="{ui:SymbolIcon DocumentTable24}"
+                                   Content="{DynamicResource Rep.ExportCsv}" Command="{Binding ExportPayablesCsvCommand}" />
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Payables}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Pur.SelectStore}" Binding="{Binding ContactName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Contacts.Phone}" Binding="{Binding Phone}" Width="120" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.TotalPurchased}" Binding="{Binding TotalVolume, StringFormat=N2}" Width="120" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.TotalPaid}" Binding="{Binding TotalSettled, StringFormat=N2}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Pay.OutstandingBalance}" Binding="{Binding OutstandingBalance, StringFormat=N2}" Width="130" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.UnpaidCount}" Binding="{Binding UnpaidInvoiceCount}" Width="105" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.LastActivity}" Binding="{Binding LastActivityUtc, StringFormat=yyyy-MM-dd}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{DynamicResource Dash.TotalPayables}" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding TotalPayables, StringFormat=N2}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 3: Clients Who Owe (Receivables) -->
+            <TabItem Header="{DynamicResource Rep.TabReceivables}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <CheckBox DockPanel.Dock="Left" Content="{DynamicResource Rep.IncludeZero}" IsChecked="{Binding IncludeZeroReceivables}" VerticalAlignment="Center" />
+                        <ui:Button DockPanel.Dock="Right" HorizontalAlignment="Right" Appearance="Secondary" Icon="{ui:SymbolIcon DocumentTable24}"
+                                   Content="{DynamicResource Rep.ExportCsv}" Command="{Binding ExportReceivablesCsvCommand}" />
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Receivables}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Sal.SelectClient}" Binding="{Binding ContactName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Contacts.Phone}" Binding="{Binding Phone}" Width="120" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.TotalSold}" Binding="{Binding TotalVolume, StringFormat=N2}" Width="120" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.TotalCollected}" Binding="{Binding TotalSettled, StringFormat=N2}" Width="115" />
+                            <DataGridTextColumn Header="{DynamicResource Pay.OutstandingBalance}" Binding="{Binding OutstandingBalance, StringFormat=N2}" Width="130" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.UnpaidCount}" Binding="{Binding UnpaidInvoiceCount}" Width="105" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.LastActivity}" Binding="{Binding LastActivityUtc, StringFormat=yyyy-MM-dd}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{DynamicResource Dash.TotalReceivables}" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding TotalReceivables, StringFormat=N2}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 4: Inventory Valuation -->
+            <TabItem Header="{DynamicResource Rep.TabValuation}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <ComboBox Width="150" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" Margin="0,0,8,0" />
+                            <ComboBox Width="150" ItemsSource="{Binding ItemTypes}" SelectedItem="{Binding SelectedItemType}" DisplayMemberPath="Name" Margin="0,0,8,0" />
+                            <CheckBox Content="{DynamicResource Rep.LowStockOnly}" IsChecked="{Binding LowStockOnly}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ui:Button Appearance="Secondary" Icon="{ui:SymbolIcon Dismiss24}" Command="{Binding ClearValuationFiltersCommand}" />
+                        </StackPanel>
+                        <ui:Button DockPanel.Dock="Right" HorizontalAlignment="Right" Appearance="Secondary" Icon="{ui:SymbolIcon DocumentTable24}"
+                                   Content="{DynamicResource Rep.ExportCsv}" Command="{Binding ExportValuationCsvCommand}" />
+                    </DockPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding ValuationRows}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding Sku}" Width="90" />
+                            <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Inv.Categories}" Binding="{Binding CategoriesDisplay}" Width="120" />
+                            <DataGridTextColumn Header="{DynamicResource Inv.Types}" Binding="{Binding TypesDisplay}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Inv.Qty}" Binding="{Binding QuantityOnHand}" Width="75" />
+                            <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding AvgUnitCost, StringFormat=N2}" Width="90" />
+                            <DataGridTextColumn Header="{DynamicResource Rep.StockValue}" Binding="{Binding TotalStockValue, StringFormat=N2}" Width="105" />
+                            <DataGridCheckBoxColumn Header="{DynamicResource Inv.LowStock}" Binding="{Binding IsLowStock, Mode=OneWay}" Width="75" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{DynamicResource Dash.InventoryValue}" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding TotalInventoryValuation, StringFormat=N2}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 5: Production History -->
+            <TabItem Header="{DynamicResource Rep.TabProduction}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="{DynamicResource Rep.FromDate}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <DatePicker SelectedDate="{Binding ProdFromDate}" Margin="0,0,16,0" />
+                        <TextBlock Text="{DynamicResource Rep.ToDate}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <DatePicker SelectedDate="{Binding ProdToDate}" Margin="0,0,16,0" />
+                        <ui:Button Appearance="Primary" Content="{DynamicResource Rep.Apply}" Command="{Binding RefreshProductionCommand}" />
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding ProductionOrders}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Mfg.OrderNo}" Binding="{Binding OrderNumber}" Width="110" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.Date}" Binding="{Binding ProducedAtUtc, StringFormat=yyyy-MM-dd}" Width="100" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.OutputItem}" Binding="{Binding OutputItemName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.OutputQty}" Binding="{Binding OutputQuantity}" Width="80" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.ComponentsCost}" Binding="{Binding ComponentsTotalCost, StringFormat=N2}" Width="105" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.LaborCost}" Binding="{Binding LaborOrOverheadCost, StringFormat=N2}" Width="95" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.TotalCost}" Binding="{Binding TotalCost, StringFormat=N2}" Width="100" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.UnitCost}" Binding="{Binding UnitCost, StringFormat=N2}" Width="95" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{DynamicResource Mfg.TotalCost}" Margin="0,0,8,0" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding TotalProductionCost, StringFormat=N2}" FontWeight="Bold" FontSize="15" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" Margin="0,6,0,0" FontSize="12" />
+    </Grid>
+</UserControl>
