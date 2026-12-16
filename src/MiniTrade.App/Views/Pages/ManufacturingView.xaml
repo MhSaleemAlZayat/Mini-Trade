@@ -26,7 +26,6 @@
                     <Grid Grid.Column="0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
@@ -71,37 +70,8 @@
                             </Grid>
                         </Border>
 
-                        <!-- Add Component Bar -->
-                        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="14" Margin="0,0,0,12">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="110" />
-                                        <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="{DynamicResource Mfg.ComponentItem}" Margin="0,0,0,4" />
-                                        <ComboBox ItemsSource="{Binding AllActiveItems}" SelectedItem="{Binding SelectedComponentItem}" DisplayMemberPath="Name" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="2">
-                                        <TextBlock Text="{DynamicResource Mfg.QtyUsed}" Margin="0,0,0,4" />
-                                        <ui:TextBox Text="{Binding ComponentQtyText, UpdateSourceTrigger=PropertyChanged}" />
-                                    </StackPanel>
-                                    <ui:Button Grid.Column="4" Appearance="Primary" Icon="{ui:SymbolIcon Add24}"
-                                               VerticalAlignment="Bottom"
-                                               Content="{DynamicResource Mfg.AddComponent}"
-                                               Command="{Binding AddBuildComponentCommand}" />
-                                </Grid>
-                                <TextBlock Text="{Binding ComponentLineError}" FontSize="11" Margin="0,4,0,0"
-                                           Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
-                            </StackPanel>
-                        </Border>
-
                         <!-- Components DataGrid -->
-                        <DockPanel Grid.Row="2">
+                        <DockPanel Grid.Row="1">
                             <TextBlock DockPanel.Dock="Bottom" Text="{Binding ComponentsError}" FontSize="11" Margin="2,4,0,0"
                                        Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
                             <DataGrid ItemsSource="{Binding BuildComponents}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
