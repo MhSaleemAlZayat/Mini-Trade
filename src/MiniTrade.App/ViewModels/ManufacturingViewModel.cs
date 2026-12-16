@@ -28,6 +28,7 @@ public sealed partial class ManufacturingViewModel : ObservableObject
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILocalizationService _localization;
     private readonly IDialogService _dialogs;
+    private bool _isApplyingRecipe;
 
     // Tab 1: Build / Assemble
     [ObservableProperty] private ItemSummaryDto? _selectedOutputItem;
@@ -85,7 +86,18 @@ public sealed partial class ManufacturingViewModel : ObservableObject
     public ObservableCollection<BuildComponentRow> RecipeDraftLines { get; } = [];
     public ObservableCollection<ProductionOrderDto> ProductionHistory { get; } = [];
 
-    partial void OnSelectedOutputItemChanged(ItemSummaryDto? value) => OutputItemError = null;
+    public bool HasShortStock => BuildComponents.Any(c => c.IsShort);
+    public bool CanExecuteBuild => BuildComponents.Count > 0 && !HasShortStock;
+
+    partial void OnSelectedOutputItemChanged(ItemSummaryDto? value)
+    {
+        OutputItemError = null;
+        if (!_isApplyingRecipe && SelectedRecipeForBuild is not null && value?.Id != SelectedRecipeForBuild.OutputItemId)
+        {
+            SelectedRecipeForBuild = null;
+        }
+    }
+
     partial void OnProducedDateChanged(DateTime? value) => ProducedDateError = null;
     partial void OnSelectedComponentItemChanged(ItemSummaryDto? value) => ComponentLineError = null;
     partial void OnComponentQtyTextChanged(string value) => ComponentLineError = null;
@@ -95,6 +107,15 @@ public sealed partial class ManufacturingViewModel : ObservableObject
     partial void OnOutputQuantityTextChanged(string value)
     {
         OutputQtyError = null;
+        if (!_isApplyingRecipe &&
+            SelectedRecipeForBuild is not null &&
+            SelectedRecipeForBuild.DefaultOutputQuantity > 0m &&
+            TryParseDecimal(value, out var newOutputQty) &&
+            newOutputQty > 0m)
+        {
+            ApplyRecipeScaling(SelectedRecipeForBuild, newOutputQty);
+        }
+
         RecalculateBuildCosts();
     }
 
@@ -108,23 +129,58 @@ public sealed partial class ManufacturingViewModel : ObservableObject
     {
         if (value is null) return;
 
-        SelectedOutputItem = ManufacturableItems.FirstOrDefault(i => i.Id == value.OutputItemId);
-        OutputQuantityText = value.DefaultOutputQuantity.ToString("0.####", CultureInfo.InvariantCulture);
-        LaborCostText = value.DefaultLaborCost.ToString("0.00", CultureInfo.InvariantCulture);
-
-        BuildComponents.Clear();
-        foreach (var line in value.Lines)
+        _isApplyingRecipe = true;
+        try
         {
-            var latest = AllActiveItems.FirstOrDefault(i => i.Id == line.ComponentItemId);
-            var avail = latest?.QuantityOnHand ?? line.CurrentStock;
-            var cost = latest?.AvgUnitCost ?? line.AvgUnitCost;
-            BuildComponents.Add(new BuildComponentRow(
-                line.ComponentItemId, line.ComponentSku, line.ComponentName, line.Unit,
-                line.QuantityRequired, avail, cost, Math.Round(line.QuantityRequired * cost, 2)));
+            SelectedOutputItem = ManufacturableItems.FirstOrDefault(i => i.Id == value.OutputItemId);
+            OutputQuantityText = value.DefaultOutputQuantity.ToString("0.####", CultureInfo.InvariantCulture);
+            ApplyRecipeScaling(value, value.DefaultOutputQuantity);
+            ComponentsError = null;
+        }
+        finally
+        {
+            _isApplyingRecipe = false;
         }
 
-        ComponentsError = null;
         RecalculateBuildCosts();
+    }
+
+    private void ApplyRecipeScaling(BomRecipeDto recipe, decimal targetOutputQty)
+    {
+        var baseQty = recipe.DefaultOutputQuantity > 0m ? recipe.DefaultOutputQuantity : 1m;
+        var scale = targetOutputQty / baseQty;
+
+        var previousFlag = _isApplyingRecipe;
+        _isApplyingRecipe = true;
+        try
+        {
+            var scaledLabor = Math.Round(recipe.DefaultLaborCost * scale, 2, MidpointRounding.AwayFromZero);
+            LaborCostText = scaledLabor.ToString("0.00", CultureInfo.InvariantCulture);
+
+            BuildComponents.Clear();
+            foreach (var line in recipe.Lines)
+            {
+                var latest = AllActiveItems.FirstOrDefault(i => i.Id == line.ComponentItemId);
+                var avail = latest?.QuantityOnHand ?? line.CurrentStock;
+                var cost = latest?.AvgUnitCost ?? line.AvgUnitCost;
+                var scaledQty = Math.Round(line.QuantityRequired * scale, 4, MidpointRounding.AwayFromZero);
+                var lineCost = Math.Round(scaledQty * cost, 2, MidpointRounding.AwayFromZero);
+
+                BuildComponents.Add(new BuildComponentRow(
+                    line.ComponentItemId,
+                    line.ComponentSku,
+                    line.ComponentName,
+                    line.Unit,
+                    scaledQty,
+                    avail,
+                    cost,
+                    lineCost));
+            }
+        }
+        finally
+        {
+            _isApplyingRecipe = previousFlag;
+        }
     }
 
     public async Task InitializeAsync()
@@ -238,6 +294,11 @@ public sealed partial class ManufacturingViewModel : ObservableObject
         if (BuildComponents.Count == 0)
         {
             ComponentsError = _localization.GetString("Error.Assembly.ComponentsRequired", "Add at least one component.");
+            valid = false;
+        }
+        else if (HasShortStock)
+        {
+            UpdateShortStockMessage();
             valid = false;
         }
 
@@ -462,6 +523,25 @@ public sealed partial class ManufacturingViewModel : ObservableObject
         TotalBatchCost = ComponentsCost + labor;
         var outQty = TryParseDecimal(OutputQuantityText, out var q) && q > 0m ? q : 1m;
         ProjectedUnitCost = Math.Round(TotalBatchCost / outQty, 2, MidpointRounding.AwayFromZero);
+
+        OnPropertyChanged(nameof(HasShortStock));
+        OnPropertyChanged(nameof(CanExecuteBuild));
+        UpdateShortStockMessage();
+    }
+
+    private void UpdateShortStockMessage()
+    {
+        var shortRows = BuildComponents.Where(c => c.IsShort).ToList();
+        if (shortRows.Count > 0)
+        {
+            var prefix = _localization.GetString("Error.Inventory.InsufficientStock", "Insufficient stock available for this operation.");
+            var details = string.Join(", ", shortRows.Select(c => $"{c.Name} ({c.AvailableStock}/{c.QuantityUsed})"));
+            ComponentsError = $"{prefix} {details}";
+        }
+        else if (ComponentsError is not null)
+        {
+            ComponentsError = null;
+        }
     }
 
     private static bool TryParseDecimal(string raw, out decimal value)

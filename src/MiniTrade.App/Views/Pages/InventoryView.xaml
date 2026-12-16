@@ -85,7 +85,7 @@
                         <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding Sku}" Width="90" />
-                                <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="180" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.Categories}" Binding="{Binding CategoriesDisplay}" Width="140" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.ItemTypes}" Binding="{Binding ItemTypesDisplay}" Width="130" />
                                 <DataGridTextColumn Header="{DynamicResource Inv.QtyOnHand}" Binding="{Binding QuantityOnHand}" Width="80" />
@@ -128,7 +128,7 @@
                                         <DataGridTextColumn Header="{DynamicResource Inv.Delta}" Binding="{Binding QuantityDelta}" Width="80" />
                                         <DataGridTextColumn Header="{DynamicResource Inv.BalanceAfter}" Binding="{Binding BalanceAfter}" Width="90" />
                                         <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding UnitCost, StringFormat=0.00}" Width="80" />
-                                        <DataGridTextColumn Header="{DynamicResource Inv.Reference}" Binding="{Binding ReferenceType}" Width="*" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.Reference}" Binding="{Binding ReferenceType}" Width="150" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </DockPanel>

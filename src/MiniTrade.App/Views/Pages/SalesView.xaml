@@ -123,7 +123,7 @@
                             <DataGrid ItemsSource="{Binding DraftLines}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding ItemSku}" Width="90" />
-                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="180" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.Quantity}" Binding="{Binding Quantity}" Width="75" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.UnitPrice}" Binding="{Binding UnitPrice, StringFormat=0.00}" Width="85" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.LineNet}" Binding="{Binding LineNetTotal, StringFormat=0.00}" Width="85" />
@@ -226,7 +226,7 @@
                     <DataGrid Grid.Row="0" ItemsSource="{Binding Sales}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{DynamicResource Pur.InvoiceNo}" Binding="{Binding InvoiceNumber}" Width="110" />
-                            <DataGridTextColumn Header="{DynamicResource Sal.SelectClient}" Binding="{Binding ClientName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Sal.SelectClient}" Binding="{Binding ClientName}" Width="190" />
                             <DataGridTextColumn Header="{DynamicResource Pur.InvoiceDate}" Binding="{Binding InvoiceDateUtc, StringFormat=yyyy-MM-dd}" Width="105" />
                             <DataGridTextColumn Header="{DynamicResource Pur.GrandTotal}" Binding="{Binding TotalAmount, StringFormat=0.00}" Width="95" />
                             <DataGridTextColumn Header="{DynamicResource Pur.PaidAmount}" Binding="{Binding PaidAmount, StringFormat=0.00}" Width="90" />
@@ -272,7 +272,7 @@
                             <DataGrid ItemsSource="{Binding SelectedSaleDetail.Lines}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding ItemSku}" Width="95" />
-                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ItemName}" Width="180" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.Quantity}" Binding="{Binding Quantity}" Width="75" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.UnitPrice}" Binding="{Binding UnitPrice, StringFormat=0.00}" Width="90" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.LineTax}" Binding="{Binding LineTaxAmount, StringFormat=0.00}" Width="80" />

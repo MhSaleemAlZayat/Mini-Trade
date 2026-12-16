@@ -59,7 +59,7 @@
                                         <DataGridTextColumn Header="{DynamicResource Pur.InvoiceDate}" Binding="{Binding InvoiceDateUtc, StringFormat=yyyy-MM-dd}" Width="105" />
                                         <DataGridTextColumn Header="{DynamicResource Pur.GrandTotal}" Binding="{Binding TotalAmount, StringFormat=0.00}" Width="95" />
                                         <DataGridTextColumn Header="{DynamicResource Pur.PaidAmount}" Binding="{Binding PaidAmount, StringFormat=0.00}" Width="95" />
-                                        <DataGridTextColumn Header="{DynamicResource Pur.RemainingDue}" Binding="{Binding RemainingAmount, StringFormat=0.00}" Width="*" />
+                                        <DataGridTextColumn Header="{DynamicResource Pur.RemainingDue}" Binding="{Binding RemainingAmount, StringFormat=0.00}" Width="120" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </DockPanel>
@@ -158,7 +158,7 @@
                                         <DataGridTextColumn Header="{DynamicResource Pur.InvoiceDate}" Binding="{Binding InvoiceDateUtc, StringFormat=yyyy-MM-dd}" Width="105" />
                                         <DataGridTextColumn Header="{DynamicResource Pur.GrandTotal}" Binding="{Binding TotalAmount, StringFormat=0.00}" Width="95" />
                                         <DataGridTextColumn Header="{DynamicResource Pur.PaidAmount}" Binding="{Binding PaidAmount, StringFormat=0.00}" Width="95" />
-                                        <DataGridTextColumn Header="{DynamicResource Pur.RemainingDue}" Binding="{Binding RemainingAmount, StringFormat=0.00}" Width="*" />
+                                        <DataGridTextColumn Header="{DynamicResource Pur.RemainingDue}" Binding="{Binding RemainingAmount, StringFormat=0.00}" Width="120" />
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </DockPanel>
@@ -218,7 +218,7 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{DynamicResource Pay.PaymentNo}" Binding="{Binding PaymentNumber}" Width="110" />
                         <DataGridTextColumn Header="{DynamicResource Pay.Direction}" Binding="{Binding Direction}" Width="100" />
-                        <DataGridTextColumn Header="{DynamicResource Pay.Contact}" Binding="{Binding ContactName}" Width="*" />
+                        <DataGridTextColumn Header="{DynamicResource Pay.Contact}" Binding="{Binding ContactName}" Width="200" />
                         <DataGridTextColumn Header="{DynamicResource Pur.InvoiceNo}" Binding="{Binding InvoiceNumber}" Width="110" />
                         <DataGridTextColumn Header="{DynamicResource Pay.Amount}" Binding="{Binding Amount, StringFormat=0.00}" Width="95" />
                         <DataGridTextColumn Header="{DynamicResource Pay.Method}" Binding="{Binding Method}" Width="80" />
@@ -254,7 +254,7 @@
                             <DataGridTextColumn Header="{DynamicResource Pay.LedgerAccount}" Binding="{Binding Account}" Width="145" />
                             <DataGridTextColumn Header="{DynamicResource Pay.LedgerDebit}" Binding="{Binding DebitAmount, StringFormat=0.00}" Width="95" />
                             <DataGridTextColumn Header="{DynamicResource Pay.LedgerCredit}" Binding="{Binding CreditAmount, StringFormat=0.00}" Width="95" />
-                            <DataGridTextColumn Header="{DynamicResource Pay.LedgerDescription}" Binding="{Binding Description}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Pay.LedgerDescription}" Binding="{Binding Description}" Width="300" />
                         </DataGrid.Columns>
                     </DataGrid>
 
