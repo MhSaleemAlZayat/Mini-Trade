@@ -5,6 +5,11 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>MiniTrade.App</AssemblyName>
     <RootNamespace>MiniTrade.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Mini-Trade</Product>
+    <Company>Mini-Trade</Company>
+    <Description>Local-first inventory, light manufacturing, invoicing, and accounting desktop app.</Description>
+    <ApplicationIcon>Assets\MiniTrade.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

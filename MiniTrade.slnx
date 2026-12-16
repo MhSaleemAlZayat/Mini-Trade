@@ -3,7 +3,13 @@
     <Project Path="src/MiniTrade.Domain/MiniTrade.Domain.csproj" />
     <Project Path="src/MiniTrade.Application/MiniTrade.Application.csproj" />
     <Project Path="src/MiniTrade.Infrastructure/MiniTrade.Infrastructure.csproj" />
-    <Project Path="src/MiniTrade.App/MiniTrade.App.csproj" />
+    <Project Path="src/MiniTrade.App/MiniTrade.App.csproj" Id="a1b2c3d4-e5f6-4789-a012-3456789abcde" />
+  </Folder>
+  <Folder Name="/installer/">
+    <Project Path="installer/MiniTrade.Setup/MiniTrade.Setup.vdproj" Type="{54435603-dbb4-11d2-8724-00a0c9a8b90c}">
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="true" />
+    </Project>
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MiniTrade.Domain.Tests/MiniTrade.Domain.Tests.csproj" />
