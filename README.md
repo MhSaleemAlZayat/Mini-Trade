@@ -40,12 +40,12 @@
 | Area | Highlights |
 | --- | --- |
 | **Inventory & Tagging** | Unified item model (`CanPurchase`, `CanManufacture`, `CanSell`), weighted moving-average cost, reorder alerts, stock movement audit trail, and **multi-category / multi-type** tagging (created on the fly or managed separately). |
-| **Light Manufacturing** | Reusable **BOM Recipes** + one-off ad-hoc assembly, automatic component stock checks, optional labor/overhead cost allocation, and automatic finished-good unit costing. |
+| **Light Manufacturing** | Reusable **BOM Recipes** with live proportional quantity/cost scaling when changing Output Quantity, automatic UI + backend insufficient-stock blocking with inline shortage warnings, optional labor/overhead cost allocation, and automatic finished-good unit costing. |
 | **Purchasing & Sales** | Cash, partial, or full-credit invoices, optional **Tax / VAT** (`None`, `Exclusive`, `Inclusive`), single configurable currency, inline validation under inputs, and **no negative stock** enforcement. |
 | **Bilingual PDF Invoices** | Printable **English (LTR)** and **Arabic (RTL)** A4 invoices generated locally via **QuestPDF (Community License)**, automatically hiding VAT rows when `TaxAmount == 0`. |
 | **Payables, Receivables & Ledger** | Pay Stores (`PAY-*`), collect from Clients (`RCT-*`) with automatic **FIFO** or targeted invoice allocation, overpayment guards, and a read-only balanced **Debit/Credit Ledger**. |
 | **Reports & Dashboard** | Live KPI cards, Profit & Loss, Cash Flow, Tax summary, Stores to Pay, Clients Who Owe, Inventory Valuation, Production History, and UTF-8 **CSV export**. |
-| **Modern Windows 11 UI** | `WPF-UI` Fluent Mica window, **System / Light / Dark** themes, live **English (LTR) ↔ Arabic (RTL)** switching, smoothly animated RTL/LTR-aware collapsible sidebar, and confirmation dialogs on destructive actions. |
+| **Modern Windows 11 UI** | `WPF-UI` Fluent Mica window, **System / Light / Dark** themes, live **English (LTR) ↔ Arabic (RTL)** switching, smoothly animated RTL/LTR-aware collapsible sidebar, horizontal scrolling on all multi-column grids, and confirmation dialogs on destructive actions. |
 | **Zero-Prerequisite MSI** | Self-contained `win-x64` Windows `.msi` installer bundling `.NET 11`, embedded SQLite (`e_sqlite3.dll`), and QuestPDF — end users install nothing extra. |
 
 ---
@@ -120,6 +120,7 @@ Open **Assembly** to turn raw components into finished goods:
    - Components: `1 × Warm LED Lamp` + `1 × Rechargeable Battery` + `1 × Oak Wood Base`
    - Default Labor / Overhead: `$7.00` per unit
 2. **Execute Production Order (`PRD-00001` — Build 5 Vases):**
+   - Select **Finished Product** + **Load Saved Recipe**, then change **Output Quantity** from `1` to `5` — Mini-Trade automatically scales every component's required quantity, line cost, stock-shortage indicator, and labor cost live. If any component lacks sufficient stock, an inline shortage warning appears and **Complete Build** is disabled until stock is available.
    - Consumes: `5 × Lamp ($40.00)` + `5 × Battery ($20.00)` + `5 × Wood Base ($30.00)` = **`$90.00` components**
    - Labor / Overhead: **`$35.00`**
    - Total Batch Cost: **`$125.00`** → Adds **5 × `VAS-01`** to stock at an exact unit cost of **`$25.00 / pcs`**.
@@ -238,7 +239,7 @@ dotnet run --project src/MiniTrade.App/MiniTrade.App.csproj
 ```powershell
 dotnet test MiniTrade.slnx
 ```
-*(Verifies 70 automated tests including SQLite migrations, FIFO payment allocation, end-to-end financial reconciliation, English & Arabic PDF generation, and 100% EN/AR localization key parity.)*
+*(Verifies 71 automated tests including SQLite migrations, BOM recipe scaling & short-stock guards, FIFO payment allocation, end-to-end financial reconciliation, English & Arabic PDF generation, and 100% EN/AR localization key parity.)*
 
 ### Build the Windows `.msi` Installer
 - **Option 1 — Visual Studio Installer Project (`.vdproj`):**
