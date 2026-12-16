@@ -86,6 +86,9 @@ public sealed partial class ManufacturingViewModel : ObservableObject
     public ObservableCollection<BuildComponentRow> RecipeDraftLines { get; } = [];
     public ObservableCollection<ProductionOrderDto> ProductionHistory { get; } = [];
 
+    public bool HasShortStock => BuildComponents.Any(c => c.IsShort);
+    public bool CanExecuteBuild => BuildComponents.Count > 0 && !HasShortStock;
+
     partial void OnSelectedOutputItemChanged(ItemSummaryDto? value)
     {
         OutputItemError = null;
@@ -291,6 +294,11 @@ public sealed partial class ManufacturingViewModel : ObservableObject
         if (BuildComponents.Count == 0)
         {
             ComponentsError = _localization.GetString("Error.Assembly.ComponentsRequired", "Add at least one component.");
+            valid = false;
+        }
+        else if (HasShortStock)
+        {
+            UpdateShortStockMessage();
             valid = false;
         }
 
@@ -515,6 +523,25 @@ public sealed partial class ManufacturingViewModel : ObservableObject
         TotalBatchCost = ComponentsCost + labor;
         var outQty = TryParseDecimal(OutputQuantityText, out var q) && q > 0m ? q : 1m;
         ProjectedUnitCost = Math.Round(TotalBatchCost / outQty, 2, MidpointRounding.AwayFromZero);
+
+        OnPropertyChanged(nameof(HasShortStock));
+        OnPropertyChanged(nameof(CanExecuteBuild));
+        UpdateShortStockMessage();
+    }
+
+    private void UpdateShortStockMessage()
+    {
+        var shortRows = BuildComponents.Where(c => c.IsShort).ToList();
+        if (shortRows.Count > 0)
+        {
+            var prefix = _localization.GetString("Error.Inventory.InsufficientStock", "Insufficient stock available for this operation.");
+            var details = string.Join(", ", shortRows.Select(c => $"{c.Name} ({c.AvailableStock}/{c.QuantityUsed})"));
+            ComponentsError = $"{prefix} {details}";
+        }
+        else if (ComponentsError is not null)
+        {
+            ComponentsError = null;
+        }
     }
 
     private static bool TryParseDecimal(string raw, out decimal value)

@@ -41,14 +41,17 @@ public sealed class ManufacturingViewModelTests
                 new BomLineDto(Guid.NewGuid(), woodId, "WOD-1", "Wood Base", "pcs", 2m, 10m, 5m)
             ]);
 
-        // Load recipe for 1 unit -> components = $20, labor = $7, total = $27, unit = $27
+        // Load recipe for 1 unit -> components = $20, labor = $7, total = $27, unit = $27, stock sufficient
         vm.SelectedRecipeForBuild = recipe;
         Assert.Equal(20m, vm.ComponentsCost);
         Assert.Equal(27m, vm.TotalBatchCost);
         Assert.Equal(27m, vm.ProjectedUnitCost);
         Assert.All(vm.BuildComponents, c => Assert.False(c.IsShort));
+        Assert.False(vm.HasShortStock);
+        Assert.True(vm.CanExecuteBuild);
+        Assert.Null(vm.ComponentsError);
 
-        // Change Output Quantity to 5 -> Lamp needs 5 (only 4 available -> IsShort!), Wood needs 10, components = $100, labor = $35, total = $135, unit = $27
+        // Change Output Quantity to 5 -> Lamp needs 5 (only 4 available -> IsShort!), build must be blocked in UI
         vm.OutputQuantityText = "5";
 
         var lampRow = vm.BuildComponents.Single(c => c.ComponentItemId == lampId);
@@ -56,6 +59,9 @@ public sealed class ManufacturingViewModelTests
         Assert.Equal(5m, lampRow.QuantityUsed);
         Assert.Equal(50m, lampRow.LineCost);
         Assert.True(lampRow.IsShort);
+        Assert.True(vm.HasShortStock);
+        Assert.False(vm.CanExecuteBuild);
+        Assert.False(string.IsNullOrWhiteSpace(vm.ComponentsError));
 
         Assert.Equal(10m, woodRow.QuantityUsed);
         Assert.Equal(50m, woodRow.LineCost);

@@ -135,6 +135,7 @@
                             <ui:Button Appearance="Primary" Icon="{ui:SymbolIcon Wrench24}"
                                        Content="{DynamicResource Mfg.ExecuteBuild}"
                                        Command="{Binding ExecuteBuildCommand}"
+                                       IsEnabled="{Binding CanExecuteBuild}"
                                        HorizontalAlignment="Stretch" Padding="12,10" />
                         </StackPanel>
                     </Border>
