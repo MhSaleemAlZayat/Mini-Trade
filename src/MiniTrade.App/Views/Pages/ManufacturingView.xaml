@@ -77,7 +77,7 @@
                             <DataGrid ItemsSource="{Binding BuildComponents}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding Sku}" Width="90" />
-                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="180" />
                                     <DataGridTextColumn Header="{DynamicResource Mfg.QtyUsed}" Binding="{Binding QuantityUsed}" Width="80" />
                                     <DataGridTextColumn Header="{DynamicResource Mfg.Available}" Binding="{Binding AvailableStock}" Width="85" />
                                     <DataGridCheckBoxColumn Header="{DynamicResource Mfg.ShortStock}" Binding="{Binding IsShort, Mode=OneWay}" Width="65" />
@@ -152,7 +152,7 @@
 
                     <DataGrid Grid.Column="0" ItemsSource="{Binding Recipes}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="{DynamicResource Mfg.RecipeName}" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.RecipeName}" Binding="{Binding Name}" Width="200" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.OutputItem}" Binding="{Binding OutputItemName}" Width="160" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.OutputQty}" Binding="{Binding DefaultOutputQuantity}" Width="85" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.LaborCost}" Binding="{Binding DefaultLaborCost, StringFormat=0.00}" Width="90" />
@@ -228,7 +228,7 @@
 
                                 <DataGrid ItemsSource="{Binding RecipeDraftLines}" Height="150" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                                        <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="180" />
                                         <DataGridTextColumn Header="{DynamicResource Mfg.QtyUsed}" Binding="{Binding QuantityUsed}" Width="70" />
                                         <DataGridTemplateColumn Width="46">
                                             <DataGridTemplateColumn.CellTemplate>
@@ -268,7 +268,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{DynamicResource Mfg.OrderNumber}" Binding="{Binding OrderNumber}" Width="110" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.ProducedDate}" Binding="{Binding ProducedAtUtc, StringFormat=yyyy-MM-dd}" Width="110" />
-                            <DataGridTextColumn Header="{DynamicResource Mfg.OutputItem}" Binding="{Binding OutputItemName}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Mfg.OutputItem}" Binding="{Binding OutputItemName}" Width="180" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.OutputQty}" Binding="{Binding OutputQuantity}" Width="90" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.TotalBatchCost}" Binding="{Binding TotalCost, StringFormat=0.00}" Width="100" />
                             <DataGridTextColumn Header="{DynamicResource Mfg.ProjectedUnitCost}" Binding="{Binding UnitCost, StringFormat=0.00}" Width="95" />
@@ -296,7 +296,7 @@
                             <DataGrid ItemsSource="{Binding SelectedOrder.Consumptions}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{DynamicResource Inv.Sku}" Binding="{Binding ComponentSku}" Width="100" />
-                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ComponentName}" Width="*" />
+                                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding ComponentName}" Width="180" />
                                     <DataGridTextColumn Header="{DynamicResource Mfg.QtyUsed}" Binding="{Binding QuantityUsed}" Width="90" />
                                     <DataGridTextColumn Header="{DynamicResource Inv.AvgCost}" Binding="{Binding UnitCostAtConsumption, StringFormat=0.00}" Width="100" />
                                     <DataGridTextColumn Header="{DynamicResource Pur.LineTotal}" Binding="{Binding LineTotalCost, StringFormat=0.00}" Width="100" />

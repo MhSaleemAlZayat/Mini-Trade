@@ -43,7 +43,7 @@
 
             <DataGrid Grid.Row="1" ItemsSource="{Binding Contacts}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="{DynamicResource Inv.Name}" Binding="{Binding Name}" Width="180" />
                     <DataGridTextColumn Header="{DynamicResource Settings.Phone}" Binding="{Binding Phone}" Width="120" />
                     <DataGridTextColumn Header="{DynamicResource Contacts.TotalVolume}" Binding="{Binding TotalVolume, StringFormat=0.00}" Width="105" />
                     <DataGridTextColumn Header="{DynamicResource Contacts.TotalSettled}" Binding="{Binding TotalSettled, StringFormat=0.00}" Width="110" />
@@ -95,7 +95,7 @@
                             <DataGridTextColumn Header="{DynamicResource Inv.Reference}" Binding="{Binding ReferenceNumber}" Width="110" />
                             <DataGridTextColumn Header="{DynamicResource Contacts.Debit}" Binding="{Binding DebitAmount, StringFormat=0.00}" Width="90" />
                             <DataGridTextColumn Header="{DynamicResource Contacts.Credit}" Binding="{Binding CreditAmount, StringFormat=0.00}" Width="90" />
-                            <DataGridTextColumn Header="{DynamicResource Contacts.RunningBalance}" Binding="{Binding RunningBalance, StringFormat=0.00}" Width="*" />
+                            <DataGridTextColumn Header="{DynamicResource Contacts.RunningBalance}" Binding="{Binding RunningBalance, StringFormat=0.00}" Width="130" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
